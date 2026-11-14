@@ -50,6 +50,8 @@ internal static class ClaudeChecks
             string contents = File.ReadAllText(cache);
             check(!contents.Contains("private-session") && !contents.Contains("private-workspace") && !contents.Contains("context_window"),
                 "Claude bridge saves no session, workspace, transcript or context metadata");
+            ClaudeUsage.Capture("""{"rate_limits":{"five_hour":{"used_percentage":90}}}""", root, now.AddMinutes(-1));
+            check(ClaudeUsage.Read(root).Snapshot?.Primary?.Remaining == 76.5, "An older status-line reading cannot replace a newer saved one");
             string before = File.ReadAllText(cache);
             ClaudeUsage.Capture("{}", root, now.AddMinutes(1));
             check(File.ReadAllText(cache) == before && ClaudeUsage.Read(root).Snapshot?.Primary?.Remaining == 76.5,
@@ -62,8 +64,8 @@ internal static class ClaudeChecks
             ClaudeUsage.Capture("""{"rate_limits_available":false}""", root, now.AddMinutes(4));
             check(ClaudeUsage.Read(root).Snapshot is null, "Unavailable subscription limits clear a cached reading");
             check(!Directory.EnumerateFiles(Path.Combine(root, "usage-widget"), "*.tmp").Any(), "Snapshot writes leave no temporary files behind");
-            ClaudeUsage.Capture(input, root, now);
-            try { ClaudeUsage.Capture("{", root, now); } catch (JsonException) { }
+            ClaudeUsage.Capture(input, root, now.AddMinutes(5));
+            try { ClaudeUsage.Capture("{", root, now.AddMinutes(5)); } catch (JsonException) { }
             check(ClaudeUsage.Read(root).Snapshot?.Primary?.Remaining == 76.5, "Malformed status-line input cannot corrupt a complete cached reading");
             ClaudeUsage.Capture(input, root, now.AddDays(1));
             check(ClaudeUsage.Read(root).Snapshot is null, "Claude snapshots with future timestamps are not displayed as real usage");

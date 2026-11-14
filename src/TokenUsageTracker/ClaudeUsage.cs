@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Threading;
 
 namespace TokenUsageTracker;
 
@@ -40,13 +41,40 @@ public static class ClaudeUsage
         bool unavailable = Json.Get(doc.RootElement, "rate_limits_available").ValueKind == JsonValueKind.False;
         if (snapshot.Primary is null && snapshot.Secondary is null && !unavailable) return snapshot;
         object? Window(UsageWindow? w) => w is null ? null : new { used_percentage = w.UsedPercent, resets_at = w.ResetsAt?.ToUnixTimeSeconds() };
+        string path = CachePath(folder);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        // Status-line processes can overlap; the lock makes the newer-reading check and the replace one step.
+        using var gate = Lock(path + ".lock");
+        if (StoredAt(path) > receivedAt) return snapshot;
         // Store only allowances and receipt time; status-line input also contains private session metadata.
-        AtomicWrite(CachePath(folder), JsonSerializer.Serialize(new
+        AtomicWrite(path, JsonSerializer.Serialize(new
         {
             received_at = receivedAt,
             rate_limits = new { five_hour = Window(snapshot.Primary), seven_day = Window(snapshot.Secondary) }
         }));
         return snapshot;
+    }
+
+    private static FileStream Lock(string path)
+    {
+        for (int attempt = 0; ; attempt++)
+        {
+            try { return new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+            catch (IOException) when (attempt < 50) { Thread.Sleep(20); }
+        }
+    }
+
+    // Receipt time of the saved reading; unreadable or implausibly future times do not block a new write.
+    private static DateTimeOffset? StoredAt(string path)
+    {
+        try
+        {
+            if (!File.Exists(path)) return null;
+            using var doc = JsonDocument.Parse(File.ReadAllText(path));
+            return DateTimeOffset.TryParse(Json.Text(doc.RootElement, "received_at"), CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind, out var time) && time <= DateTimeOffset.UtcNow.AddMinutes(5) ? time : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
     }
 
     public static UsageResult Read(string folder)

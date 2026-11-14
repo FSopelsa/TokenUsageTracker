@@ -114,9 +114,14 @@ public static class ClaudeUsage
         if (status is null) settings["statusLine"] = line;
         Directory.CreateDirectory(folder);
         if (original is not null && !File.Exists(path + ".usage-widget.bak")) File.Copy(path, path + ".usage-widget.bak");
-        if ((File.Exists(path) ? File.ReadAllText(path) : null) != original)
-            throw new IOException("Claude settings changed during setup. Try again.");
-        AtomicWrite(path, settings.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+        void EnsureUnchanged()
+        {
+            if ((File.Exists(path) ? File.ReadAllText(path) : null) != original)
+                throw new IOException("Claude settings changed during setup. Try again.");
+        }
+        EnsureUnchanged();
+        // Writing the temp file takes time; check again so a concurrent edit is not overwritten by the move.
+        AtomicWrite(path, settings.ToJsonString(new JsonSerializerOptions { WriteIndented = true }), EnsureUnchanged);
         AtomicWrite(marker, command);
         return true;
     }
@@ -145,11 +150,11 @@ public static class ClaudeUsage
         { return StatusLineState.Unreadable; }
     }
 
-    private static void AtomicWrite(string path, string text)
+    private static void AtomicWrite(string path, string text, Action? beforeMove = null)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try { File.WriteAllText(temp, text); File.Move(temp, path, overwrite: true); }
+        try { File.WriteAllText(temp, text); beforeMove?.Invoke(); File.Move(temp, path, overwrite: true); }
         finally { if (File.Exists(temp)) File.Delete(temp); }
     }
 }

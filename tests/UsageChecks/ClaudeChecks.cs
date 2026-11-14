@@ -32,6 +32,17 @@ internal static class ClaudeChecks
         Directory.CreateDirectory(root);
         try
         {
+            string raceFolder = Path.Combine(root, "race");
+            Directory.CreateDirectory(raceFolder);
+            string raceSettings = Path.Combine(raceFolder, "settings.json");
+            File.WriteAllText(raceSettings, JsonSerializer.Serialize(new { padding = new string('x', 30_000_000), value = "old" }));
+            using var watcher = new FileSystemWatcher(raceFolder, "settings.json.*.tmp");
+            using var changed = new ManualResetEventSlim();
+            watcher.Created += (_, _) => { File.WriteAllText(raceSettings, "{\"value\":\"new\"}"); changed.Set(); };
+            watcher.EnableRaisingEvents = true;
+            try { ClaudeUsage.ConfigureStatusLine(raceFolder, Environment.ProcessPath!); } catch (IOException) { }
+            check(changed.Wait(TimeSpan.FromSeconds(10)) && JsonNode.Parse(File.ReadAllText(raceSettings))?["value"]?.GetValue<string>() == "new",
+                "Claude setup preserves settings updated after validation");
             check(ClaudeUsage.Read(root) is { Snapshot: null, Error: not null }, "Missing Claude setup gives an actionable empty state");
             ClaudeUsage.Capture(input, root, now);
             check(ClaudeUsage.Read(root).Snapshot?.Primary?.Remaining == 76.5, "Claude status-line updates reach the cached usage reader");

@@ -88,8 +88,9 @@ public sealed class ResumeController : IDisposable
         }
         state.Account = live.Account;
         string home = state.Home, target = state.Target;
-        var tasks = await Task.Run(() => { lock (cache) return Scan(home); }, token);
+        var (tasks, unreadable) = await Task.Run(() => { lock (cache) return Scan(home); }, token);
         if (!enabled || version != revision) return;
+        string incomplete = unreadable > 0 ? $" · {unreadable} session file(s) unreadable, scan incomplete" : "";
         var byChat = tasks.ToDictionary(t => t.ChatId);
         foreach (var entry in state.Entries.Values)
         {
@@ -110,6 +111,7 @@ public sealed class ResumeController : IDisposable
             Status = state.Entries.Values.Any(e => e.Stage == "Manual") ? "Recovery needs attention in Codex; no automatic retry"
                 : state.Entries.Values.Any(e => e.Stage == "Started") ? "Continuation sent; monitoring for another usage limit"
                 : $"Watching {target} for usage-limit interruptions";
+            Status += incomplete;
             return;
         }
         if (!live.CanResume(DateTimeOffset.UtcNow))
@@ -117,7 +119,7 @@ public sealed class ResumeController : IDisposable
             var resets = new[] { live.Snapshot.Primary, live.Snapshot.Secondary }.OfType<UsageWindow>()
                 .Where(w => w.UsedPercent >= 100 && w.ResetsAt > DateTimeOffset.UtcNow).Select(w => w.ResetsAt).ToArray();
             Status = $"{pending.Length} pending · " + (resets.Length > 0 ? $"waiting until {resets.Max()!.Value.ToLocalTime():g}"
-                : "waiting for Codex to confirm included usage is available");
+                : "waiting for Codex to confirm included usage is available") + incomplete;
             return;
         }
         foreach (var entry in pending)
@@ -258,20 +260,26 @@ public sealed class ResumeController : IDisposable
         finally { running.Remove(process); process.Dispose(); }
     }
 
-    private List<InterruptedTask> Scan(string home)
+    private (List<InterruptedTask> Tasks, int Unreadable) Scan(string home)
     {
         string directory = System.IO.Path.Combine(home, "sessions");
-        if (!Directory.Exists(directory)) return new();
+        if (!Directory.Exists(directory)) return (new(), 0);
         string[] paths = Directory.GetFiles(directory, "*.jsonl", SearchOption.AllDirectories);
         var present = paths.ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (string path in cache.Keys.Where(p => !present.Contains(p)).ToArray()) cache.Remove(path);
+        int unreadable = 0;
         foreach (string path in paths)
         {
-            var file = new FileInfo(path);
-            if (cache.TryGetValue(path, out var previous) && previous.Length == file.Length && previous.Modified == file.LastWriteTimeUtc) continue;
-            cache[path] = (file.Length, file.LastWriteTimeUtc, ReadInterrupted(path));
+            // A locked or vanished file keeps its last cached result and is retried next scan.
+            try
+            {
+                var file = new FileInfo(path);
+                if (cache.TryGetValue(path, out var previous) && previous.Length == file.Length && previous.Modified == file.LastWriteTimeUtc) continue;
+                cache[path] = (file.Length, file.LastWriteTimeUtc, ReadInterrupted(path));
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { unreadable++; }
         }
-        return cache.Values.Select(v => v.Task).OfType<InterruptedTask>().GroupBy(t => t.ChatId).Select(g => g.MaxBy(t => t.FailedAt)!).ToList();
+        return (cache.Values.Select(v => v.Task).OfType<InterruptedTask>().GroupBy(t => t.ChatId).Select(g => g.MaxBy(t => t.FailedAt)!).ToList(), unreadable);
     }
 
     public static InterruptedTask? ReadInterrupted(string path)

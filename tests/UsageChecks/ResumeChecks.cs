@@ -211,6 +211,17 @@ internal static class ResumeChecks
                 check(disabling.PendingCount == 0 && JsonSerializer.Deserialize<ResumeState>(File.ReadAllText(statePath))!.EnabledAt == default,
                     "Disabling during a connection prevents dispatch and clears pending recovery");
             }
+            File.Delete(statePath);
+            string lockedPath = Path.Combine(home, "sessions", "locked.jsonl");
+            using (var locked = new FileStream(lockedPath, FileMode.Create, FileAccess.ReadWrite, FileShare.None))
+            using (var controller = new ResumeController(statePath, Connect))
+            {
+                controller.Configure(true, "Desktop", home, now.AddMinutes(-2));
+                await controller.TickAsync(CodexClient.ParseUsage(Element(Limits(false)), DateTimeOffset.UtcNow, Account), CancellationToken.None);
+                check(controller.PendingCount == 1 && controller.Status.Contains("unreadable"),
+                    "An unreadable session file does not block scanning the others and is reported");
+            }
+            File.Delete(lockedPath); File.Delete(statePath);
 
             var cli = task with { Target = "CLI" };
             var start = ResumeController.CliStartInfo(cli, home, "codex.exe");

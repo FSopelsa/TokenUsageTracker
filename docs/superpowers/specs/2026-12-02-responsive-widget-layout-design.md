@@ -2,7 +2,7 @@
 
 Date: 2026-12-02
 
-Status: draft for approval
+Status: implemented and merged into `main` on 2026-12-02 (`1305f48`)
 
 ## Intent
 

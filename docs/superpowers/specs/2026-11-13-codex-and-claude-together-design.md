@@ -2,7 +2,7 @@
 
 Date: 2026-11-13
 
-Status: draft for approval. The layout, colours, resume scope and branch handling were agreed in conversation; items marked **(my call)** are proposals the user can still change.
+Status: implemented and merged into `main` on 2026-11-28 (`a7c0add`). The layout, colours, resume scope and branch handling were agreed in conversation; items marked **(my call)** are proposals the user can still change.
 
 ## Why
 

@@ -232,19 +232,28 @@ internal static class Program
                 Check(Math.Abs(window.TaskbarItemInfo.ProgressValue - 0.588) < 1e-9 && window.TaskbarItemInfo.Overlay is BitmapSource,
                     "The taskbar follows the tool with less room left");
                 Render("window-both-full-default.png");
+                Check(Bounds("UsageGrid").Right <= Bounds("ClaudeBlock").Left,
+                    "Wide Full view puts Codex left of Claude");
                 grip.RaiseEvent(new DragDeltaEventArgs(-10000, -10000) { RoutedEvent = Thumb.DragDeltaEvent });
                 Check(window.Width == 380 && window.Height == 370, "Full Both mode has its own usable minimum");
                 Render("window-both-full-minimum.png");
                 Call("SetCompact", true, false);
                 Check(window.Width == 432 && window.Height == 180, "Compact Both mode restores its own size");
-                Check(Find<System.Windows.Controls.TextBlock>("ClaudePrimaryLabel").Text.StartsWith("Claude", StringComparison.Ordinal)
-                    && Find<System.Windows.Controls.TextBlock>("PrimaryLabel").Text.StartsWith("Codex", StringComparison.Ordinal),
-                    "Compact Both labels name their tool");
                 Render("window-both-compact-default.png");
+                Check(Bounds("UsageGrid").Right <= Bounds("ClaudeBlock").Left,
+                    "Wide Compact view puts Codex left of Claude");
+                Check(Find<FrameworkElement>("PlanRow").Visibility == Visibility.Visible
+                    && Find<FrameworkElement>("ClaudePlanRow").Visibility == Visibility.Visible,
+                    "Compact Both shows a heading for each provider");
                 Check(Find<FrameworkElement>("Footer").Visibility == Visibility.Visible, "Compact Both mode shows the footer at its default size");
+                grip.RaiseEvent(new DragDeltaEventArgs(-112, 0) { RoutedEvent = Thumb.DragDeltaEvent });
+                Render("window-both-compact-stacked.png");
+                Check(window.Width == 320 && window.Height == 180 && Bounds("UsageGrid").Bottom <= Bounds("ClaudeBlock").Top,
+                    "Reducing only width stacks Codex above Claude");
                 grip.RaiseEvent(new DragDeltaEventArgs(-10000, -10000) { RoutedEvent = Thumb.DragDeltaEvent });
                 Check(window.Width == 300 && window.Height == 160, "Compact Both mode has its own usable minimum");
                 Render("window-both-compact-minimum.png");
+                Check(Bounds("UsageGrid").Bottom <= Bounds("ClaudeBlock").Top, "Existing compact minimum fits stacked providers");
                 SetField("lastLive", null);
                 SetField("readLive", new Func<string, CancellationToken, Task<LiveUsage>>((_, _) => Task.FromException<LiveUsage>(new IOException("offline"))));
                 Refresh();

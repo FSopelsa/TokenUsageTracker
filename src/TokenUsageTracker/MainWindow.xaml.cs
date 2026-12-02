@@ -297,9 +297,7 @@ public partial class MainWindow : Window
 
     private void ShowWindow(UsageWindow? w, Cell cell, string provider, DateTimeOffset now, DateTimeOffset readAt, bool stale = false)
     {
-        // Compact Both mode has no section headings, so each label names its tool.
-        string prefix = settings.Both && settings.CompactMode ? (provider == "Claude" ? "Claude " : "Codex ") : "";
-        string Label(string text) => prefix.Length == 0 ? text : prefix + text.Replace(" window", "", StringComparison.Ordinal);
+        string Label(string text) => settings.Both ? text.Replace(" window", "", StringComparison.Ordinal) : text;
         if (w is null)
         {
             cell.Label.Text = Label(cell.DefaultLabel);
@@ -462,10 +460,6 @@ public partial class MainWindow : Window
         Height = Math.Clamp(size.Height, MinHeight, MaxHeight);
         Card.Margin = new Thickness(compact ? 6 : 9);
         Card.Padding = compact ? new Thickness(12, 6, 12, 6) : new Thickness(19, 14, 19, 16);
-        PlanRow.Visibility = SourceText.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
-        ClaudeBlock.Visibility = both ? Visibility.Visible : Visibility.Collapsed;
-        ClaudePlanRow.Visibility = both && !compact ? Visibility.Visible : Visibility.Collapsed;
-        ClaudeBlock.Margin = new Thickness(0, both && compact ? 4 : 0, 0, 0);
         PrimaryPanel.Margin = new Thickness(0, sideBySide ? 3 : 9, sideBySide ? 8 : 0, 0);
         SecondaryPanel.Margin = new Thickness(sideBySide ? 8 : 0, sideBySide ? 3 : 16, 0, 0);
         ClaudePrimaryPanel.Margin = new Thickness(0, compact ? 3 : 6, 8, 0);
@@ -493,31 +487,42 @@ public partial class MainWindow : Window
         ModeButton.Width = PinButton.Width = RefreshButton.Width = compact ? 26 : 28;
         ModeButton.Height = PinButton.Height = RefreshButton.Height = compact ? 24 : 28;
         UpdateResponsiveLayout();
-        // Labels carry the tool name only in compact Both mode; redraw what is already known.
-        foreach (var known in latest.Values.ToList()) ShowReading(known);
+        ShowFooter();
         if (save) SaveSettings();
     }
 
     private void UpdateResponsiveLayout()
     {
         bool compact = settings.CompactMode, both = settings.Both;
+        bool providerColumns = both && Width >= 360;
+        ProviderGrid.ColumnDefinitions[1].Width = providerColumns ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
+        Grid.SetRow(ClaudeBlock, providerColumns ? 0 : 1);
+        Grid.SetColumn(ClaudeBlock, providerColumns ? 1 : 0);
+        CodexGroup.Margin = new Thickness(0, 0, providerColumns ? 6 : 0, 0);
+        ClaudeBlock.Margin = new Thickness(providerColumns ? 6 : 0, providerColumns ? 0 : 6, 0, 0);
+        ClaudeBlock.Visibility = both ? Visibility.Visible : Visibility.Collapsed;
+        PlanRow.Visibility = both || !compact ? Visibility.Visible : Visibility.Collapsed;
+        PlanRow.Margin = new Thickness(0, both ? 0 : 19, 0, 0);
+        ClaudePlanRow.Visibility = both ? Visibility.Visible : Visibility.Collapsed;
+        PlanText.Visibility = ClaudePlanText.Visibility = SourceText.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
+        ProviderGrid.Margin = new Thickness(0, both ? compact ? 4 : 10 : 0, 0, 0);
         TaskLists.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
         FiveHourTasks.IsEnabled = WeeklyTasks.IsEnabled = true;
         bool narrow = Width < (both ? compact ? 380 : 420 : compact ? 360 : 310);
-        // Only compact cells are narrow enough to need the percentage under its label; full Both cells keep them on one line.
-        bool stacked = compact && narrow;
+        bool stacked = both ? providerColumns ? Width < 445 : Width < 230 : compact && narrow;
         AutoResumeToggle.Visibility = narrow || settings.Provider == "Claude" ? Visibility.Collapsed : Visibility.Visible;
         PinButton.Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
-        Footer.Visibility = compact && Height < (both ? 180 : 160) ? Visibility.Collapsed : Visibility.Visible;
+        Footer.Visibility = compact && Height < (both && !providerColumns ? 200 : both ? 180 : 160)
+            ? Visibility.Collapsed : Visibility.Visible;
         foreach (var cell in mainCells.Concat(claudeCells))
         {
             cell.Heading.RowDefinitions[1].Height = stacked ? GridLength.Auto : new GridLength(0);
             Grid.SetRow(cell.Value, stacked ? 1 : 0);
             cell.Value.HorizontalAlignment = stacked ? HorizontalAlignment.Left : HorizontalAlignment.Right;
         }
-        PrimaryValue.FontSize = both || stacked ? 22 : compact ? 26 : 35;
-        SecondaryValue.FontSize = both || compact ? 22 : 25;
-        ClaudePrimaryValue.FontSize = ClaudeSecondaryValue.FontSize = 22;
+        PrimaryValue.FontSize = both ? 18 : stacked ? 22 : compact ? 26 : 35;
+        SecondaryValue.FontSize = both ? 18 : compact ? 22 : 25;
+        ClaudePrimaryValue.FontSize = ClaudeSecondaryValue.FontSize = 18;
         Card.Padding = compact ? new Thickness(narrow ? 8 : 12, narrow ? 4 : 6, narrow ? 8 : 12, narrow ? 4 : 6) : new Thickness(19, 14, 19, 16);
     }
 
@@ -574,8 +579,8 @@ public partial class MainWindow : Window
         foreach (var cell in mainCells) ShowWindow(null, cell, both ? "Codex" : settings.Provider, now, now);
         foreach (var cell in claudeCells) ShowWindow(null, cell, "Claude", now, now);
         PlanLabel.Text = both ? "CODEX" : "PLAN REMAINING";
-        PlanText.Text = both ? "CODEX" : settings.Provider.ToUpperInvariant();
-        ClaudePlanText.Text = "CLAUDE";
+        PlanText.Text = both ? "" : settings.Provider.ToUpperInvariant();
+        ClaudePlanText.Text = "";
         ResetTrays();
         ShowOnTaskbar(now);
         StatusText.Text = "Waiting for " + (both ? "Codex and Claude Code" : settings.Provider) + " usage";

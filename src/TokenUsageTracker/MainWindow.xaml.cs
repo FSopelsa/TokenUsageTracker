@@ -330,7 +330,7 @@ public partial class MainWindow : Window
             + (empty is { } e ? $"\nAt the average pace since this window opened, it runs out around {e.ToLocalTime():f}." : "");
         double? ringRemaining = expired || stale ? null : w.Remaining;
         string ringStatus = expired ? cell.Reset.Text : stale ? "Reading is stale"
-            : $"{cell.Value.Text} remaining\n{cell.Reset.Text}";
+            : $"{w.Remaining.ToString(CultureInfo.CurrentCulture)}% remaining\n{cell.Reset.Text}";
         string? resetAt = expired ? null : w.ResetsAt?.ToLocalTime().ToString("f");
         cell.Ring.SetReading(ringRemaining, cell.Value.Foreground, cell.Bar.Foreground,
             resetAt is null ? $"{title}\n{ringStatus}" : $"{title}\n{ringStatus}\n{resetAt}");

@@ -330,6 +330,11 @@ internal static class Program
                 }
                 var cells = (Array)Field("mainCells");
                 var now = DateTimeOffset.UtcNow;
+                Call("ShowWindow", new UsageWindow(0.04, 300, now.AddHours(1)), cells.GetValue(0)!, "Codex", now, now, false);
+                string preciseReading = 99.96.ToString() + "% remaining";
+                Check(fullRing.ToolTip.ToString()!.Contains(preciseReading)
+                    && UIElementAutomationPeer.CreatePeerForElement(fullRing)!.GetHelpText().Contains(preciseReading),
+                    "Ring details preserve precision when a reading is just below 100%");
                 Call("ShowWindow", new UsageWindow(20, 300, now.AddHours(1)), cells.GetValue(0)!, "Codex", now, now.AddMinutes(-20), true);
                 Call("ShowWindow", new UsageWindow(20, 10080, now.AddMinutes(-1)), cells.GetValue(1)!, "Codex", now, now, false);
                 Render("window-both-unavailable-rings.png");

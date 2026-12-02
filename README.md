@@ -43,7 +43,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Build.ps1 -Runtime w
 
 - Drag the header to move the widget. Its position is remembered on that device.
 - Use the **↕** button in the header to switch between full-size and compact layouts.
-- Drag the bottom-right corner to resize the widget. Each layout remembers its own size; compact mode can shrink to 240 × 120 Windows logical pixels. You can also Tab to the resize handle and use the arrow keys.
+- Drag the bottom-right corner to resize the widget, or Tab to the resize handle and use the arrow keys. Full and compact layouts remember separate sizes. With one provider, either layout can shrink to 128 × 60 Windows logical pixels.
+- At the smallest sizes, each usage window shows a percentage inside a ring. Hover over the ring or focus it with Tab to see the usage window, remaining percentage, and reset details.
 - At small sizes, auto-resume and always-on-top controls remain available in **⋯ Options**. Hover over the card for usage source and recovery details when the footer is hidden.
 - Use the crosshair button to toggle **Always on top**.
 - Enable **Auto-resume** in the header to watch for new usage-limit interruptions. Choose **Resume target → Codex Desktop** or **Terminal / CLI** in the options menu.
@@ -52,13 +53,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Build.ps1 -Runtime w
 
 ### Codex and Claude Code together
 
-Select **⋯ → Usage provider → Codex and Claude Code** to see both tools in one widget. Each tool gets a row with its 5-hour and weekly windows next to each other, Codex on top. A tool is blocked by whichever of its own windows runs out first, so its two numbers sit side by side.
+Select **⋯ → Usage provider → Codex and Claude Code** to see both tools in one widget. Codex and Claude sit side by side in wide windows. As the window narrows, Codex moves above Claude. Each provider keeps its 5-hour and weekly usage together.
 
 - The percentage text always shows the warning level: green above 25%, amber at 25% or less, red at 10% or less.
-- The bars tell the tools apart. Codex bars keep the warning colours; Claude bars use their own shades of the same levels (mint, orange, rose).
-- Full-size mode shows reset times and pace forecasts. Compact mode shows only the percentages and bars, with the tool named in each label.
+- Codex bars and rings use the warning colours. Claude bars and rings use mint, orange, and rose for the same levels.
+- Full-size mode shows reset times and pace forecasts when there is room. At the smallest sizes, four rings show the remaining percentages and a dash marks an unavailable reading.
 - The footer shows how recent each tool's reading is. If one tool cannot be read, the other keeps its numbers.
-- This mode remembers its own window size, separate from the single-tool layouts. Full-size mode can shrink to 380 × 370 and compact mode to 300 × 160.
+- Both mode remembers its sizes separately from the single-provider layouts. Either view can shrink to 128 × 92 Windows logical pixels.
 
 ### Taskbar and Start
 

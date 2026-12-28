@@ -1,0 +1,17 @@
+{
+  "projectRoot": "C:/Users/F/IdeaProjects/TokenUsageTracker/TokenUsageTracker",
+  "batchFiles": [
+    {"path": "src/TokenUsageTracker/ClaudeResumeNotices.cs", "language": "csharp", "sizeLines": 111, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/ClaudeTranscripts.cs", "language": "csharp", "sizeLines": 193, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/ClaudeUsage.cs", "language": "csharp", "sizeLines": 199, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/CodexClient.cs", "language": "csharp", "sizeLines": 248, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/TaskHistory.cs", "language": "csharp", "sizeLines": 219, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "src/TokenUsageTracker/ClaudeResumeNotices.cs": [],
+    "src/TokenUsageTracker/ClaudeTranscripts.cs": [],
+    "src/TokenUsageTracker/ClaudeUsage.cs": [],
+    "src/TokenUsageTracker/CodexClient.cs": [],
+    "src/TokenUsageTracker/TaskHistory.cs": []
+  }
+}

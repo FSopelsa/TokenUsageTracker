@@ -1,0 +1,1042 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/TokenUsageTracker/ResumeController.cs",
+   "type": "file",
+   "name": "ResumeController.cs",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "summary": "Codex auto-resume engine: scans Codex session JSONL files for turns failed by usage limits, persists a resume queue, and once live usage allows, continues each chat via the Desktop app socket or a Codex CLI process.",
+   "tags": [
+    "service",
+    "auto-resume",
+    "state-machine",
+    "persistence",
+    "process"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Persists state with a write-to-.tmp then File.Move(overwrite) pattern and uses a revision counter to drop stale async work after reconfiguration."
+  },
+  {
+   "id": "class:src/TokenUsageTracker/ResumeController.cs:InterruptedTask",
+   "type": "class",
+   "name": "InterruptedTask",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    12,
+    13
+   ],
+   "summary": "Immutable record of a Codex chat turn stopped by a usage limit, with workspace, model, provider, approval and sandbox details needed to resume it.",
+   "tags": [
+    "data-model",
+    "record",
+    "auto-resume"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:src/TokenUsageTracker/ResumeController.cs:ResumeEntry",
+   "type": "class",
+   "name": "ResumeEntry",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    15,
+    21
+   ],
+   "summary": "Mutable queue entry tracking one interrupted task through stages such as Waiting, Dispatching, Started, Manual and Cancelled.",
+   "tags": [
+    "data-model",
+    "state",
+    "auto-resume"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:src/TokenUsageTracker/ResumeController.cs:ResumeState",
+   "type": "class",
+   "name": "ResumeState",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    23,
+    30
+   ],
+   "summary": "Serializable auto-resume state: Codex home, target, enable time, account and entries keyed by chat id.",
+   "tags": [
+    "data-model",
+    "serialization",
+    "persistence"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:src/TokenUsageTracker/ResumeController.cs:ResumeController",
+   "type": "class",
+   "name": "ResumeController",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    32,
+    356
+   ],
+   "summary": "Disposable controller that owns the persisted resume state, the session-file scan cache and running CLI processes, and exposes Status and PendingCount for the widget.",
+   "tags": [
+    "service",
+    "auto-resume",
+    "controller"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:ResumeController",
+   "type": "function",
+   "name": "ResumeController",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    46,
+    58
+   ],
+   "summary": "Constructor: injects the Codex connect function, migrates the legacy data folder and loads resume-state.json, demoting interrupted Dispatching entries to Manual.",
+   "tags": [
+    "constructor",
+    "persistence",
+    "dependency-injection"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:Configure",
+   "type": "function",
+   "name": "Configure",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    60,
+    71
+   ],
+   "summary": "Enables or disables auto-resume for a target and Codex home, cancelling pending work, resetting or restoring state, and updating Status.",
+   "tags": [
+    "configuration",
+    "auto-resume",
+    "state"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "type": "function",
+   "name": "TickAsync",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    80,
+    181
+   ],
+   "summary": "Per-poll step: syncs the queue with the latest interrupted tasks, waits until live usage allows resuming, then re-verifies each task and dispatches it via Desktop or CLI with stage tracking.",
+   "tags": [
+    "async",
+    "auto-resume",
+    "state-machine",
+    "orchestration"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:IsFailedTurn",
+   "type": "function",
+   "name": "IsFailedTurn",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    183,
+    191
+   ],
+   "summary": "Checks a thread/read response to confirm the chat is idle and its last turn failed with usageLimitExceeded.",
+   "tags": [
+    "validation",
+    "json",
+    "auto-resume"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:CliStartInfo",
+   "type": "function",
+   "name": "CliStartInfo",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    193,
+    227
+   ],
+   "summary": "Builds the Codex CLI resume command line, refusing to run unless the recorded sandbox, approval, provider, chat id and workspace can be preserved exactly.",
+   "tags": [
+    "process",
+    "security",
+    "cli"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:ObserveCliAsync",
+   "type": "function",
+   "name": "ObserveCliAsync",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    229,
+    262
+   ],
+   "summary": "Reads the CLI process JSON event stream, kills the process if it opened an unexpected thread, and marks the entry Completed or Manual based on turn events and exit code.",
+   "tags": [
+    "async",
+    "process",
+    "monitoring"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:Scan",
+   "type": "function",
+   "name": "Scan",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    264,
+    284
+   ],
+   "summary": "Scans the sessions folder for JSONL files, re-reading only changed files via a length and timestamp cache, and returns the latest interrupted task per chat plus an unreadable count.",
+   "tags": [
+    "filesystem",
+    "caching",
+    "scanning"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:ReadInterrupted",
+   "type": "function",
+   "name": "ReadInterrupted",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    286,
+    349
+   ],
+   "summary": "Parses one Codex session file, reading its tail in growing chunks, and returns an InterruptedTask only when the latest turn failed with usage_limit_exceeded and no later user action or incomplete write follows.",
+   "tags": [
+    "parsing",
+    "json",
+    "auto-resume"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/ResumeController.cs:Dispose",
+   "type": "function",
+   "name": "Dispose",
+   "filePath": "src/TokenUsageTracker/ResumeController.cs",
+   "lineRange": [
+    351,
+    355
+   ],
+   "summary": "Disables scheduling, bumps the revision and cancels pending dispatch; already-started CLI continuations are left to finish.",
+   "tags": [
+    "cleanup",
+    "resource-management",
+    "cancellation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "type": "file",
+   "name": "TaskbarReading.cs",
+   "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+   "summary": "Defines the UsageLevel enum and the TaskbarReading record that turns a usage snapshot into the level, fraction and badge text shown on the taskbar button and tray icon.",
+   "tags": [
+    "data-model",
+    "utility",
+    "taskbar",
+    "type-definition"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Positional record with static factory methods; badge numbers round down so the display never overstates what is left."
+  },
+  {
+   "id": "class:src/TokenUsageTracker/TaskbarReading.cs:TaskbarReading",
+   "type": "class",
+   "name": "TaskbarReading",
+   "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+   "lineRange": [
+    13,
+    63
+   ],
+   "summary": "Sealed record holding level, fraction and badge text, with static helpers to derive readings from the tightest non-expired usage window.",
+   "tags": [
+    "record",
+    "data-model",
+    "taskbar"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/TaskbarReading.cs:LevelOf",
+   "type": "function",
+   "name": "LevelOf",
+   "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+   "lineRange": [
+    18,
+    19
+   ],
+   "summary": "Maps a remaining percentage to Critical (<=10), Low (<=25) or Normal.",
+   "tags": [
+    "utility",
+    "thresholds",
+    "classification"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/TaskbarReading.cs:From",
+   "type": "function",
+   "name": "From",
+   "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+   "lineRange": [
+    21,
+    30
+   ],
+   "summary": "Builds a reading from the tightest non-expired window of a snapshot, or Empty when none is usable.",
+   "tags": [
+    "factory",
+    "utility",
+    "taskbar"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/TaskbarReading.cs:Lowest",
+   "type": "function",
+   "name": "Lowest",
+   "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+   "lineRange": [
+    36,
+    46
+   ],
+   "summary": "Picks the tool with the least remaining allowance for the single taskbar button, preferring the earlier tool on ties.",
+   "tags": [
+    "utility",
+    "selection",
+    "taskbar"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/TaskbarReading.cs:TrayText",
+   "type": "function",
+   "name": "TrayText",
+   "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+   "lineRange": [
+    48,
+    56
+   ],
+   "summary": "Formats the tray tooltip text with each window's remaining percentage and age, truncated to the 127-character limit.",
+   "tags": [
+    "formatting",
+    "tray",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+   "type": "config",
+   "name": "TokenUsageTracker.csproj",
+   "filePath": "src/TokenUsageTracker/TokenUsageTracker.csproj",
+   "summary": "SDK-style project file that builds the TokenUsageTracker WinExe for net10.0-windows with WPF and Windows Forms enabled, nullable reference types on, implicit usings off, plus an app manifest and icon.",
+   "tags": [
+    "configuration",
+    "build-system",
+    "dotnet",
+    "wpf"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "type": "file",
+   "name": "TrayBadge.cs",
+   "filePath": "src/TokenUsageTracker/TrayBadge.cs",
+   "summary": "Renders the remaining-percentage number as a small GDI+ icon used for the notification-area icon and the taskbar overlay.",
+   "tags": [
+    "rendering",
+    "tray",
+    "graphics",
+    "resource-management"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Icon.FromHandle does not own the HICON, so Dispose calls DestroyIcon explicitly to avoid leaking GDI handles."
+  },
+  {
+   "id": "class:src/TokenUsageTracker/TrayBadge.cs:TrayBadge",
+   "type": "class",
+   "name": "TrayBadge",
+   "filePath": "src/TokenUsageTracker/TrayBadge.cs",
+   "lineRange": [
+    12,
+    84
+   ],
+   "summary": "Disposable wrapper around an HICON exposing both a Windows Forms Icon and a frozen WPF ImageSource.",
+   "tags": [
+    "tray",
+    "graphics",
+    "disposable"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/TrayBadge.cs:Render",
+   "type": "function",
+   "name": "Render",
+   "filePath": "src/TokenUsageTracker/TrayBadge.cs",
+   "lineRange": [
+    31,
+    64
+   ],
+   "summary": "Draws a rounded square (or a circle for Claude in Both mode) in the usage colour and shrinks the font until the number fits, returning a new TrayBadge.",
+   "tags": [
+    "rendering",
+    "graphics",
+    "factory"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/TrayBadge.cs:RoundedSquare",
+   "type": "function",
+   "name": "RoundedSquare",
+   "filePath": "src/TokenUsageTracker/TrayBadge.cs",
+   "lineRange": [
+    66,
+    76
+   ],
+   "summary": "Builds a GraphicsPath for a square with rounded corners of the given radius.",
+   "tags": [
+    "graphics",
+    "utility",
+    "geometry"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/TrayBadge.cs:Dispose",
+   "type": "function",
+   "name": "Dispose",
+   "filePath": "src/TokenUsageTracker/TrayBadge.cs",
+   "lineRange": [
+    79,
+    83
+   ],
+   "summary": "Disposes the Icon and destroys the underlying native icon handle.",
+   "tags": [
+    "cleanup",
+    "resource-management",
+    "native-interop"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/TokenUsageTracker/UsageColors.cs",
+   "type": "file",
+   "name": "UsageColors.cs",
+   "filePath": "src/TokenUsageTracker/UsageColors.cs",
+   "summary": "Central colour palette for usage percentages, bars and tray badges, with Claude-specific shades in Both mode and a WCAG contrast-ratio helper.",
+   "tags": [
+    "utility",
+    "theming",
+    "colors",
+    "accessibility"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Nested readonly record struct Rgb computes WCAG relative luminance, which Contrast uses for accessibility checks."
+  },
+  {
+   "id": "class:src/TokenUsageTracker/UsageColors.cs:UsageColors",
+   "type": "class",
+   "name": "UsageColors",
+   "filePath": "src/TokenUsageTracker/UsageColors.cs",
+   "lineRange": [
+    9,
+    59
+   ],
+   "summary": "Static palette class with the Rgb struct, warning colours and Claude shades.",
+   "tags": [
+    "theming",
+    "static-class",
+    "colors"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/UsageColors.cs:Text",
+   "type": "function",
+   "name": "Text",
+   "filePath": "src/TokenUsageTracker/UsageColors.cs",
+   "lineRange": [
+    37,
+    43
+   ],
+   "summary": "Returns the warning-palette colour for a usage level, muted when expired, stale or missing.",
+   "tags": [
+    "theming",
+    "colors",
+    "usage-level"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/UsageColors.cs:Bar",
+   "type": "function",
+   "name": "Bar",
+   "filePath": "src/TokenUsageTracker/UsageColors.cs",
+   "lineRange": [
+    46,
+    52
+   ],
+   "summary": "Returns the bar and badge colour, using Claude's own shades only when both tools are shown.",
+   "tags": [
+    "theming",
+    "colors",
+    "provider-mode"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/UsageColors.cs:Contrast",
+   "type": "function",
+   "name": "Contrast",
+   "filePath": "src/TokenUsageTracker/UsageColors.cs",
+   "lineRange": [
+    54,
+    58
+   ],
+   "summary": "Computes the WCAG contrast ratio between two colours.",
+   "tags": [
+    "accessibility",
+    "colors",
+    "utility"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "class:src/TokenUsageTracker/ResumeController.cs:InterruptedTask",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "class:src/TokenUsageTracker/ResumeController.cs:InterruptedTask",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "class:src/TokenUsageTracker/ResumeController.cs:ResumeEntry",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "class:src/TokenUsageTracker/ResumeController.cs:ResumeEntry",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "class:src/TokenUsageTracker/ResumeController.cs:ResumeState",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "class:src/TokenUsageTracker/ResumeController.cs:ResumeState",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "class:src/TokenUsageTracker/ResumeController.cs:ResumeController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "class:src/TokenUsageTracker/ResumeController.cs:ResumeController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:ResumeController",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:ResumeController",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:Configure",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:Configure",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:IsFailedTurn",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:IsFailedTurn",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:CliStartInfo",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:CliStartInfo",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:ObserveCliAsync",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:Scan",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:ReadInterrupted",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:ReadInterrupted",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:Dispose",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:Dispose",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "class:src/TokenUsageTracker/TaskbarReading.cs:TaskbarReading",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "class:src/TokenUsageTracker/TaskbarReading.cs:TaskbarReading",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:LevelOf",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:LevelOf",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:From",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:From",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:Lowest",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:Lowest",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:TrayText",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:TrayText",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "class:src/TokenUsageTracker/TrayBadge.cs:TrayBadge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "class:src/TokenUsageTracker/TrayBadge.cs:TrayBadge",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "function:src/TokenUsageTracker/TrayBadge.cs:Render",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "function:src/TokenUsageTracker/TrayBadge.cs:Render",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "function:src/TokenUsageTracker/TrayBadge.cs:RoundedSquare",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "function:src/TokenUsageTracker/TrayBadge.cs:Dispose",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "function:src/TokenUsageTracker/TrayBadge.cs:Dispose",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "class:src/TokenUsageTracker/UsageColors.cs:UsageColors",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "class:src/TokenUsageTracker/UsageColors.cs:UsageColors",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Text",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Text",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Bar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Bar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Contrast",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Contrast",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "file:src/TokenUsageTracker/AppData.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "file:src/TokenUsageTracker/CodexClient.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/ResumeController.cs",
+   "target": "file:src/TokenUsageTracker/UsageReader.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "function:src/TokenUsageTracker/ResumeController.cs:ResumeController",
+   "target": "function:src/TokenUsageTracker/AppData.cs:MigrateLegacyFolder",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/ResumeController.cs:ResumeController",
+   "target": "function:src/TokenUsageTracker/AppData.cs:Folder",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:Scan",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:ReadInterrupted",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:IsFailedTurn",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:CliStartInfo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:ObserveCliAsync",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/ResumeController.cs:Scan",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:ReadInterrupted",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "target": "file:src/TokenUsageTracker/UsageReader.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/TaskbarReading.cs:From",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:LevelOf",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/TaskbarReading.cs:Lowest",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:From",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "file:src/TokenUsageTracker/UsageColors.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "target": "file:src/TokenUsageTracker/WindowsShell.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/TrayBadge.cs:Render",
+   "target": "function:src/TokenUsageTracker/TrayBadge.cs:RoundedSquare",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/TrayBadge.cs:Render",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Bar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/UsageColors.cs",
+   "target": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "function:src/TokenUsageTracker/UsageColors.cs:Bar",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Text",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+   "target": "file:src/TokenUsageTracker/App.xaml",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+   "target": "file:src/TokenUsageTracker/App.xaml.cs",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+   "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+   "target": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "type": "configures",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

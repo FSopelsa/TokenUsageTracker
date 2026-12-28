@@ -1,0 +1,308 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 107,
+      "nonEmptyLines": 64,
+      "sections": [
+        {
+          "heading": "Live usage and automatic task resuming",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Purpose",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Evidence and compatibility",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Controls",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Live usage",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Eligible tasks",
+          "level": 2,
+          "line": 40
+        },
+        {
+          "heading": "Recovery flow",
+          "level": 2,
+          "line": 50
+        },
+        {
+          "heading": "Codex Desktop",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "CLI",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "Persistence and lifetime",
+          "level": 2,
+          "line": 71
+        },
+        {
+          "heading": "Smallest code changes",
+          "level": 2,
+          "line": 79
+        },
+        {
+          "heading": "Verification and completion",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "References",
+          "level": 2,
+          "line": 101
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 58,
+      "nonEmptyLines": 39,
+      "sections": [
+        {
+          "heading": "Claude prompt-cache countdown, safer snapshot merging, and pace forecast",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Evaluation of the three ideas",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "1. Prompt-cache countdown (keep the core, skip the diagnostics)",
+          "level": 3,
+          "line": 9
+        },
+        {
+          "heading": "2. Monotonic merge (keep, and it fixes a real bug)",
+          "level": 3,
+          "line": 17
+        },
+        {
+          "heading": "3. Usage log and burn-rate forecast (keep the forecast, drop the log)",
+          "level": 3,
+          "line": 26
+        },
+        {
+          "heading": "Design",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Testing",
+          "level": 2,
+          "line": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 199,
+      "nonEmptyLines": 139,
+      "sections": [
+        {
+          "heading": "Codex and Claude Code in one view",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Why",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Goals",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Non-goals",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "Anti-goals (a failure even if it works)",
+          "level": 2,
+          "line": 27
+        },
+        {
+          "heading": "Constraints",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "Approaches considered",
+          "level": 2,
+          "line": 42
+        },
+        {
+          "heading": "Design",
+          "level": 2,
+          "line": 50
+        },
+        {
+          "heading": "Provider choice and settings",
+          "level": 3,
+          "line": 52
+        },
+        {
+          "heading": "Layout",
+          "level": 3,
+          "line": 59
+        },
+        {
+          "heading": "Colours",
+          "level": 3,
+          "line": 97
+        },
+        {
+          "heading": "Reading both tools",
+          "level": 3,
+          "line": 110
+        },
+        {
+          "heading": "Tray and taskbar",
+          "level": 3,
+          "line": 117
+        },
+        {
+          "heading": "Claude task lists",
+          "level": 3,
+          "line": 123
+        },
+        {
+          "heading": "Claude resume notification",
+          "level": 3,
+          "line": 134
+        },
+        {
+          "heading": "Future: automatic Claude resume (not in this release)",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "Testing",
+          "level": 2,
+          "line": 170
+        },
+        {
+          "heading": "Branches",
+          "level": 2,
+          "line": 187
+        },
+        {
+          "heading": "Open questions",
+          "level": 2,
+          "line": 191
+        },
+        {
+          "heading": "Left to the builder",
+          "level": 2,
+          "line": 195
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 20
+      }
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 26,
+      "nonEmptyLines": 16,
+      "sections": [
+        {
+          "heading": "Responsive widget layout",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Intent",
+          "level": 2,
+          "line": 7
+        },
+        {
+          "heading": "Approaches",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Layout",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "Verification",
+          "level": 2,
+          "line": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    }
+  ]
+}

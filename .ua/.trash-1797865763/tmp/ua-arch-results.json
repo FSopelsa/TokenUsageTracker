@@ -1,0 +1,411 @@
+{
+  "scriptCompleted": true,
+  "commonPrefix": "",
+  "dependencySignal": "calls+depends_on",
+  "directoryGroups": {
+    ".github": [
+      "pipeline:.github/workflows/windows.yml"
+    ],
+    ".projectmem": [
+      "document:.projectmem/PROJECT_MAP.md",
+      "config:.projectmem/config.toml",
+      "document:.projectmem/plan.md",
+      "document:.projectmem/summary.md",
+      "document:.projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+      "document:.projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md"
+    ],
+    "root": [
+      "document:AGENTS.md",
+      "file:Build.cmd",
+      "document:CLAUDE.md",
+      "file:Launch.cmd",
+      "document:README.md",
+      "document:TODO.md",
+      "file:NuGet.Config"
+    ],
+    "docs": [
+      "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "document:docs/cloud-environment.md",
+      "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+      "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md"
+    ],
+    "src": [
+      "file:src/TokenUsageTracker/App.xaml",
+      "file:src/TokenUsageTracker/App.xaml.cs",
+      "file:src/TokenUsageTracker/AppData.cs",
+      "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "file:src/TokenUsageTracker/MainWindow.xaml",
+      "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "file:src/TokenUsageTracker/ResumeController.cs",
+      "file:src/TokenUsageTracker/TaskbarReading.cs",
+      "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "file:src/TokenUsageTracker/TrayBadge.cs",
+      "file:src/TokenUsageTracker/UsageColors.cs",
+      "file:src/TokenUsageTracker/UsageReader.cs",
+      "file:src/TokenUsageTracker/UsageRing.cs",
+      "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "file:src/TokenUsageTracker/WindowsShell.cs",
+      "file:src/TokenUsageTracker/app.manifest",
+      "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "file:src/TokenUsageTracker/CodexClient.cs",
+      "file:src/TokenUsageTracker/TaskHistory.cs"
+    ],
+    ".omni": [
+      "document:.omni/project.md"
+    ],
+    "scripts": [
+      "file:scripts/Build.ps1",
+      "file:scripts/cloud-setup.sh"
+    ]
+  },
+  "nodeTypeGroups": {
+    "pipeline": [
+      "pipeline:.github/workflows/windows.yml"
+    ],
+    "document": [
+      "document:.projectmem/PROJECT_MAP.md",
+      "document:.projectmem/plan.md",
+      "document:.projectmem/summary.md",
+      "document:AGENTS.md",
+      "document:CLAUDE.md",
+      "document:README.md",
+      "document:TODO.md",
+      "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "document:.omni/project.md",
+      "document:.projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+      "document:.projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md",
+      "document:docs/cloud-environment.md",
+      "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+      "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md"
+    ],
+    "config": [
+      "config:.projectmem/config.toml",
+      "config:src/TokenUsageTracker/TokenUsageTracker.csproj"
+    ],
+    "file": [
+      "file:Build.cmd",
+      "file:Launch.cmd",
+      "file:src/TokenUsageTracker/App.xaml",
+      "file:src/TokenUsageTracker/App.xaml.cs",
+      "file:src/TokenUsageTracker/AppData.cs",
+      "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "file:src/TokenUsageTracker/MainWindow.xaml",
+      "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "file:src/TokenUsageTracker/ResumeController.cs",
+      "file:src/TokenUsageTracker/TaskbarReading.cs",
+      "file:src/TokenUsageTracker/TrayBadge.cs",
+      "file:src/TokenUsageTracker/UsageColors.cs",
+      "file:src/TokenUsageTracker/UsageReader.cs",
+      "file:src/TokenUsageTracker/UsageRing.cs",
+      "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "file:src/TokenUsageTracker/WindowsShell.cs",
+      "file:src/TokenUsageTracker/app.manifest",
+      "file:NuGet.Config",
+      "file:scripts/Build.ps1",
+      "file:scripts/cloud-setup.sh",
+      "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "file:src/TokenUsageTracker/CodexClient.cs",
+      "file:src/TokenUsageTracker/TaskHistory.cs"
+    ]
+  },
+  "crossCategoryEdges": [
+    {
+      "fromType": "document",
+      "toType": "file",
+      "edgeType": "documents",
+      "count": 85
+    },
+    {
+      "fromType": "file",
+      "toType": "file",
+      "edgeType": "calls",
+      "count": 49
+    },
+    {
+      "fromType": "document",
+      "toType": "document",
+      "edgeType": "related",
+      "count": 33
+    },
+    {
+      "fromType": "file",
+      "toType": "file",
+      "edgeType": "depends_on",
+      "count": 18
+    },
+    {
+      "fromType": "file",
+      "toType": "file",
+      "edgeType": "related",
+      "count": 4
+    },
+    {
+      "fromType": "config",
+      "toType": "file",
+      "edgeType": "configures",
+      "count": 4
+    },
+    {
+      "fromType": "document",
+      "toType": "pipeline",
+      "edgeType": "related",
+      "count": 2
+    },
+    {
+      "fromType": "document",
+      "toType": "pipeline",
+      "edgeType": "documents",
+      "count": 2
+    },
+    {
+      "fromType": "pipeline",
+      "toType": "file",
+      "edgeType": "triggers",
+      "count": 1
+    },
+    {
+      "fromType": "config",
+      "toType": "document",
+      "edgeType": "configures",
+      "count": 1
+    },
+    {
+      "fromType": "document",
+      "toType": "config",
+      "edgeType": "documents",
+      "count": 1
+    },
+    {
+      "fromType": "document",
+      "toType": "document",
+      "edgeType": "depends_on",
+      "count": 1
+    },
+    {
+      "fromType": "file",
+      "toType": "config",
+      "edgeType": "related",
+      "count": 1
+    },
+    {
+      "fromType": "file",
+      "toType": "config",
+      "edgeType": "configures",
+      "count": 1
+    },
+    {
+      "fromType": "document",
+      "toType": "file",
+      "edgeType": "related",
+      "count": 1
+    },
+    {
+      "fromType": "file",
+      "toType": "config",
+      "edgeType": "depends_on",
+      "count": 1
+    }
+  ],
+  "interGroupImports": [
+    {
+      "from": "root",
+      "to": "scripts",
+      "count": 2
+    },
+    {
+      "from": "scripts",
+      "to": "src",
+      "count": 1
+    }
+  ],
+  "intraGroupDensity": {
+    ".github": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    ".projectmem": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "root": {
+      "internalEdges": 1,
+      "totalEdges": 3,
+      "density": 0.33
+    },
+    "docs": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "src": {
+      "internalEdges": 48,
+      "totalEdges": 49,
+      "density": 0.98
+    },
+    ".omni": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "scripts": {
+      "internalEdges": 0,
+      "totalEdges": 3,
+      "density": 0
+    }
+  },
+  "patternMatches": {
+    ".github": "ci-cd",
+    "docs": "documentation",
+    "scripts": "infrastructure"
+  },
+  "filePatternMatches": {
+    "pipeline:.github/workflows/windows.yml": "ci-cd",
+    "document:.projectmem/PROJECT_MAP.md": "documentation",
+    "document:.projectmem/plan.md": "documentation",
+    "document:.projectmem/summary.md": "documentation",
+    "document:AGENTS.md": "documentation",
+    "file:Build.cmd": "infrastructure",
+    "document:CLAUDE.md": "documentation",
+    "file:Launch.cmd": "infrastructure",
+    "document:README.md": "documentation",
+    "document:TODO.md": "documentation",
+    "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md": "documentation",
+    "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md": "documentation",
+    "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md": "documentation",
+    "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md": "documentation",
+    "file:src/TokenUsageTracker/App.xaml": "entry",
+    "file:src/TokenUsageTracker/App.xaml.cs": "entry",
+    "config:src/TokenUsageTracker/TokenUsageTracker.csproj": "config",
+    "file:src/TokenUsageTracker/app.manifest": "config",
+    "document:.omni/project.md": "documentation",
+    "document:.projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md": "documentation",
+    "document:.projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md": "documentation",
+    "file:NuGet.Config": "config",
+    "document:docs/cloud-environment.md": "documentation",
+    "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md": "documentation",
+    "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md": "documentation",
+    "file:scripts/Build.ps1": "infrastructure",
+    "file:scripts/cloud-setup.sh": "infrastructure"
+  },
+  "deploymentTopology": {
+    "hasDockerfile": false,
+    "hasCompose": false,
+    "hasK8s": false,
+    "hasTerraform": false,
+    "hasCI": true,
+    "infraFiles": [
+      ".github/workflows/windows.yml",
+      "Build.cmd",
+      "Launch.cmd",
+      "scripts/Build.ps1",
+      "scripts/cloud-setup.sh"
+    ]
+  },
+  "dataPipeline": {
+    "schemaFiles": [],
+    "migrationFiles": [],
+    "dataModelFiles": [
+      "src/TokenUsageTracker/ResumeController.cs",
+      "src/TokenUsageTracker/TaskbarReading.cs",
+      "src/TokenUsageTracker/UsageReader.cs",
+      "src/TokenUsageTracker/WidgetSettings.cs",
+      "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "src/TokenUsageTracker/TaskHistory.cs"
+    ],
+    "apiHandlerFiles": [
+      "src/TokenUsageTracker/CodexClient.cs"
+    ]
+  },
+  "docCoverage": {
+    "groupsWithDocs": 4,
+    "totalGroups": 7,
+    "coverageRatio": 0.57,
+    "undocumentedGroups": [
+      ".projectmem",
+      "docs",
+      ".omni"
+    ]
+  },
+  "dependencyDirection": [
+    {
+      "dependent": "root",
+      "dependsOn": "scripts"
+    },
+    {
+      "dependent": "scripts",
+      "dependsOn": "src"
+    }
+  ],
+  "fileStats": {
+    "totalFileNodes": 45,
+    "filesPerGroup": {
+      ".github": 1,
+      ".projectmem": 6,
+      "root": 7,
+      "docs": 7,
+      "src": 21,
+      ".omni": 1,
+      "scripts": 2
+    },
+    "nodeTypeCounts": {
+      "pipeline": 1,
+      "document": 17,
+      "config": 2,
+      "file": 25
+    }
+  },
+  "fileFanIn": {
+    "file:scripts/Build.ps1": 2,
+    "document:AGENTS.md": 1,
+    "file:src/TokenUsageTracker/MainWindow.xaml": 2,
+    "file:src/TokenUsageTracker/MainWindow.Tasks.cs": 1,
+    "file:src/TokenUsageTracker/MainWindow.xaml.cs": 2,
+    "file:src/TokenUsageTracker/UsageRing.cs": 2,
+    "file:src/TokenUsageTracker/ClaudeUsage.cs": 3,
+    "file:src/TokenUsageTracker/WindowsShell.cs": 3,
+    "file:src/TokenUsageTracker/TaskHistory.cs": 4,
+    "file:src/TokenUsageTracker/ClaudeTranscripts.cs": 3,
+    "file:src/TokenUsageTracker/UsageReader.cs": 9,
+    "file:src/TokenUsageTracker/WidgetSettings.cs": 2,
+    "file:src/TokenUsageTracker/ClaudeResumeNotices.cs": 1,
+    "file:src/TokenUsageTracker/CodexClient.cs": 5,
+    "file:src/TokenUsageTracker/ResumeController.cs": 2,
+    "file:src/TokenUsageTracker/TaskbarReading.cs": 3,
+    "file:src/TokenUsageTracker/TrayBadge.cs": 1,
+    "file:src/TokenUsageTracker/UsageColors.cs": 2,
+    "file:src/TokenUsageTracker/AppData.cs": 3,
+    "config:src/TokenUsageTracker/TokenUsageTracker.csproj": 1
+  },
+  "fileFanOut": {
+    "file:Build.cmd": 1,
+    "document:CLAUDE.md": 1,
+    "file:Launch.cmd": 1,
+    "file:src/TokenUsageTracker/MainWindow.xaml.cs": 15,
+    "file:src/TokenUsageTracker/MainWindow.Tasks.cs": 7,
+    "file:src/TokenUsageTracker/MainWindow.xaml": 1,
+    "file:src/TokenUsageTracker/App.xaml.cs": 3,
+    "file:src/TokenUsageTracker/ResumeController.cs": 3,
+    "file:src/TokenUsageTracker/TaskbarReading.cs": 1,
+    "file:src/TokenUsageTracker/TrayBadge.cs": 3,
+    "file:src/TokenUsageTracker/UsageColors.cs": 1,
+    "file:src/TokenUsageTracker/WidgetSettings.cs": 1,
+    "file:scripts/Build.ps1": 1,
+    "file:src/TokenUsageTracker/ClaudeResumeNotices.cs": 4,
+    "file:src/TokenUsageTracker/ClaudeTranscripts.cs": 3,
+    "file:src/TokenUsageTracker/ClaudeUsage.cs": 2,
+    "file:src/TokenUsageTracker/CodexClient.cs": 2,
+    "file:src/TokenUsageTracker/TaskHistory.cs": 2
+  }
+}

@@ -1,0 +1,20 @@
+Found 10 batch files (8 logical batches, 2 multi-part):
+  batch-1.json: 1 nodes, 1 edges
+  batch-2.json: 4 nodes, 12 edges
+  batch-3.json: 6 nodes, 45 edges
+  batch-4.json: 4 nodes, 28 edges
+  batch-5-part-1.json: 34 nodes, 97 edges
+  batch-5-part-2.json: 31 nodes, 74 edges
+  batch-6.json: 31 nodes, 53 edges
+  batch-7.json: 9 nodes, 45 edges
+  batch-8-part-1.json: 32 nodes, 83 edges
+  batch-8-part-2.json: 26 nodes, 63 edges
+
+Input: 178 nodes, 501 edges
+
+Output: 178 nodes, 501 edges
+
+Imports edge recovery:
+  Recovered 0 `imports` edges from importMap (45 entries scanned)
+
+Written to C:\Users\F\IdeaProjects\TokenUsageTracker\TokenUsageTracker\.ua\intermediate\assembled-graph.json (216 KB)

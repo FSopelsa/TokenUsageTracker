@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "id": "pipeline:.github/workflows/windows.yml",
+      "type": "pipeline",
+      "name": "windows.yml",
+      "filePath": ".github/workflows/windows.yml",
+      "summary": "GitHub Actions workflow that runs on every push, pull request, or manual dispatch: it installs the .NET 10 SDK on windows-latest, runs scripts/Build.ps1 (checks plus portable publish), and uploads dist/TokenUsageTracker.exe as the TokenUsageTracker-win-x64 artifact.",
+      "tags": [
+        "ci-cd",
+        "github-actions",
+        "build-system",
+        "windows",
+        "artifact-publishing"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "pipeline:.github/workflows/windows.yml",
+      "target": "file:scripts/Build.ps1",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "nodes": [
+    {
+      "id": "document:.projectmem/PROJECT_MAP.md",
+      "type": "document",
+      "name": "PROJECT_MAP.md",
+      "filePath": ".projectmem/PROJECT_MAP.md",
+      "summary": "Auto-generated projectmem project map (from `pjm init`) giving a one-line purpose, the detected GitHub Actions stack, and the top-level docs/scripts/src/tests layout; it still describes the app as a Codex-only widget and is flagged as stale.",
+      "tags": [
+        "documentation",
+        "project-memory",
+        "overview",
+        "generated"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.projectmem/config.toml",
+      "type": "config",
+      "name": "config.toml",
+      "filePath": ".projectmem/config.toml",
+      "summary": "Two-key projectmem configuration setting a 30-day recent-events window for the generated summary and an empty project description.",
+      "tags": [
+        "configuration",
+        "project-memory",
+        "toml"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.projectmem/plan.md",
+      "type": "document",
+      "name": "plan.md",
+      "filePath": ".projectmem/plan.md",
+      "summary": "Empty projectmem intent template with Ideas, Active plans, Next, Someday/maybe, and Shipped sections, explaining that it records planned work while events.jsonl and summary.md record what happened.",
+      "tags": [
+        "documentation",
+        "project-memory",
+        "planning",
+        "template"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:.projectmem/summary.md",
+      "type": "document",
+      "name": "summary.md",
+      "filePath": ".projectmem/summary.md",
+      "summary": "Generated projectmem summary (last updated 2026-12-02) listing two fixed UI issues in MainWindow.xaml.cs, the responsive Both-mode resizing decision, recent notes, and key files such as MainWindow.xaml, UsageRing.cs, and the responsive-layout plan.",
+      "tags": [
+        "documentation",
+        "project-memory",
+        "generated",
+        "changelog"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:.projectmem/PROJECT_MAP.md",
+      "target": "pipeline:.github/workflows/windows.yml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/PROJECT_MAP.md",
+      "target": "document:.projectmem/summary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.projectmem/config.toml",
+      "target": "document:.projectmem/summary.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:.projectmem/plan.md",
+      "target": "document:.projectmem/summary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/plan.md",
+      "target": "document:.projectmem/PROJECT_MAP.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/summary.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/summary.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/summary.md",
+      "target": "file:src/TokenUsageTracker/UsageRing.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/summary.md",
+      "target": "document:.projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/summary.md",
+      "target": "document:.projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/summary.md",
+      "target": "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:.projectmem/summary.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

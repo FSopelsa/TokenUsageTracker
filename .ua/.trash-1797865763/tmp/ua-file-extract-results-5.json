@@ -1,0 +1,4571 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [
+    "src/TokenUsageTracker/App.xaml",
+    "src/TokenUsageTracker/MainWindow.xaml",
+    "src/TokenUsageTracker/TokenUsageTracker.csproj"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/TokenUsageTracker/App.xaml.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 42,
+      "functions": [
+        {
+          "name": "OnStartup",
+          "startLine": 13,
+          "endLine": 37,
+          "params": [
+            "e"
+          ]
+        },
+        {
+          "name": "OnExit",
+          "startLine": 39,
+          "endLine": 45,
+          "params": [
+            "e"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "App",
+          "startLine": 7,
+          "endLine": 46,
+          "methods": [
+            "OnStartup",
+            "OnExit"
+          ],
+          "properties": [
+            "instance",
+            "showRequest",
+            "showListener"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "App",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "OnStartup",
+          "callee": "base.OnStartup",
+          "lineNumber": 15
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "Shutdown",
+          "lineNumber": 19
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "ClaudeUsage.RunStatusLine",
+          "lineNumber": 19
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "new Mutex",
+          "lineNumber": 22
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "new EventWaitHandle",
+          "lineNumber": 24
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "WindowsShell.AllowSetForegroundWindow",
+          "lineNumber": 27
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "showRequest.Set",
+          "lineNumber": 28
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "Shutdown",
+          "lineNumber": 29
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "new MainWindow",
+          "lineNumber": 32
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "ThreadPool.RegisterWaitForSingleObject",
+          "lineNumber": 34
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "Dispatcher.BeginInvoke",
+          "lineNumber": 35
+        },
+        {
+          "caller": "OnStartup",
+          "callee": "window.Show",
+          "lineNumber": 36
+        },
+        {
+          "caller": "OnExit",
+          "callee": "showListener?.Unregister",
+          "lineNumber": 41
+        },
+        {
+          "caller": "OnExit",
+          "callee": "showRequest?.Dispose",
+          "lineNumber": 42
+        },
+        {
+          "caller": "OnExit",
+          "callee": "instance?.Dispose",
+          "lineNumber": 43
+        },
+        {
+          "caller": "OnExit",
+          "callee": "base.OnExit",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/AppData.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 29,
+      "functions": [
+        {
+          "name": "Folder",
+          "startLine": 14,
+          "endLine": 14,
+          "params": [
+            "baseFolder"
+          ]
+        },
+        {
+          "name": "MigrateLegacyFolder",
+          "startLine": 21,
+          "endLine": 33,
+          "params": [
+            "baseFolder"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AppData",
+          "startLine": 7,
+          "endLine": 34,
+          "methods": [
+            "Folder",
+            "MigrateLegacyFolder"
+          ],
+          "properties": [
+            "FolderName",
+            "LegacyFolderName",
+            "DefaultBase"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "FolderName",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "LegacyFolderName",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "DefaultBase",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "Folder",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "MigrateLegacyFolder",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "AppData",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Folder",
+          "callee": "Path.Combine",
+          "lineNumber": 14
+        },
+        {
+          "caller": "MigrateLegacyFolder",
+          "callee": "Path.Combine",
+          "lineNumber": 24
+        },
+        {
+          "caller": "MigrateLegacyFolder",
+          "callee": "Path.Combine",
+          "lineNumber": 25
+        },
+        {
+          "caller": "MigrateLegacyFolder",
+          "callee": "Directory.Exists",
+          "lineNumber": 28
+        },
+        {
+          "caller": "MigrateLegacyFolder",
+          "callee": "Directory.Exists",
+          "lineNumber": 28
+        },
+        {
+          "caller": "MigrateLegacyFolder",
+          "callee": "Directory.Move",
+          "lineNumber": 29
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 83,
+      "nonEmptyLines": 79,
+      "functions": [
+        {
+          "name": "OpenTasks",
+          "startLine": 17,
+          "endLine": 66,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "ShowTaskDetails",
+          "startLine": 68,
+          "endLine": 82,
+          "params": [
+            "task"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MainWindow",
+          "startLine": 11,
+          "endLine": 83,
+          "methods": [
+            "OpenTasks",
+            "ShowTaskDetails"
+          ],
+          "properties": [
+            "history",
+            "transcripts",
+            "historyBusy"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MainWindow",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "OpenTasks",
+          "callee": "latest.TryGetValue",
+          "lineNumber": 27
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new List<(string Name, TaskRanking Ranking)>",
+          "lineNumber": 31
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "Window",
+          "lineNumber": 34
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "groups.Add",
+          "lineNumber": 35
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "Task.Run",
+          "lineNumber": 35
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "history.Read",
+          "lineNumber": 35
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "Window",
+          "lineNumber": 39
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "groups.Add",
+          "lineNumber": 40
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "Task.Run",
+          "lineNumber": 40
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "transcripts.ReadTasks",
+          "lineNumber": 40
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new ContextMenu",
+          "lineNumber": 43
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "menu.Items.Add",
+          "lineNumber": 46
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new Separator",
+          "lineNumber": 46
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "name.ToUpperInvariant",
+          "lineNumber": 47
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "menu.Items.Add",
+          "lineNumber": 48
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new MenuItem",
+          "lineNumber": 48
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new TextBlock",
+          "lineNumber": 48
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "menu.Items.Add",
+          "lineNumber": 49
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new Separator",
+          "lineNumber": 49
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "menu.Items.Add",
+          "lineNumber": 50
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new MenuItem",
+          "lineNumber": 50
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new StackPanel",
+          "lineNumber": 53
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "row.Children.Add",
+          "lineNumber": 54
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new TextBlock",
+          "lineNumber": 54
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "row.Children.Add",
+          "lineNumber": 55
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new TextBlock",
+          "lineNumber": 55
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "new MenuItem",
+          "lineNumber": 56
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "ShowTaskDetails",
+          "lineNumber": 57
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "menu.Items.Add",
+          "lineNumber": 58
+        },
+        {
+          "caller": "OpenTasks",
+          "callee": "MessageBox.Show",
+          "lineNumber": 64
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "new Window",
+          "lineNumber": 70
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "Math.Min",
+          "lineNumber": 72
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "Math.Min",
+          "lineNumber": 72
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "new SolidColorBrush",
+          "lineNumber": 74
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "Color.FromRgb",
+          "lineNumber": 74
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "new TextBox",
+          "lineNumber": 75
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "new Thickness",
+          "lineNumber": 78
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "new Thickness",
+          "lineNumber": 78
+        },
+        {
+          "caller": "ShowTaskDetails",
+          "callee": "details.Show",
+          "lineNumber": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 780,
+      "nonEmptyLines": 735,
+      "functions": [
+        {
+          "name": "MainWindow",
+          "startLine": 63,
+          "endLine": 111,
+          "params": []
+        },
+        {
+          "name": "NewTray",
+          "startLine": 113,
+          "endLine": 119,
+          "params": [
+            "text"
+          ]
+        },
+        {
+          "name": "ShownTools",
+          "startLine": 121,
+          "endLine": 126,
+          "params": []
+        },
+        {
+          "name": "ReadLiveAsync",
+          "startLine": 128,
+          "endLine": 132,
+          "params": [
+            "folder",
+            "token"
+          ]
+        },
+        {
+          "name": "RefreshAsync",
+          "startLine": 134,
+          "endLine": 152,
+          "params": []
+        },
+        {
+          "name": "ShowWhenReadAsync",
+          "startLine": 154,
+          "endLine": 157,
+          "params": [
+            "read"
+          ]
+        },
+        {
+          "name": "IsStale",
+          "startLine": 159,
+          "endLine": 159,
+          "params": [
+            "snapshot",
+            "now"
+          ]
+        },
+        {
+          "name": "PlanOf",
+          "startLine": 160,
+          "endLine": 160,
+          "params": [
+            "snapshot",
+            "fallback"
+          ]
+        },
+        {
+          "name": "ReadCodexAsync",
+          "startLine": 162,
+          "endLine": 210,
+          "params": [
+            "folder"
+          ]
+        },
+        {
+          "name": "ReadClaudeAsync",
+          "startLine": 212,
+          "endLine": 245,
+          "params": [
+            "folder"
+          ]
+        },
+        {
+          "name": "ShowReading",
+          "startLine": 247,
+          "endLine": 261,
+          "params": [
+            "r"
+          ]
+        },
+        {
+          "name": "ShowFooter",
+          "startLine": 263,
+          "endLine": 291,
+          "params": []
+        },
+        {
+          "name": "BrushOf",
+          "startLine": 293,
+          "endLine": 302,
+          "params": [
+            "color"
+          ]
+        },
+        {
+          "name": "ShowWindow",
+          "startLine": 304,
+          "endLine": 337,
+          "params": [
+            "w",
+            "cell",
+            "provider",
+            "now",
+            "readAt",
+            "stale"
+          ]
+        },
+        {
+          "name": "ShowOnTaskbar",
+          "startLine": 340,
+          "endLine": 363,
+          "params": [
+            "now"
+          ]
+        },
+        {
+          "name": "UpdateTray",
+          "startLine": 365,
+          "endLine": 380,
+          "params": [
+            "icon",
+            "current",
+            "shown",
+            "tool",
+            "snapshot",
+            "now"
+          ]
+        },
+        {
+          "name": "ResetTrays",
+          "startLine": 383,
+          "endLine": 394,
+          "params": []
+        },
+        {
+          "name": "ShowResumeBalloon",
+          "startLine": 396,
+          "endLine": 400,
+          "params": [
+            "interruption"
+          ]
+        },
+        {
+          "name": "CopyBalloonCommand",
+          "startLine": 402,
+          "endLine": 406,
+          "params": []
+        },
+        {
+          "name": "CopyResumeCommand",
+          "startLine": 408,
+          "endLine": 413,
+          "params": [
+            "command"
+          ]
+        },
+        {
+          "name": "Countdown",
+          "startLine": 415,
+          "endLine": 416,
+          "params": [
+            "span"
+          ]
+        },
+        {
+          "name": "Age",
+          "startLine": 417,
+          "endLine": 418,
+          "params": [
+            "span"
+          ]
+        },
+        {
+          "name": "DragWidget",
+          "startLine": 420,
+          "endLine": 426,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "RestorePosition",
+          "startLine": 428,
+          "endLine": 448,
+          "params": []
+        },
+        {
+          "name": "SaveSettings",
+          "startLine": 450,
+          "endLine": 456,
+          "params": []
+        },
+        {
+          "name": "RestoreWidget",
+          "startLine": 458,
+          "endLine": 458,
+          "params": []
+        },
+        {
+          "name": "UpdatePin",
+          "startLine": 459,
+          "endLine": 459,
+          "params": []
+        },
+        {
+          "name": "ToggleCompact",
+          "startLine": 460,
+          "endLine": 460,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "SetCompact",
+          "startLine": 462,
+          "endLine": 479,
+          "params": [
+            "compact",
+            "save"
+          ]
+        },
+        {
+          "name": "UpdateResponsiveLayout",
+          "startLine": 481,
+          "endLine": 579,
+          "params": []
+        },
+        {
+          "name": "ResizeWindow",
+          "startLine": 581,
+          "endLine": 585,
+          "params": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "ResizeDragged",
+          "startLine": 587,
+          "endLine": 587,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "ResizeCompleted",
+          "startLine": 588,
+          "endLine": 588,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "ResizeKeyDown",
+          "startLine": 589,
+          "endLine": 596,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "TogglePin",
+          "startLine": 598,
+          "endLine": 598,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "AutoResumeChanged",
+          "startLine": 599,
+          "endLine": 604,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "ConfigureResume",
+          "startLine": 606,
+          "endLine": 617,
+          "params": []
+        },
+        {
+          "name": "RefreshClicked",
+          "startLine": 618,
+          "endLine": 618,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "OpenMenu",
+          "startLine": 619,
+          "endLine": 619,
+          "params": [
+            "sender",
+            "e"
+          ]
+        },
+        {
+          "name": "UpdateProvider",
+          "startLine": 621,
+          "endLine": 645,
+          "params": []
+        },
+        {
+          "name": "SetProvider",
+          "startLine": 647,
+          "endLine": 655,
+          "params": [
+            "provider"
+          ]
+        },
+        {
+          "name": "SetupClaude",
+          "startLine": 657,
+          "endLine": 669,
+          "params": []
+        },
+        {
+          "name": "OpenUrl",
+          "startLine": 671,
+          "endLine": 671,
+          "params": [
+            "url"
+          ]
+        },
+        {
+          "name": "ShowMenu",
+          "startLine": 673,
+          "endLine": 744,
+          "params": []
+        },
+        {
+          "name": "WindowsMenu",
+          "startLine": 746,
+          "endLine": 773,
+          "params": []
+        },
+        {
+          "name": "OnKeyDown",
+          "startLine": 775,
+          "endLine": 779,
+          "params": [
+            "sender",
+            "e"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MainWindow",
+          "startLine": 22,
+          "endLine": 780,
+          "methods": [
+            "MainWindow",
+            "NewTray",
+            "ShownTools",
+            "ReadLiveAsync",
+            "RefreshAsync",
+            "ShowWhenReadAsync",
+            "IsStale",
+            "PlanOf",
+            "ReadCodexAsync",
+            "ReadClaudeAsync",
+            "ShowReading",
+            "ShowFooter",
+            "BrushOf",
+            "ShowWindow",
+            "ShowOnTaskbar",
+            "UpdateTray",
+            "ResetTrays",
+            "ShowResumeBalloon",
+            "CopyBalloonCommand",
+            "CopyResumeCommand",
+            "Countdown",
+            "Age",
+            "DragWidget",
+            "RestorePosition",
+            "SaveSettings",
+            "RestoreWidget",
+            "UpdatePin",
+            "ToggleCompact",
+            "SetCompact",
+            "UpdateResponsiveLayout",
+            "ResizeWindow",
+            "ResizeDragged",
+            "ResizeCompleted",
+            "ResizeKeyDown",
+            "TogglePin",
+            "AutoResumeChanged",
+            "ConfigureResume",
+            "RefreshClicked",
+            "OpenMenu",
+            "UpdateProvider",
+            "SetProvider",
+            "SetupClaude",
+            "OpenUrl",
+            "ShowMenu",
+            "WindowsMenu",
+            "OnKeyDown"
+          ],
+          "properties": [
+            "CodexDashboard",
+            "ClaudeDashboard",
+            "settings",
+            "reader",
+            "resume",
+            "notices",
+            "lifetime",
+            "latest",
+            "mainCells",
+            "claudeCells",
+            "lastLive",
+            "timer",
+            "tray",
+            "trayMenu",
+            "appIcon",
+            "badge",
+            "shownReading",
+            "claudeTray",
+            "claudeBadge",
+            "shownClaudeReading",
+            "balloonCommand",
+            "layoutBoth",
+            "reading",
+            "readLive",
+            "notifyResume",
+            "Green",
+            "Amber",
+            "Red",
+            "Muted",
+            "SourceDim",
+            "LevelBrushes"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MainWindow",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "MainWindow",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "MainWindow",
+          "callee": "InitializeComponent",
+          "lineNumber": 65
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "new Cell",
+          "lineNumber": 68
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "new Cell",
+          "lineNumber": 69
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "new Cell",
+          "lineNumber": 73
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "new Cell",
+          "lineNumber": 74
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "mainCells.Concat",
+          "lineNumber": 76
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "cell.Heading.ColumnDefinitions.Add",
+          "lineNumber": 78
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "new ColumnDefinition",
+          "lineNumber": 78
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "cell.Heading.ColumnDefinitions.Add",
+          "lineNumber": 79
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "new ColumnDefinition",
+          "lineNumber": 79
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "System.Drawing.Icon.ExtractAssociatedIcon",
+          "lineNumber": 83
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "trayMenu.Items.Add",
+          "lineNumber": 84
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "Dispatcher.Invoke",
+          "lineNumber": 84
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "trayMenu.Items.Add",
+          "lineNumber": 85
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "Dispatcher.Invoke",
+          "lineNumber": 85
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "RefreshAsync",
+          "lineNumber": 85
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "trayMenu.Items.Add",
+          "lineNumber": 86
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "Dispatcher.Invoke",
+          "lineNumber": 86
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "NewTray",
+          "lineNumber": 87
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "new TaskbarItemInfo",
+          "lineNumber": 88
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "SetCompact",
+          "lineNumber": 92
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "UpdateProvider",
+          "lineNumber": 93
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "UpdateResponsiveLayout",
+          "lineNumber": 94
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "UpdatePin",
+          "lineNumber": 95
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "RefreshAsync",
+          "lineNumber": 96
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "RestorePosition",
+          "lineNumber": 99
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "ConfigureResume",
+          "lineNumber": 100
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "timer.Start",
+          "lineNumber": 101
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "RefreshAsync",
+          "lineNumber": 102
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "timer.Stop",
+          "lineNumber": 106
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "lifetime.Cancel",
+          "lineNumber": 106
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "resume.Dispose",
+          "lineNumber": 106
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "tray.Dispose",
+          "lineNumber": 107
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "claudeTray?.Dispose",
+          "lineNumber": 107
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "badge?.Dispose",
+          "lineNumber": 107
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "claudeBadge?.Dispose",
+          "lineNumber": 107
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "appIcon.Dispose",
+          "lineNumber": 107
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "SaveSettings",
+          "lineNumber": 109
+        },
+        {
+          "caller": "MainWindow",
+          "callee": "ShowMenu",
+          "lineNumber": 110
+        },
+        {
+          "caller": "NewTray",
+          "callee": "Dispatcher.Invoke",
+          "lineNumber": 116
+        },
+        {
+          "caller": "NewTray",
+          "callee": "Dispatcher.Invoke",
+          "lineNumber": 117
+        },
+        {
+          "caller": "ReadLiveAsync",
+          "callee": "CodexClient.ConnectAsync",
+          "lineNumber": 130
+        },
+        {
+          "caller": "ReadLiveAsync",
+          "callee": "client.ReadUsageAsync",
+          "lineNumber": 131
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "new List<Task>",
+          "lineNumber": 142
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "reads.Add",
+          "lineNumber": 143
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "ShowWhenReadAsync",
+          "lineNumber": 143
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "ReadCodexAsync",
+          "lineNumber": 143
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "reads.Add",
+          "lineNumber": 144
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "ShowWhenReadAsync",
+          "lineNumber": 144
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "ReadClaudeAsync",
+          "lineNumber": 144
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "Task.WhenAll",
+          "lineNumber": 145
+        },
+        {
+          "caller": "RefreshAsync",
+          "callee": "RefreshAsync",
+          "lineNumber": 150
+        },
+        {
+          "caller": "ShowWhenReadAsync",
+          "callee": "ShowReading",
+          "lineNumber": 156
+        },
+        {
+          "caller": "IsStale",
+          "callee": "TimeSpan.FromMinutes",
+          "lineNumber": 159
+        },
+        {
+          "caller": "PlanOf",
+          "callee": "snapshot?.Plan?.Replace('_', ' ').ToUpperInvariant",
+          "lineNumber": 160
+        },
+        {
+          "caller": "PlanOf",
+          "callee": "snapshot?.Plan?.Replace",
+          "lineNumber": 160
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "CancellationTokenSource.CreateLinkedTokenSource",
+          "lineNumber": 169
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "timeout.CancelAfter",
+          "lineNumber": 170
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "TimeSpan.FromSeconds",
+          "lineNumber": 170
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "readLive",
+          "lineNumber": 171
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "Current",
+          "lineNumber": 172
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "Current",
+          "lineNumber": 179
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "new UsageResult",
+          "lineNumber": 180
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "new UsageResult",
+          "lineNumber": 181
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "Task.Run",
+          "lineNumber": 182
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "reader.Read",
+          "lineNumber": 182
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "Current",
+          "lineNumber": 183
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "now.AddMinutes",
+          "lineNumber": 189
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "Age",
+          "lineNumber": 190
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "resume.TickAsync",
+          "lineNumber": 194
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "File.Exists",
+          "lineNumber": 196
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "CodexClient.DesktopSocket",
+          "lineNumber": 196
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "Current",
+          "lineNumber": 201
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "recovery.StartsWith",
+          "lineNumber": 203
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "PlanOf",
+          "lineNumber": 205
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "Age",
+          "lineNumber": 206
+        },
+        {
+          "caller": "ReadCodexAsync",
+          "callee": "IsStale",
+          "lineNumber": 207
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "Task.Run",
+          "lineNumber": 215
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "ClaudeUsage.Read",
+          "lineNumber": 215
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "Current",
+          "lineNumber": 216
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "now.AddMinutes",
+          "lineNumber": 221
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "Age",
+          "lineNumber": 222
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "Task.Run",
+          "lineNumber": 223
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "ClaudeUsage.GetStatusLineState",
+          "lineNumber": 223
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "Current",
+          "lineNumber": 224
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "notices.ScanSince",
+          "lineNumber": 227
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "Task.Run",
+          "lineNumber": 228
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "transcripts.Interruptions",
+          "lineNumber": 228
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "Current",
+          "lineNumber": 229
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "notices.Tick",
+          "lineNumber": 230
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "notifyResume",
+          "lineNumber": 230
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "cache.Describe",
+          "lineNumber": 237
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "PlanOf",
+          "lineNumber": 238
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "Age",
+          "lineNumber": 239
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "IsStale",
+          "lineNumber": 240
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "cache?.Describe",
+          "lineNumber": 241
+        },
+        {
+          "caller": "ReadClaudeAsync",
+          "callee": "TimeSpan.FromMinutes",
+          "lineNumber": 242
+        },
+        {
+          "caller": "ShowReading",
+          "callee": "IsStale",
+          "lineNumber": 254
+        },
+        {
+          "caller": "ShowReading",
+          "callee": "ShowWindow",
+          "lineNumber": 256
+        },
+        {
+          "caller": "ShowReading",
+          "callee": "ShowWindow",
+          "lineNumber": 257
+        },
+        {
+          "caller": "ShowReading",
+          "callee": "ShowFooter",
+          "lineNumber": 259
+        },
+        {
+          "caller": "ShowReading",
+          "callee": "ShowOnTaskbar",
+          "lineNumber": 260
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "ShownTools().Select(t => latest.GetValueOrDefault(t)).OfType<ProviderReading>().ToList",
+          "lineNumber": 265
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "ShownTools().Select(t => latest.GetValueOrDefault(t)).OfType<ProviderReading>",
+          "lineNumber": 265
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "ShownTools().Select",
+          "lineNumber": 265
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "ShownTools",
+          "lineNumber": 265
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "latest.GetValueOrDefault",
+          "lineNumber": 265
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "string.Join",
+          "lineNumber": 280
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "shown.Select",
+          "lineNumber": 280
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "shown.Any",
+          "lineNumber": 281
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "shown.FirstOrDefault",
+          "lineNumber": 283
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "string.Join",
+          "lineNumber": 286
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "shown.Select",
+          "lineNumber": 286
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "string.Join",
+          "lineNumber": 287
+        },
+        {
+          "caller": "ShowFooter",
+          "callee": "shown.Select",
+          "lineNumber": 287
+        },
+        {
+          "caller": "BrushOf",
+          "callee": "LevelBrushes.TryGetValue",
+          "lineNumber": 295
+        },
+        {
+          "caller": "BrushOf",
+          "callee": "new SolidColorBrush",
+          "lineNumber": 297
+        },
+        {
+          "caller": "BrushOf",
+          "callee": "Color.FromRgb",
+          "lineNumber": 297
+        },
+        {
+          "caller": "BrushOf",
+          "callee": "brush.Freeze",
+          "lineNumber": 298
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "text.Replace",
+          "lineNumber": 306
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "Label",
+          "lineNumber": 310
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "cell.Ring.SetReading",
+          "lineNumber": 313
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "Label",
+          "lineNumber": 316
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "w.IsExpired",
+          "lineNumber": 317
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "TaskbarReading.LevelOf",
+          "lineNumber": 318
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "BrushOf",
+          "lineNumber": 319
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "UsageColors.Text",
+          "lineNumber": 319
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "BrushOf",
+          "lineNumber": 320
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "UsageColors.Bar",
+          "lineNumber": 320
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "w.Remaining.ToString",
+          "lineNumber": 321
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "w.RunsOutAt",
+          "lineNumber": 323
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "TimeSpan.FromDays",
+          "lineNumber": 325
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "at.ToLocalTime().ToString",
+          "lineNumber": 325
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "at.ToLocalTime",
+          "lineNumber": 325
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "at.ToLocalTime().ToString",
+          "lineNumber": 326
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "at.ToLocalTime",
+          "lineNumber": 326
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "Countdown",
+          "lineNumber": 328
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "w.ResetsAt?.ToLocalTime().ToString",
+          "lineNumber": 329
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "w.ResetsAt?.ToLocalTime",
+          "lineNumber": 329
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "e.ToLocalTime",
+          "lineNumber": 330
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "w.Remaining.ToString",
+          "lineNumber": 333
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "w.ResetsAt?.ToLocalTime().ToString",
+          "lineNumber": 334
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "w.ResetsAt?.ToLocalTime",
+          "lineNumber": 334
+        },
+        {
+          "caller": "ShowWindow",
+          "callee": "cell.Ring.SetReading",
+          "lineNumber": 335
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "ShownTools",
+          "lineNumber": 342
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "latest.TryGetValue",
+          "lineNumber": 343
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "TaskbarReading.TrayText",
+          "lineNumber": 344
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "Snapshot",
+          "lineNumber": 344
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "Snapshot",
+          "lineNumber": 344
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "Age",
+          "lineNumber": 344
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "UpdateTray",
+          "lineNumber": 345
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "Snapshot",
+          "lineNumber": 345
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "Text",
+          "lineNumber": 346
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "UpdateTray",
+          "lineNumber": 349
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "Snapshot",
+          "lineNumber": 349
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "Text",
+          "lineNumber": 350
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "TaskbarReading.Lowest",
+          "lineNumber": 352
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "tools.Select",
+          "lineNumber": 352
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "Snapshot",
+          "lineNumber": 352
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "string.Join",
+          "lineNumber": 353
+        },
+        {
+          "caller": "ShowOnTaskbar",
+          "callee": "tools.Select",
+          "lineNumber": 353
+        },
+        {
+          "caller": "UpdateTray",
+          "callee": "TaskbarReading.From",
+          "lineNumber": 367
+        },
+        {
+          "caller": "UpdateTray",
+          "callee": "TrayBadge.Render",
+          "lineNumber": 374
+        },
+        {
+          "caller": "UpdateTray",
+          "callee": "previous?.Dispose",
+          "lineNumber": 379
+        },
+        {
+          "caller": "ResetTrays",
+          "callee": "badge?.Dispose",
+          "lineNumber": 387
+        },
+        {
+          "caller": "ResetTrays",
+          "callee": "claudeBadge?.Dispose",
+          "lineNumber": 390
+        },
+        {
+          "caller": "ResetTrays",
+          "callee": "claudeTray.Dispose",
+          "lineNumber": 392
+        },
+        {
+          "caller": "ResetTrays",
+          "callee": "NewTray",
+          "lineNumber": 393
+        },
+        {
+          "caller": "ShowResumeBalloon",
+          "callee": "ClaudeResumeNotices.Command",
+          "lineNumber": 398
+        },
+        {
+          "caller": "ShowResumeBalloon",
+          "callee": "(claudeTray ?? tray).ShowBalloonTip",
+          "lineNumber": 399
+        },
+        {
+          "caller": "ShowResumeBalloon",
+          "callee": "ClaudeResumeNotices.Message",
+          "lineNumber": 399
+        },
+        {
+          "caller": "CopyBalloonCommand",
+          "callee": "CopyResumeCommand",
+          "lineNumber": 404
+        },
+        {
+          "caller": "CopyBalloonCommand",
+          "callee": "RestoreWidget",
+          "lineNumber": 405
+        },
+        {
+          "caller": "CopyResumeCommand",
+          "callee": "Clipboard.SetText",
+          "lineNumber": 410
+        },
+        {
+          "caller": "CopyResumeCommand",
+          "callee": "MessageBox.Show",
+          "lineNumber": 412
+        },
+        {
+          "caller": "Countdown",
+          "callee": "Math.Max",
+          "lineNumber": 416
+        },
+        {
+          "caller": "Countdown",
+          "callee": "Math.Ceiling",
+          "lineNumber": 416
+        },
+        {
+          "caller": "DragWidget",
+          "callee": "VisualTreeHelper.GetParent",
+          "lineNumber": 423
+        },
+        {
+          "caller": "DragWidget",
+          "callee": "DragMove",
+          "lineNumber": 425
+        },
+        {
+          "caller": "DragWidget",
+          "callee": "SaveSettings",
+          "lineNumber": 425
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "VisualTreeHelper.GetDpi",
+          "lineNumber": 433
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "new Rect",
+          "lineNumber": 434
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "PointToScreen",
+          "lineNumber": 434
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "new Point",
+          "lineNumber": 434
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "new Size",
+          "lineNumber": 434
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "double.IsFinite",
+          "lineNumber": 435
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "double.IsFinite",
+          "lineNumber": 435
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "Array.Exists",
+          "lineNumber": 435
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "Rect.Intersect",
+          "lineNumber": 438
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "new Rect",
+          "lineNumber": 438
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "Math.Max",
+          "lineNumber": 443
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "Math.Min",
+          "lineNumber": 443
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "Math.Max",
+          "lineNumber": 444
+        },
+        {
+          "caller": "RestorePosition",
+          "callee": "Math.Min",
+          "lineNumber": 444
+        },
+        {
+          "caller": "SaveSettings",
+          "callee": "settings.RememberSize",
+          "lineNumber": 454
+        },
+        {
+          "caller": "SaveSettings",
+          "callee": "settings.Save",
+          "lineNumber": 455
+        },
+        {
+          "caller": "RestoreWidget",
+          "callee": "Show",
+          "lineNumber": 458
+        },
+        {
+          "caller": "RestoreWidget",
+          "callee": "RestorePosition",
+          "lineNumber": 458
+        },
+        {
+          "caller": "RestoreWidget",
+          "callee": "Activate",
+          "lineNumber": 458
+        },
+        {
+          "caller": "ToggleCompact",
+          "callee": "SetCompact",
+          "lineNumber": 460
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "SaveSettings",
+          "lineNumber": 464
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "Math.Max",
+          "lineNumber": 469
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "Math.Max",
+          "lineNumber": 470
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "settings.WindowSize",
+          "lineNumber": 471
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "Math.Clamp",
+          "lineNumber": 472
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "Math.Clamp",
+          "lineNumber": 473
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "AutomationProperties.SetName",
+          "lineNumber": 475
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "ModeButton.ToolTip.ToString",
+          "lineNumber": 475
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "UpdateResponsiveLayout",
+          "lineNumber": 476
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "ShowFooter",
+          "lineNumber": 477
+        },
+        {
+          "caller": "SetCompact",
+          "callee": "SaveSettings",
+          "lineNumber": 478
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 498
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 499
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 500
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 501
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new CornerRadius",
+          "lineNumber": 502
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new CornerRadius",
+          "lineNumber": 505
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 506
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 518
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new GridLength",
+          "lineNumber": 520
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new GridLength",
+          "lineNumber": 520
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetRow",
+          "lineNumber": 521
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetColumn",
+          "lineNumber": 522
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 523
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 524
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 527
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 531
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetColumnSpan",
+          "lineNumber": 536
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetRow",
+          "lineNumber": 540
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetColumn",
+          "lineNumber": 541
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetColumnSpan",
+          "lineNumber": 542
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new GridLength",
+          "lineNumber": 543
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new GridLength",
+          "lineNumber": 544
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new GridLength",
+          "lineNumber": 546
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetRow",
+          "lineNumber": 547
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetColumn",
+          "lineNumber": 548
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 549
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 550
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 551
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 552
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 558
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 559
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "mainCells.Concat",
+          "lineNumber": 560
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new GridLength",
+          "lineNumber": 564
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetColumnSpan",
+          "lineNumber": 565
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetRow",
+          "lineNumber": 566
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetColumn",
+          "lineNumber": 567
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "Grid.SetColumnSpan",
+          "lineNumber": 568
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 571
+        },
+        {
+          "caller": "UpdateResponsiveLayout",
+          "callee": "new Thickness",
+          "lineNumber": 574
+        },
+        {
+          "caller": "ResizeWindow",
+          "callee": "Math.Clamp",
+          "lineNumber": 583
+        },
+        {
+          "caller": "ResizeWindow",
+          "callee": "Math.Clamp",
+          "lineNumber": 584
+        },
+        {
+          "caller": "ResizeDragged",
+          "callee": "ResizeWindow",
+          "lineNumber": 587
+        },
+        {
+          "caller": "ResizeCompleted",
+          "callee": "SaveSettings",
+          "lineNumber": 588
+        },
+        {
+          "caller": "ResizeKeyDown",
+          "callee": "ResizeWindow",
+          "lineNumber": 592
+        },
+        {
+          "caller": "ResizeKeyDown",
+          "callee": "SaveSettings",
+          "lineNumber": 594
+        },
+        {
+          "caller": "TogglePin",
+          "callee": "UpdatePin",
+          "lineNumber": 598
+        },
+        {
+          "caller": "TogglePin",
+          "callee": "SaveSettings",
+          "lineNumber": 598
+        },
+        {
+          "caller": "AutoResumeChanged",
+          "callee": "ConfigureResume",
+          "lineNumber": 603
+        },
+        {
+          "caller": "ConfigureResume",
+          "callee": "resume.Configure",
+          "lineNumber": 608
+        },
+        {
+          "caller": "ConfigureResume",
+          "callee": "notices.Configure",
+          "lineNumber": 614
+        },
+        {
+          "caller": "ConfigureResume",
+          "callee": "SaveSettings",
+          "lineNumber": 615
+        },
+        {
+          "caller": "ConfigureResume",
+          "callee": "RefreshAsync",
+          "lineNumber": 616
+        },
+        {
+          "caller": "RefreshClicked",
+          "callee": "RefreshAsync",
+          "lineNumber": 618
+        },
+        {
+          "caller": "OpenMenu",
+          "callee": "ShowMenu",
+          "lineNumber": 619
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "latest.Clear",
+          "lineNumber": 623
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "AutomationProperties.SetName",
+          "lineNumber": 629
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "RefreshButton.ToolTip.ToString",
+          "lineNumber": 629
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "ShowWindow",
+          "lineNumber": 631
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "ShowWindow",
+          "lineNumber": 632
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "settings.Provider.ToUpperInvariant",
+          "lineNumber": 634
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "ResetTrays",
+          "lineNumber": 636
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "ShowOnTaskbar",
+          "lineNumber": 637
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "SetCompact",
+          "lineNumber": 643
+        },
+        {
+          "caller": "UpdateProvider",
+          "callee": "UpdateResponsiveLayout",
+          "lineNumber": 644
+        },
+        {
+          "caller": "SetProvider",
+          "callee": "SaveSettings",
+          "lineNumber": 650
+        },
+        {
+          "caller": "SetProvider",
+          "callee": "UpdateProvider",
+          "lineNumber": 653
+        },
+        {
+          "caller": "SetProvider",
+          "callee": "ConfigureResume",
+          "lineNumber": 654
+        },
+        {
+          "caller": "SetupClaude",
+          "callee": "ClaudeUsage.ConfigureStatusLine",
+          "lineNumber": 661
+        },
+        {
+          "caller": "SetupClaude",
+          "callee": "MessageBox.Show",
+          "lineNumber": 662
+        },
+        {
+          "caller": "SetupClaude",
+          "callee": "MessageBox.Show",
+          "lineNumber": 668
+        },
+        {
+          "caller": "OpenUrl",
+          "callee": "Process.Start",
+          "lineNumber": 671
+        },
+        {
+          "caller": "OpenUrl",
+          "callee": "new ProcessStartInfo",
+          "lineNumber": 671
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new ContextMenu",
+          "lineNumber": 675
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 676
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "action",
+          "lineNumber": 676
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 677
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Item",
+          "lineNumber": 677
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 678
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 681
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "SetProvider",
+          "lineNumber": 682
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "providers.Items.Add",
+          "lineNumber": 683
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 685
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Add",
+          "lineNumber": 686
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "RefreshAsync",
+          "lineNumber": 686
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 689
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 691
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 692
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new RadioButton",
+          "lineNumber": 695
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new Thickness",
+          "lineNumber": 695
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "ConfigureResume",
+          "lineNumber": 696
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "targets.Items.Add",
+          "lineNumber": 697
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 697
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 699
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Add",
+          "lineNumber": 703
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 704
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "ConfigureResume",
+          "lineNumber": 705
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 706
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 709
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 713
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new TextBlock",
+          "lineNumber": 713
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "UsageTask.Short",
+          "lineNumber": 713
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "ClaudeResumeNotices.Message",
+          "lineNumber": 713
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "ClaudeResumeNotices.Command",
+          "lineNumber": 714
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "entry.Items.Add",
+          "lineNumber": 714
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Item",
+          "lineNumber": 714
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "CopyResumeCommand",
+          "lineNumber": 714
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "entry.Items.Add",
+          "lineNumber": 715
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Item",
+          "lineNumber": 715
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "notices.Dismiss",
+          "lineNumber": 715
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "sessions.Items.Add",
+          "lineNumber": 716
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 718
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Add",
+          "lineNumber": 721
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "TogglePin",
+          "lineNumber": 721
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new RoutedEventArgs",
+          "lineNumber": 721
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 724
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "dashboards.Items.Add",
+          "lineNumber": 725
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Item",
+          "lineNumber": 725
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "OpenUrl",
+          "lineNumber": 725
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "dashboards.Items.Add",
+          "lineNumber": 726
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Item",
+          "lineNumber": 726
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "OpenUrl",
+          "lineNumber": 726
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 727
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Add",
+          "lineNumber": 729
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "OpenUrl",
+          "lineNumber": 729
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Add",
+          "lineNumber": 732
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "dialog.ShowDialog",
+          "lineNumber": 735
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "ConfigureResume",
+          "lineNumber": 735
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Add",
+          "lineNumber": 737
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "ConfigureResume",
+          "lineNumber": 737
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 739
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "WindowsMenu",
+          "lineNumber": 739
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "menu.Items.Add",
+          "lineNumber": 740
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "new Separator",
+          "lineNumber": 740
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Add",
+          "lineNumber": 741
+        },
+        {
+          "caller": "ShowMenu",
+          "callee": "Add",
+          "lineNumber": 742
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 749
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "new MenuItem",
+          "lineNumber": 752
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "apply",
+          "lineNumber": 755
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "MessageBox.Show",
+          "lineNumber": 757
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "windows.Items.Add",
+          "lineNumber": 759
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "Toggle",
+          "lineNumber": 761
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "SaveSettings",
+          "lineNumber": 761
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "WindowsShell.StartsWithWindows",
+          "lineNumber": 763
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "WindowsShell.HasStartMenuShortcut",
+          "lineNumber": 763
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "Toggle",
+          "lineNumber": 765
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "WindowsShell.SetStartsWithWindows",
+          "lineNumber": 765
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "Toggle",
+          "lineNumber": 766
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "WindowsShell.SetStartMenuShortcut",
+          "lineNumber": 768
+        },
+        {
+          "caller": "WindowsMenu",
+          "callee": "MessageBox.Show",
+          "lineNumber": 769
+        },
+        {
+          "caller": "OnKeyDown",
+          "callee": "RefreshAsync",
+          "lineNumber": 777
+        },
+        {
+          "caller": "OnKeyDown",
+          "callee": "Hide",
+          "lineNumber": 778
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 46,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/ResumeController.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 356,
+      "nonEmptyLines": 341,
+      "functions": [
+        {
+          "name": "ResumeController",
+          "startLine": 46,
+          "endLine": 58,
+          "params": [
+            "path",
+            "connect"
+          ]
+        },
+        {
+          "name": "Configure",
+          "startLine": 60,
+          "endLine": 71,
+          "params": [
+            "on",
+            "target",
+            "home",
+            "now"
+          ]
+        },
+        {
+          "name": "Save",
+          "startLine": 73,
+          "endLine": 78,
+          "params": []
+        },
+        {
+          "name": "TickAsync",
+          "startLine": 80,
+          "endLine": 181,
+          "params": [
+            "live",
+            "token"
+          ]
+        },
+        {
+          "name": "IsFailedTurn",
+          "startLine": 183,
+          "endLine": 191,
+          "params": [
+            "response",
+            "task"
+          ]
+        },
+        {
+          "name": "CliStartInfo",
+          "startLine": 193,
+          "endLine": 227,
+          "params": [
+            "task",
+            "home",
+            "executable"
+          ]
+        },
+        {
+          "name": "ObserveCliAsync",
+          "startLine": 229,
+          "endLine": 262,
+          "params": [
+            "process",
+            "entry"
+          ]
+        },
+        {
+          "name": "Scan",
+          "startLine": 264,
+          "endLine": 284,
+          "params": [
+            "home"
+          ]
+        },
+        {
+          "name": "ReadInterrupted",
+          "startLine": 286,
+          "endLine": 349,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "Dispose",
+          "startLine": 351,
+          "endLine": 355,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "InterruptedTask",
+          "startLine": 12,
+          "endLine": 13,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ResumeEntry",
+          "startLine": 15,
+          "endLine": 21,
+          "methods": [],
+          "properties": [
+            "Task",
+            "Stage",
+            "QueueId",
+            "StartedTurn"
+          ]
+        },
+        {
+          "name": "ResumeState",
+          "startLine": 23,
+          "endLine": 30,
+          "methods": [],
+          "properties": [
+            "Home",
+            "Target",
+            "EnabledAt",
+            "Account",
+            "Entries"
+          ]
+        },
+        {
+          "name": "ResumeController",
+          "startLine": 32,
+          "endLine": 356,
+          "methods": [
+            "ResumeController",
+            "Configure",
+            "Save",
+            "TickAsync",
+            "IsFailedTurn",
+            "CliStartInfo",
+            "ObserveCliAsync",
+            "Scan",
+            "ReadInterrupted",
+            "Dispose"
+          ],
+          "properties": [
+            "Prompt",
+            "statePath",
+            "connect",
+            "state",
+            "cache",
+            "running",
+            "revision",
+            "enabled",
+            "pendingCancellation",
+            "Status",
+            "PendingCount"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "InterruptedTask",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "Task",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "Stage",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "QueueId",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "StartedTurn",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "ResumeEntry",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "Home",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "Target",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "EnabledAt",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "Account",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "Entries",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "ResumeState",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "Prompt",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "Status",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "PendingCount",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "ResumeController",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "Configure",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "TickAsync",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "IsFailedTurn",
+          "line": 183,
+          "isDefault": false
+        },
+        {
+          "name": "CliStartInfo",
+          "line": 193,
+          "isDefault": false
+        },
+        {
+          "name": "ReadInterrupted",
+          "line": 286,
+          "isDefault": false
+        },
+        {
+          "name": "Dispose",
+          "line": 351,
+          "isDefault": false
+        },
+        {
+          "name": "ResumeController",
+          "line": 32,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ResumeController",
+          "callee": "AppData.MigrateLegacyFolder",
+          "lineNumber": 49
+        },
+        {
+          "caller": "ResumeController",
+          "callee": "System.IO.Path.Combine",
+          "lineNumber": 50
+        },
+        {
+          "caller": "ResumeController",
+          "callee": "AppData.Folder",
+          "lineNumber": 50
+        },
+        {
+          "caller": "ResumeController",
+          "callee": "JsonSerializer.Deserialize<ResumeState>",
+          "lineNumber": 53
+        },
+        {
+          "caller": "ResumeController",
+          "callee": "File.ReadAllText",
+          "lineNumber": 53
+        },
+        {
+          "caller": "ResumeController",
+          "callee": "state.Entries.Any",
+          "lineNumber": 54
+        },
+        {
+          "caller": "ResumeController",
+          "callee": "state.Entries.Values.Where",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Configure",
+          "callee": "pendingCancellation.Cancel",
+          "lineNumber": 64
+        },
+        {
+          "caller": "Configure",
+          "callee": "pendingCancellation.Dispose",
+          "lineNumber": 64
+        },
+        {
+          "caller": "Configure",
+          "callee": "cache.Clear",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Configure",
+          "callee": "Save",
+          "lineNumber": 69
+        },
+        {
+          "caller": "Save",
+          "callee": "Directory.CreateDirectory",
+          "lineNumber": 75
+        },
+        {
+          "caller": "Save",
+          "callee": "System.IO.Path.GetDirectoryName",
+          "lineNumber": 75
+        },
+        {
+          "caller": "Save",
+          "callee": "File.WriteAllText",
+          "lineNumber": 76
+        },
+        {
+          "caller": "Save",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 76
+        },
+        {
+          "caller": "Save",
+          "callee": "new JsonSerializerOptions",
+          "lineNumber": 76
+        },
+        {
+          "caller": "Save",
+          "callee": "File.Move",
+          "lineNumber": 77
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "state.Entries.Clear",
+          "lineNumber": 87
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Task.Run",
+          "lineNumber": 92
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Scan",
+          "lineNumber": 92
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "tasks.ToDictionary",
+          "lineNumber": 95
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "byChat.TryGetValue",
+          "lineNumber": 98
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "tasks.Where",
+          "lineNumber": 103
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "state.Entries.TryGetValue",
+          "lineNumber": 105
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 108
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "state.Entries.Values.Where(e => e.Stage == \"Waiting\").OrderBy(e => e.Task.FailedAt).ToArray",
+          "lineNumber": 109
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "state.Entries.Values.Where(e => e.Stage == \"Waiting\").OrderBy",
+          "lineNumber": 109
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "state.Entries.Values.Where",
+          "lineNumber": 109
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "state.Entries.Values.Any",
+          "lineNumber": 112
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "state.Entries.Values.Any",
+          "lineNumber": 113
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "live.CanResume",
+          "lineNumber": 118
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "new[] { live.Snapshot.Primary, live.Snapshot.Secondary }.OfType<UsageWindow>()\r\n                .Where(w => w.UsedPercent >= 100 && w.ResetsAt > DateTimeOffset.UtcNow).Select(w => w.ResetsAt).ToArray",
+          "lineNumber": 120
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "new[] { live.Snapshot.Primary, live.Snapshot.Secondary }.OfType<UsageWindow>()\r\n                .Where(w => w.UsedPercent >= 100 && w.ResetsAt > DateTimeOffset.UtcNow).Select",
+          "lineNumber": 120
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "new[] { live.Snapshot.Primary, live.Snapshot.Secondary }.OfType<UsageWindow>()\r\n                .Where",
+          "lineNumber": 120
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "new[] { live.Snapshot.Primary, live.Snapshot.Secondary }.OfType<UsageWindow>",
+          "lineNumber": 120
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "resets.Max()!.Value.ToLocalTime",
+          "lineNumber": 122
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "resets.Max",
+          "lineNumber": 122
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "CancellationTokenSource.CreateLinkedTokenSource",
+          "lineNumber": 131
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "timeout.CancelAfter",
+          "lineNumber": 132
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "TimeSpan.FromSeconds",
+          "lineNumber": 132
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "connect",
+          "lineNumber": 134
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "client.ReadUsageAsync",
+          "lineNumber": 135
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "fresh.CanResume",
+          "lineNumber": 138
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "ReadInterrupted",
+          "lineNumber": 139
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Directory.Exists",
+          "lineNumber": 140
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 142
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "client.RequestAsync",
+          "lineNumber": 147
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "IsFailedTurn",
+          "lineNumber": 148
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "new IOException",
+          "lineNumber": 148
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "CliStartInfo",
+          "lineNumber": 150
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 151
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "ReadInterrupted",
+          "lineNumber": 152
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 153
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 154
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "new Process",
+          "lineNumber": 155
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "process.Start",
+          "lineNumber": 157
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "new IOException",
+          "lineNumber": 157
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "running.Add",
+          "lineNumber": 158
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "process.BeginErrorReadLine",
+          "lineNumber": 159
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 160
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "ObserveCliAsync",
+          "lineNumber": 161
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 165
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "client.ResumeDesktopAsync",
+          "lineNumber": 166
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 166
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 167
+        },
+        {
+          "caller": "TickAsync",
+          "callee": "Save",
+          "lineNumber": 176
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Get",
+          "lineNumber": 185
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Get",
+          "lineNumber": 185
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Text",
+          "lineNumber": 186
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Text",
+          "lineNumber": 186
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Get",
+          "lineNumber": 186
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "turns.GetArrayLength",
+          "lineNumber": 187
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "turns.GetArrayLength",
+          "lineNumber": 188
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Text",
+          "lineNumber": 189
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Text",
+          "lineNumber": 189
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Text",
+          "lineNumber": 190
+        },
+        {
+          "caller": "IsFailedTurn",
+          "callee": "Json.Get",
+          "lineNumber": 190
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 195
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "Json.Text",
+          "lineNumber": 197
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "new IOException",
+          "lineNumber": 199
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "Guid.TryParse",
+          "lineNumber": 200
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "string.IsNullOrWhiteSpace",
+          "lineNumber": 200
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "System.IO.Path.IsPathFullyQualified",
+          "lineNumber": 200
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "new IOException",
+          "lineNumber": 201
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "CodexClient.StartInfo",
+          "lineNumber": 202
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "CodexClient.FindExecutable",
+          "lineNumber": 202
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 203
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 204
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "Json.Get",
+          "lineNumber": 208
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "roots.EnumerateArray().Any",
+          "lineNumber": 209
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "roots.EnumerateArray",
+          "lineNumber": 209
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "System.IO.Path.IsPathFullyQualified",
+          "lineNumber": 209
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "r.GetString",
+          "lineNumber": 209
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "new IOException",
+          "lineNumber": 210
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "start.ArgumentList.Add",
+          "lineNumber": 211
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "start.ArgumentList.Add",
+          "lineNumber": 211
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "Config",
+          "lineNumber": 212
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "string.Join",
+          "lineNumber": 212
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "roots.EnumerateArray().Select",
+          "lineNumber": 212
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "roots.EnumerateArray",
+          "lineNumber": 212
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 212
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "r.GetString",
+          "lineNumber": 212
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "Json.Get",
+          "lineNumber": 215
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "new IOException",
+          "lineNumber": 216
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "Config",
+          "lineNumber": 217
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "start.ArgumentList.Add",
+          "lineNumber": 222
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "start.ArgumentList.Add",
+          "lineNumber": 222
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 222
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "start.ArgumentList.Add",
+          "lineNumber": 224
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "start.ArgumentList.Add",
+          "lineNumber": 224
+        },
+        {
+          "caller": "CliStartInfo",
+          "callee": "start.ArgumentList.Add",
+          "lineNumber": 224
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "process.StandardOutput.ReadLineAsync",
+          "lineNumber": 235
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 239
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "Json.Text",
+          "lineNumber": 240
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "Json.Text",
+          "lineNumber": 243
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "process.Kill",
+          "lineNumber": 244
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "process.WaitForExitAsync",
+          "lineNumber": 251
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "Save",
+          "lineNumber": 254
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "running.Remove",
+          "lineNumber": 261
+        },
+        {
+          "caller": "ObserveCliAsync",
+          "callee": "process.Dispose",
+          "lineNumber": 261
+        },
+        {
+          "caller": "Scan",
+          "callee": "System.IO.Path.Combine",
+          "lineNumber": 266
+        },
+        {
+          "caller": "Scan",
+          "callee": "Directory.Exists",
+          "lineNumber": 267
+        },
+        {
+          "caller": "Scan",
+          "callee": "Directory.GetFiles",
+          "lineNumber": 268
+        },
+        {
+          "caller": "Scan",
+          "callee": "paths.ToHashSet",
+          "lineNumber": 269
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.Keys.Where(p => !present.Contains(p)).ToArray",
+          "lineNumber": 270
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.Keys.Where",
+          "lineNumber": 270
+        },
+        {
+          "caller": "Scan",
+          "callee": "present.Contains",
+          "lineNumber": 270
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.Remove",
+          "lineNumber": 270
+        },
+        {
+          "caller": "Scan",
+          "callee": "new FileInfo",
+          "lineNumber": 277
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.TryGetValue",
+          "lineNumber": 278
+        },
+        {
+          "caller": "Scan",
+          "callee": "ReadInterrupted",
+          "lineNumber": 279
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.Values.Select(v => v.Task).OfType<InterruptedTask>().GroupBy(t => t.ChatId).Select(g => g.MaxBy(t => t.FailedAt)!).ToList",
+          "lineNumber": 283
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.Values.Select(v => v.Task).OfType<InterruptedTask>().GroupBy(t => t.ChatId).Select",
+          "lineNumber": 283
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.Values.Select(v => v.Task).OfType<InterruptedTask>().GroupBy",
+          "lineNumber": 283
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.Values.Select(v => v.Task).OfType<InterruptedTask>",
+          "lineNumber": 283
+        },
+        {
+          "caller": "Scan",
+          "callee": "cache.Values.Select",
+          "lineNumber": 283
+        },
+        {
+          "caller": "Scan",
+          "callee": "g.MaxBy",
+          "lineNumber": 283
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "new FileStream",
+          "lineNumber": 290
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "stream.Seek",
+          "lineNumber": 292
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "stream.ReadByte",
+          "lineNumber": 293
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "stream.Seek",
+          "lineNumber": 294
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "new StreamReader",
+          "lineNumber": 295
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "head.ReadLine",
+          "lineNumber": 296
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 298
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Get",
+          "lineNumber": 299
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 300
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 300
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 300
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 301
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Guid.TryParse",
+          "lineNumber": 301
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Math.Max",
+          "lineNumber": 307
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "stream.Seek",
+          "lineNumber": 308
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "new StreamReader",
+          "lineNumber": 309
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "tail.ReadLine",
+          "lineNumber": 310
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "tail.ReadLine",
+          "lineNumber": 315
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 319
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Get",
+          "lineNumber": 320
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 321
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 321
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "payload.Clone",
+          "lineNumber": 322
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 323
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Get",
+          "lineNumber": 328
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 329
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "DateTimeOffset.TryParse",
+          "lineNumber": 330
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 330
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 331
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 331
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 332
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 332
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 332
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Get",
+          "lineNumber": 333
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 335
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Get",
+          "lineNumber": 337
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "DateTimeOffset.UtcNow.AddSeconds",
+          "lineNumber": 338
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 339
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "sandbox.GetRawText",
+          "lineNumber": 340
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Json.Text",
+          "lineNumber": 340
+        },
+        {
+          "caller": "ReadInterrupted",
+          "callee": "Math.Min",
+          "lineNumber": 345
+        },
+        {
+          "caller": "Dispose",
+          "callee": "pendingCancellation.Cancel",
+          "lineNumber": 353
+        },
+        {
+          "caller": "Dispose",
+          "callee": "pendingCancellation.Dispose",
+          "lineNumber": 353
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 23,
+        "functionCount": 10,
+        "classCount": 4
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/TaskbarReading.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 55,
+      "functions": [
+        {
+          "name": "LevelOf",
+          "startLine": 18,
+          "endLine": 19,
+          "params": [
+            "remaining"
+          ]
+        },
+        {
+          "name": "From",
+          "startLine": 21,
+          "endLine": 30,
+          "params": [
+            "snapshot",
+            "now"
+          ]
+        },
+        {
+          "name": "Lowest",
+          "startLine": 36,
+          "endLine": 46,
+          "params": [
+            "tools",
+            "now"
+          ]
+        },
+        {
+          "name": "TrayText",
+          "startLine": 48,
+          "endLine": 56,
+          "params": [
+            "provider",
+            "snapshot",
+            "now",
+            "age"
+          ]
+        },
+        {
+          "name": "Usable",
+          "startLine": 58,
+          "endLine": 62,
+          "params": [
+            "snapshot",
+            "now"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "TaskbarReading",
+          "startLine": 13,
+          "endLine": 63,
+          "methods": [
+            "LevelOf",
+            "From",
+            "Lowest",
+            "TrayText",
+            "Usable"
+          ],
+          "properties": [
+            "TrayTextLimit",
+            "Empty"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TrayTextLimit",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "Empty",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "LevelOf",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "From",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "Lowest",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "TrayText",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "TaskbarReading",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "From",
+          "callee": "Usable",
+          "lineNumber": 24
+        },
+        {
+          "caller": "From",
+          "callee": "LevelOf",
+          "lineNumber": 29
+        },
+        {
+          "caller": "From",
+          "callee": "((int)Math.Floor(remaining)).ToString",
+          "lineNumber": 29
+        },
+        {
+          "caller": "From",
+          "callee": "Math.Floor",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Lowest",
+          "callee": "From",
+          "lineNumber": 41
+        },
+        {
+          "caller": "TrayText",
+          "callee": "new List<string>",
+          "lineNumber": 50
+        },
+        {
+          "caller": "TrayText",
+          "callee": "Usable",
+          "lineNumber": 51
+        },
+        {
+          "caller": "TrayText",
+          "callee": "parts.Add",
+          "lineNumber": 52
+        },
+        {
+          "caller": "TrayText",
+          "callee": "window.Label.Replace",
+          "lineNumber": 52
+        },
+        {
+          "caller": "TrayText",
+          "callee": "window.Remaining.ToString",
+          "lineNumber": 52
+        },
+        {
+          "caller": "TrayText",
+          "callee": "string.Join",
+          "lineNumber": 54
+        },
+        {
+          "caller": "Usable",
+          "callee": "primary.IsExpired",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Usable",
+          "callee": "secondary.IsExpired",
+          "lineNumber": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 5,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/TrayBadge.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 84,
+      "nonEmptyLines": 78,
+      "functions": [
+        {
+          "name": "TrayBadge",
+          "startLine": 18,
+          "endLine": 25,
+          "params": [
+            "handle"
+          ]
+        },
+        {
+          "name": "Render",
+          "startLine": 31,
+          "endLine": 64,
+          "params": [
+            "text",
+            "level",
+            "size",
+            "provider",
+            "both"
+          ]
+        },
+        {
+          "name": "RoundedSquare",
+          "startLine": 66,
+          "endLine": 76,
+          "params": [
+            "size",
+            "radius"
+          ]
+        },
+        {
+          "name": "Dispose",
+          "startLine": 79,
+          "endLine": 83,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "TrayBadge",
+          "startLine": 12,
+          "endLine": 84,
+          "methods": [
+            "TrayBadge",
+            "Render",
+            "RoundedSquare",
+            "Dispose"
+          ],
+          "properties": [
+            "handle",
+            "Icon",
+            "Image"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Icon",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "Image",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "Render",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "Dispose",
+          "line": 79,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TrayBadge",
+          "callee": "Icon.FromHandle",
+          "lineNumber": 21
+        },
+        {
+          "caller": "TrayBadge",
+          "callee": "System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon",
+          "lineNumber": 22
+        },
+        {
+          "caller": "TrayBadge",
+          "callee": "BitmapSizeOptions.FromEmptyOptions",
+          "lineNumber": 22
+        },
+        {
+          "caller": "TrayBadge",
+          "callee": "image.Freeze",
+          "lineNumber": 23
+        },
+        {
+          "caller": "Render",
+          "callee": "Math.Max",
+          "lineNumber": 33
+        },
+        {
+          "caller": "Render",
+          "callee": "new Bitmap",
+          "lineNumber": 34
+        },
+        {
+          "caller": "Render",
+          "callee": "Graphics.FromImage",
+          "lineNumber": 35
+        },
+        {
+          "caller": "Render",
+          "callee": "graphics.Clear",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Render",
+          "callee": "UsageColors.Bar",
+          "lineNumber": 41
+        },
+        {
+          "caller": "Render",
+          "callee": "System.Drawing.Color.FromArgb",
+          "lineNumber": 42
+        },
+        {
+          "caller": "Render",
+          "callee": "RoundedSquare",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Render",
+          "callee": "new SolidBrush",
+          "lineNumber": 44
+        },
+        {
+          "caller": "Render",
+          "callee": "graphics.FillPath",
+          "lineNumber": 45
+        },
+        {
+          "caller": "Render",
+          "callee": "new StringFormat",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Render",
+          "callee": "new Font",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Render",
+          "callee": "graphics.MeasureString",
+          "lineNumber": 53
+        },
+        {
+          "caller": "Render",
+          "callee": "font.Dispose",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Render",
+          "callee": "new Font",
+          "lineNumber": 57
+        },
+        {
+          "caller": "Render",
+          "callee": "new SolidBrush",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Render",
+          "callee": "System.Drawing.Color.FromArgb",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Render",
+          "callee": "graphics.DrawString",
+          "lineNumber": 61
+        },
+        {
+          "caller": "Render",
+          "callee": "new RectangleF",
+          "lineNumber": 61
+        },
+        {
+          "caller": "Render",
+          "callee": "new TrayBadge",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Render",
+          "callee": "bitmap.GetHicon",
+          "lineNumber": 63
+        },
+        {
+          "caller": "RoundedSquare",
+          "callee": "new GraphicsPath",
+          "lineNumber": 69
+        },
+        {
+          "caller": "RoundedSquare",
+          "callee": "path.AddArc",
+          "lineNumber": 70
+        },
+        {
+          "caller": "RoundedSquare",
+          "callee": "path.AddArc",
+          "lineNumber": 71
+        },
+        {
+          "caller": "RoundedSquare",
+          "callee": "path.AddArc",
+          "lineNumber": 72
+        },
+        {
+          "caller": "RoundedSquare",
+          "callee": "path.AddArc",
+          "lineNumber": 73
+        },
+        {
+          "caller": "RoundedSquare",
+          "callee": "path.CloseFigure",
+          "lineNumber": 74
+        },
+        {
+          "caller": "Dispose",
+          "callee": "Icon.Dispose",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Dispose",
+          "callee": "WindowsShell.DestroyIcon",
+          "lineNumber": 82
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/UsageColors.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 53,
+      "functions": [
+        {
+          "name": "Text",
+          "startLine": 37,
+          "endLine": 43,
+          "params": [
+            "level"
+          ]
+        },
+        {
+          "name": "Bar",
+          "startLine": 46,
+          "endLine": 52,
+          "params": [
+            "level",
+            "provider",
+            "both"
+          ]
+        },
+        {
+          "name": "Contrast",
+          "startLine": 54,
+          "endLine": 58,
+          "params": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "UsageColors",
+          "startLine": 9,
+          "endLine": 59,
+          "methods": [
+            "Text",
+            "Bar",
+            "Contrast"
+          ],
+          "properties": [
+            "Card",
+            "Green",
+            "Amber",
+            "Red",
+            "Muted",
+            "ClaudeGreen",
+            "ClaudeAmber",
+            "ClaudeRose"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Card",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "Green",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "Amber",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "Red",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "Muted",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeGreen",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeAmber",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeRose",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "Text",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "Bar",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "Contrast",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "UsageColors",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Bar",
+          "callee": "Text",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Contrast",
+          "callee": "Math.Max",
+          "lineNumber": 56
+        },
+        {
+          "caller": "Contrast",
+          "callee": "Math.Min",
+          "lineNumber": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 12,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    }
+  ]
+}

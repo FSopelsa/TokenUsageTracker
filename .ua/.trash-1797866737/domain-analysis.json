@@ -1,0 +1,3024 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "TokenUsageTracker",
+    "languages": [
+      "batch",
+      "csharp",
+      "markdown",
+      "powershell",
+      "shell",
+      "toml",
+      "xaml",
+      "yaml"
+    ],
+    "frameworks": [
+      "WPF",
+      "Windows Forms",
+      ".NET 10",
+      "GitHub Actions"
+    ],
+    "description": "Windows desktop widget that tells a Codex or Claude Code subscriber how much of their 5-hour and weekly plan allowance is left, when it resets and whether the current pace will run it out early; it ranks recent tasks by token cost, shows a prompt-cache countdown, and helps work continue after a usage limit by auto-resuming Codex tasks or announcing resumable Claude Code sessions.",
+    "analyzedAt": "2026-12-21T15:25:07.000Z",
+    "gitCommitHash": "95518b0e6bf53f3072868f7c34712c8d3e732818"
+  },
+  "nodes": [
+    {
+      "id": "domain:codex-usage-monitoring",
+      "type": "domain",
+      "name": "Codex Usage Monitoring",
+      "summary": "Reads how much of the user's Codex (ChatGPT) plan allowance is left in the 5-hour and weekly windows. It prefers a live rate-limit read from the local Codex app-server over JSON-RPC and falls back to the newest rate_limits event in the local session JSONL logs.",
+      "tags": [
+        "codex",
+        "usage-monitoring",
+        "rate-limits",
+        "json-rpc"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entities": [
+          "LiveUsage",
+          "UsageWindow",
+          "UsageSnapshot",
+          "UsageResult",
+          "CodexClient",
+          "UsageReader"
+        ],
+        "businessRules": [
+          "Live usage requires a ChatGPT-signed-in account; the account identity is kept only as a SHA-256 fingerprint.",
+          "The live read times out after 10 seconds and falls back to the last live reading or the local session-log snapshot.",
+          "The client never approves server-initiated JSON-RPC requests; it refuses them with error -32601.",
+          "Only event_msg/token_count events whose rate_limits belong to Codex count, and out-of-range or non-finite window values are rejected.",
+          "Session logs are tailed from the end in a growing 64 KB window with shared read access, so a locked file keeps its last reading."
+        ],
+        "crossDomainInteractions": [
+          "Supplies Codex provider readings that Usage Display and Forecasting renders.",
+          "Gates Codex auto-resume in Usage-Limit Recovery through LiveUsage.CanResume.",
+          "Supplies the reset times and used percentages that scope the Codex task ranking."
+        ]
+      }
+    },
+    {
+      "id": "flow:poll-codex-live-usage",
+      "type": "flow",
+      "name": "Poll Codex Live Usage",
+      "summary": "Every refresh, connects to the local Codex app-server, reads the signed-in account's rate limits and turns them into a live Codex usage reading, falling back to the session logs when the live read fails.",
+      "tags": [
+        "codex",
+        "polling",
+        "json-rpc"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entryPoint": "15-second refresh timer (MainWindow.RefreshAsync)",
+        "entryType": "cron"
+      }
+    },
+    {
+      "id": "step:poll-codex-live-usage:start-parallel-refresh",
+      "type": "step",
+      "name": "Start Parallel Refresh",
+      "summary": "Starts the Codex and Claude reads in parallel for the active provider mode and reruns if the mode changed mid-refresh.",
+      "tags": [
+        "refresh",
+        "timer"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        134,
+        152
+      ]
+    },
+    {
+      "id": "step:poll-codex-live-usage:read-codex-with-fallback",
+      "type": "step",
+      "name": "Read Codex Usage With Fallback",
+      "summary": "Requests live usage with a 10-second timeout, falls back to the last live reading or the local snapshot, and composes the Codex reading and status text.",
+      "tags": [
+        "codex",
+        "fallback"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        162,
+        210
+      ]
+    },
+    {
+      "id": "step:poll-codex-live-usage:locate-codex-executable",
+      "type": "step",
+      "name": "Locate Codex Executable",
+      "summary": "Finds codex.exe on PATH, in the Codex Desktop LocalAppData folder (newest first) or in npm's @openai vendor folder.",
+      "tags": [
+        "codex",
+        "process"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        29,
+        52
+      ]
+    },
+    {
+      "id": "step:poll-codex-live-usage:connect-app-server",
+      "type": "step",
+      "name": "Connect to Codex App-Server",
+      "summary": "Starts Codex as a proxy to the Desktop control socket or as a standalone app-server with plugins disabled.",
+      "tags": [
+        "codex",
+        "app-server"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        78,
+        85
+      ]
+    },
+    {
+      "id": "step:poll-codex-live-usage:perform-handshake",
+      "type": "step",
+      "name": "Perform JSON-RPC Handshake",
+      "summary": "Starts the process, drains stderr and runs the initialize/initialized handshake, disposing the client on failure.",
+      "tags": [
+        "json-rpc",
+        "handshake"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        87,
+        104
+      ]
+    },
+    {
+      "id": "step:poll-codex-live-usage:read-account-rate-limits",
+      "type": "step",
+      "name": "Read Account Rate Limits",
+      "summary": "Requires a ChatGPT-signed-in account, reads its rate limits and fingerprints the account with SHA-256.",
+      "tags": [
+        "account",
+        "rate-limits",
+        "privacy"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        134,
+        144
+      ]
+    },
+    {
+      "id": "step:poll-codex-live-usage:parse-usage-buckets",
+      "type": "step",
+      "name": "Parse Usage Buckets",
+      "summary": "Turns the codex rate-limit bucket into primary and secondary usage windows and decides whether ordinary usage is allowed.",
+      "tags": [
+        "parsing",
+        "rate-limits"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        146,
+        176
+      ]
+    },
+    {
+      "id": "flow:read-codex-session-log-usage",
+      "type": "flow",
+      "name": "Read Codex Session-Log Usage",
+      "summary": "Reads the newest Codex usage snapshot from the rate_limits events in local session JSONL logs, re-reading only files that changed.",
+      "tags": [
+        "codex",
+        "session-logs",
+        "fallback"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "Fallback inside the 15-second Codex refresh (UsageReader.Read)",
+        "entryType": "cron"
+      }
+    },
+    {
+      "id": "step:read-codex-session-log-usage:enumerate-session-logs",
+      "type": "step",
+      "name": "Enumerate Session Logs",
+      "summary": "Lists session JSONL files under the Codex home, drops cache entries for deleted files and re-reads only changed files.",
+      "tags": [
+        "session-logs",
+        "cache"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        52,
+        87
+      ]
+    },
+    {
+      "id": "step:read-codex-session-log-usage:tail-latest-log",
+      "type": "step",
+      "name": "Tail Latest Log",
+      "summary": "Tails a log from the end in a growing 64 KB window with shared read access until it finds the latest usage snapshot.",
+      "tags": [
+        "file-io",
+        "tail"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        89,
+        110
+      ]
+    },
+    {
+      "id": "step:read-codex-session-log-usage:parse-token-count-event",
+      "type": "step",
+      "name": "Parse Token-Count Event",
+      "summary": "Accepts only event_msg/token_count lines whose rate_limits belong to Codex and builds a usage snapshot.",
+      "tags": [
+        "parsing",
+        "jsonl"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        112,
+        131
+      ]
+    },
+    {
+      "id": "step:read-codex-session-log-usage:validate-rate-limit-window",
+      "type": "step",
+      "name": "Validate Rate-Limit Window",
+      "summary": "Extracts used_percent, window_minutes and resets_at, rejecting out-of-range or non-finite values.",
+      "tags": [
+        "validation",
+        "rate-limits"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        133,
+        146
+      ]
+    },
+    {
+      "id": "domain:claude-code-usage-monitoring",
+      "type": "domain",
+      "name": "Claude Code Usage Monitoring",
+      "summary": "Tracks the Claude Code subscription's 5-hour and weekly allowances. Claude Code's status line pipes its JSON into the widget executable, which persists only allowance and prompt-cache fields to usage-widget/usage.json; the widget reads that file on every refresh.",
+      "tags": [
+        "claude-code",
+        "usage-monitoring",
+        "status-line"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entities": [
+          "UsageSnapshot",
+          "UsageWindow",
+          "PromptCache",
+          "ClaudeUsage",
+          "StatusLineState",
+          "usage.json",
+          "Claude settings.json statusLine"
+        ],
+        "businessRules": [
+          "rate_limits arrive only for subscribers after the first reply; a status-line update with no usable window must not clear the last reading.",
+          "An explicit rate_limits_available: false (API key, Bedrock, Vertex) clears the saved reading.",
+          "Merging keeps an unexpired previous window when none is reported and the higher usage for the same reset time; writes are made under an exclusive file lock and atomically.",
+          "Setup refuses to overwrite a foreign statusLine command, backs up settings.json and guards against concurrent edits.",
+          "A saved snapshot is rejected when the file is oversized or its timestamp is implausibly in the future."
+        ],
+        "crossDomainInteractions": [
+          "Supplies Claude readings and prompt-cache state that Usage Display and Forecasting renders.",
+          "Usage-Limit Recovery compares the latest Claude snapshot with each interruption time before announcing a resume.",
+          "Widget startup dispatches the headless --claude-statusline mode into this domain."
+        ]
+      }
+    },
+    {
+      "id": "flow:capture-claude-status-line",
+      "type": "flow",
+      "name": "Capture Claude Status Line",
+      "summary": "Headless mode run by Claude Code's status line: parses the status-line JSON, merges it with the saved reading and persists only allowances, then prints the remaining percentages.",
+      "tags": [
+        "claude-code",
+        "status-line",
+        "headless"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entryPoint": "TokenUsageTracker.exe --claude-statusline (invoked by the Claude Code statusLine command)",
+        "entryType": "cli"
+      }
+    },
+    {
+      "id": "step:capture-claude-status-line:dispatch-status-line-mode",
+      "type": "step",
+      "name": "Dispatch Status-Line Mode",
+      "summary": "Detects the --claude-statusline argument and runs the bridge instead of showing the widget.",
+      "tags": [
+        "startup",
+        "cli"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/App.xaml.cs",
+      "lineRange": [
+        13,
+        37
+      ]
+    },
+    {
+      "id": "step:capture-claude-status-line:run-status-line-handler",
+      "type": "step",
+      "name": "Run Status-Line Handler",
+      "summary": "Captures stdin, prints the remaining 5-hour and weekly percentages and returns a process exit code.",
+      "tags": [
+        "status-line",
+        "stdin"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        112,
+        123
+      ]
+    },
+    {
+      "id": "step:capture-claude-status-line:parse-status-line-json",
+      "type": "step",
+      "name": "Parse Status-Line JSON",
+      "summary": "Converts status-line JSON into a snapshot with validated five_hour and seven_day windows and optional prompt-cache expiry.",
+      "tags": [
+        "parsing",
+        "rate-limits"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        17,
+        35
+      ]
+    },
+    {
+      "id": "step:capture-claude-status-line:load-saved-reading",
+      "type": "step",
+      "name": "Load Saved Reading",
+      "summary": "Loads and validates the saved usage.json snapshot, rejecting oversized files and implausible future timestamps.",
+      "tags": [
+        "persistence",
+        "validation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        86,
+        96
+      ]
+    },
+    {
+      "id": "step:capture-claude-status-line:merge-usage-windows",
+      "type": "step",
+      "name": "Merge Usage Windows",
+      "summary": "Keeps an unexpired previous window when none is reported and the higher usage for the same reset time.",
+      "tags": [
+        "merge",
+        "rate-limits"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        41,
+        43
+      ]
+    },
+    {
+      "id": "step:capture-claude-status-line:persist-allowances",
+      "type": "step",
+      "name": "Persist Allowances Atomically",
+      "summary": "Applies the rate_limits_available contract under an exclusive file lock and atomically saves only allowance and cache fields.",
+      "tags": [
+        "persistence",
+        "file-lock",
+        "contract"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        45,
+        75
+      ]
+    },
+    {
+      "id": "flow:read-claude-usage-snapshot",
+      "type": "flow",
+      "name": "Read Claude Usage Snapshot",
+      "summary": "Every refresh, reads the snapshot saved by the status-line bridge, checks the status-line setup and builds the Claude reading with prompt-cache notes.",
+      "tags": [
+        "claude-code",
+        "polling"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "15-second refresh timer (MainWindow.ReadClaudeAsync)",
+        "entryType": "cron"
+      }
+    },
+    {
+      "id": "step:read-claude-usage-snapshot:read-claude-provider",
+      "type": "step",
+      "name": "Read Claude Provider",
+      "summary": "Reads the Claude snapshot, checks setup and builds the Claude provider reading with prompt-cache notes.",
+      "tags": [
+        "claude-code",
+        "refresh"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        212,
+        245
+      ]
+    },
+    {
+      "id": "step:read-claude-usage-snapshot:read-saved-snapshot",
+      "type": "step",
+      "name": "Read Saved Snapshot",
+      "summary": "Returns the saved Claude snapshot or a message when setup is missing, no subscription windows exist or the file is unreadable.",
+      "tags": [
+        "persistence",
+        "errors"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        98,
+        110
+      ]
+    },
+    {
+      "id": "step:read-claude-usage-snapshot:validate-saved-file",
+      "type": "step",
+      "name": "Validate Saved File",
+      "summary": "Rejects oversized usage.json files and implausible future timestamps.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        86,
+        96
+      ]
+    },
+    {
+      "id": "step:read-claude-usage-snapshot:check-status-line-setup",
+      "type": "step",
+      "name": "Check Status-Line Setup",
+      "summary": "Reports whether Claude settings are unconfigured, point at this widget, a moved copy or a custom command.",
+      "tags": [
+        "setup",
+        "status-line"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        171,
+        190
+      ]
+    },
+    {
+      "id": "step:read-claude-usage-snapshot:describe-prompt-cache",
+      "type": "step",
+      "name": "Describe Prompt Cache",
+      "summary": "Formats the prompt-cache countdown, such as 'Cache cold in Nm', with an optional re-cache token estimate.",
+      "tags": [
+        "prompt-cache",
+        "formatting"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        34,
+        40
+      ]
+    },
+    {
+      "id": "flow:set-up-claude-status-line",
+      "type": "flow",
+      "name": "Set Up Claude Status Line",
+      "summary": "User-triggered setup that points Claude Code's statusLine at this executable so Claude usage can be captured.",
+      "tags": [
+        "claude-code",
+        "setup",
+        "status-line"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "Options menu > Claude Code setup",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:set-up-claude-status-line:open-options-menu",
+      "type": "step",
+      "name": "Open Options Menu",
+      "summary": "Builds the options menu that offers the Claude Code setup item.",
+      "tags": [
+        "menu",
+        "ui"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        673,
+        744
+      ]
+    },
+    {
+      "id": "step:set-up-claude-status-line:run-setup",
+      "type": "step",
+      "name": "Run Setup",
+      "summary": "Configures the status line to call this executable and reports success or failure in a message box.",
+      "tags": [
+        "setup"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        657,
+        669
+      ]
+    },
+    {
+      "id": "step:set-up-claude-status-line:build-bridge-command",
+      "type": "step",
+      "name": "Build Bridge Command",
+      "summary": "Builds a base64-encoded PowerShell command that pipes status-line stdin into this executable with --claude-statusline.",
+      "tags": [
+        "powershell",
+        "command"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        125,
+        130
+      ]
+    },
+    {
+      "id": "step:set-up-claude-status-line:install-status-line",
+      "type": "step",
+      "name": "Install Status Line",
+      "summary": "Writes the statusLine command into Claude settings.json, refusing foreign commands, backing up the file and guarding against concurrent edits.",
+      "tags": [
+        "settings",
+        "safety"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        132,
+        166
+      ]
+    },
+    {
+      "id": "domain:usage-display-and-forecasting",
+      "type": "domain",
+      "name": "Usage Display and Forecasting",
+      "summary": "Turns provider readings into what the user sees: remaining percentages, bars and ring gauges, reset countdowns, a pace forecast of when a window runs out, a footer status, and a taskbar progress state with a tray badge for the tool with the least room left.",
+      "tags": [
+        "ui",
+        "forecasting",
+        "taskbar",
+        "wpf"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entities": [
+          "TaskbarReading",
+          "UsageLevel",
+          "UsageColors",
+          "TrayBadge",
+          "UsageRing",
+          "UsageWindow"
+        ],
+        "businessRules": [
+          "Usage level is Critical at 10% or less remaining, Low at 25% or less, otherwise Normal.",
+          "The pace forecast extrapolates the average burn rate since the window opened and shows nothing when too early, already reset, or on pace to last until reset.",
+          "The taskbar shows the tool with the least remaining allowance from its tightest non-expired window, preferring the earlier tool on ties.",
+          "Tray tooltip text is truncated to the 127-character limit, and badges re-render only when the reading changes.",
+          "Claude-specific shades are used only in Both mode; expired, stale or missing readings are muted."
+        ],
+        "crossDomainInteractions": [
+          "Renders readings produced by Codex Usage Monitoring and Claude Code Usage Monitoring.",
+          "Layout, trays and footers follow the provider mode and compact setting from Widget Preferences and Windows Integration."
+        ]
+      }
+    },
+    {
+      "id": "flow:render-usage-windows",
+      "type": "flow",
+      "name": "Render Usage Windows",
+      "summary": "Renders each provider reading as usage cells with remaining percentage, bar, ring gauge, reset countdown, pace forecast and footer status.",
+      "tags": [
+        "ui",
+        "rendering",
+        "forecast"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "After each provider read in the 15-second refresh (MainWindow.ShowReading)",
+        "entryType": "cron"
+      }
+    },
+    {
+      "id": "step:render-usage-windows:store-provider-reading",
+      "type": "step",
+      "name": "Store Provider Reading",
+      "summary": "Stores a provider reading and renders its two windows, plan text, footer and taskbar state.",
+      "tags": [
+        "ui",
+        "state"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        247,
+        261
+      ]
+    },
+    {
+      "id": "step:render-usage-windows:render-window-cell",
+      "type": "step",
+      "name": "Render Window Cell",
+      "summary": "Renders remaining percentage, bar, ring, reset countdown and pace forecast for one usage window.",
+      "tags": [
+        "ui",
+        "countdown"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        304,
+        337
+      ]
+    },
+    {
+      "id": "step:render-usage-windows:forecast-run-out-time",
+      "type": "step",
+      "name": "Forecast Run-Out Time",
+      "summary": "Extrapolates the average burn rate since the window opened to predict when the allowance runs out.",
+      "tags": [
+        "forecast",
+        "pace"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        22,
+        29
+      ]
+    },
+    {
+      "id": "step:render-usage-windows:classify-usage-level",
+      "type": "step",
+      "name": "Classify Usage Level",
+      "summary": "Maps remaining percent to Critical (10 or less), Low (25 or less) or Normal.",
+      "tags": [
+        "thresholds"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+      "lineRange": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "step:render-usage-windows:pick-usage-colours",
+      "type": "step",
+      "name": "Pick Usage Colours",
+      "summary": "Chooses bar and badge colours, using Claude shades only when both tools are shown.",
+      "tags": [
+        "colours",
+        "accessibility"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/UsageColors.cs",
+      "lineRange": [
+        46,
+        52
+      ]
+    },
+    {
+      "id": "step:render-usage-windows:draw-ring-gauge",
+      "type": "step",
+      "name": "Draw Ring Gauge",
+      "summary": "Updates the ring gauge's percent, brushes, tooltip and screen-reader text.",
+      "tags": [
+        "ui",
+        "accessibility"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/UsageRing.cs",
+      "lineRange": [
+        32,
+        41
+      ]
+    },
+    {
+      "id": "step:render-usage-windows:compose-footer",
+      "type": "step",
+      "name": "Compose Footer",
+      "summary": "Composes footer status and source lines for single-tool or Both mode with warning styling.",
+      "tags": [
+        "ui",
+        "status"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        263,
+        291
+      ]
+    },
+    {
+      "id": "flow:update-taskbar-and-tray-badge",
+      "type": "flow",
+      "name": "Update Taskbar and Tray Badge",
+      "summary": "Projects the tightest remaining allowance onto the taskbar button and the notification-area badge.",
+      "tags": [
+        "taskbar",
+        "tray",
+        "windows"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "After each provider read in the 15-second refresh (MainWindow.ShowOnTaskbar)",
+        "entryType": "cron"
+      }
+    },
+    {
+      "id": "step:update-taskbar-and-tray-badge:update-taskbar-button",
+      "type": "step",
+      "name": "Update Taskbar Button",
+      "summary": "Sets taskbar description, progress state and overlay badge for the tool with the least room left.",
+      "tags": [
+        "taskbar"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        340,
+        363
+      ]
+    },
+    {
+      "id": "step:update-taskbar-and-tray-badge:pick-tightest-tool",
+      "type": "step",
+      "name": "Pick Tightest Tool",
+      "summary": "Picks the tool with the least remaining allowance, preferring the earlier tool on ties.",
+      "tags": [
+        "selection"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+      "lineRange": [
+        36,
+        46
+      ]
+    },
+    {
+      "id": "step:update-taskbar-and-tray-badge:derive-taskbar-reading",
+      "type": "step",
+      "name": "Derive Taskbar Reading",
+      "summary": "Builds level, fraction and badge text from the tightest non-expired window of a snapshot.",
+      "tags": [
+        "taskbar",
+        "reading"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+      "lineRange": [
+        21,
+        30
+      ]
+    },
+    {
+      "id": "step:update-taskbar-and-tray-badge:format-tray-tooltip",
+      "type": "step",
+      "name": "Format Tray Tooltip",
+      "summary": "Formats each window's remaining percent and age, truncated to 127 characters.",
+      "tags": [
+        "tray",
+        "formatting"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+      "lineRange": [
+        48,
+        56
+      ]
+    },
+    {
+      "id": "step:update-taskbar-and-tray-badge:refresh-tray-icon",
+      "type": "step",
+      "name": "Refresh Tray Icon",
+      "summary": "Re-renders a tray badge and tooltip only when its reading changed, disposing the old badge.",
+      "tags": [
+        "tray"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        365,
+        380
+      ]
+    },
+    {
+      "id": "step:update-taskbar-and-tray-badge:render-badge-icon",
+      "type": "step",
+      "name": "Render Badge Icon",
+      "summary": "Draws the remaining number on a coloured rounded square (a circle for Claude in Both mode) as an icon.",
+      "tags": [
+        "gdi",
+        "icon"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/TrayBadge.cs",
+      "lineRange": [
+        31,
+        64
+      ]
+    },
+    {
+      "id": "domain:task-cost-history",
+      "type": "domain",
+      "name": "Task Cost History",
+      "summary": "Ranks recent Codex and Claude Code tasks by token cost within the current 5-hour or weekly quota window, estimates each task's share of the reported percentage points, and shows the ranking as a menu with per-task details.",
+      "tags": [
+        "task-history",
+        "token-cost",
+        "ranking"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entities": [
+          "UsageTask",
+          "TaskTokens",
+          "RankedTask",
+          "TaskRanking",
+          "ClaudeTranscript"
+        ],
+        "businessRules": [
+          "The window start is the current quota window start when the reported reset lies in the future and covers now; otherwise a rolling fallback lookback applies.",
+          "Token totals avoid double-counting cached input, and duplicated tasks and token samples are removed.",
+          "Agent subtasks (Codex spawn_agent delegations and Claude subagents) are attributed to their root prompt.",
+          "Only genuine user prompts start a Claude task; meta records, tool results, local commands, interruption markers and system reminders are skipped.",
+          "Parsed files are cached by length and modification time, so only changed files are re-read."
+        ],
+        "crossDomainInteractions": [
+          "Uses reset times and used percentages from Codex and Claude Code Usage Monitoring to scope and apportion task cost.",
+          "Shares the ClaudeTranscripts reader with Usage-Limit Recovery, which uses it to detect usage-limit interruptions."
+        ]
+      }
+    },
+    {
+      "id": "flow:rank-codex-tasks",
+      "type": "flow",
+      "name": "Rank Codex Tasks",
+      "summary": "Builds the Codex part of the task-history menu: parses session logs in the current quota window and ranks turns by token cost.",
+      "tags": [
+        "codex",
+        "ranking",
+        "session-logs"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entryPoint": "5-hour or weekly task button in the widget (MainWindow.OpenTasks)",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:rank-codex-tasks:open-task-menu",
+      "type": "step",
+      "name": "Open Task Menu",
+      "summary": "Reads ranked tasks on a background thread and builds a context menu grouped by tool.",
+      "tags": [
+        "ui",
+        "menu"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "lineRange": [
+        17,
+        66
+      ]
+    },
+    {
+      "id": "step:rank-codex-tasks:compute-window-start",
+      "type": "step",
+      "name": "Compute Window Start",
+      "summary": "Uses the reported reset time to find the current quota window start, or a rolling lookback.",
+      "tags": [
+        "quota-window"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        58,
+        62
+      ]
+    },
+    {
+      "id": "step:rank-codex-tasks:read-session-logs",
+      "type": "step",
+      "name": "Read Session Logs",
+      "summary": "Reads Codex sessions/**/*.jsonl modified since the window start through the parse cache.",
+      "tags": [
+        "session-logs",
+        "cache"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        64,
+        95
+      ]
+    },
+    {
+      "id": "step:rank-codex-tasks:parse-session-turns",
+      "type": "step",
+      "name": "Parse Session Turns",
+      "summary": "Streams a session file into per-turn tasks with token deltas, prompts, tool calls and spawn_agent delegations.",
+      "tags": [
+        "parsing",
+        "jsonl"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        132,
+        216
+      ]
+    },
+    {
+      "id": "step:rank-codex-tasks:rank-by-token-cost",
+      "type": "step",
+      "name": "Rank by Token Cost",
+      "summary": "De-duplicates tasks, attributes subtasks to root owners and orders tasks by tokens with estimated percentage points.",
+      "tags": [
+        "ranking",
+        "estimation"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        97,
+        130
+      ]
+    },
+    {
+      "id": "step:rank-codex-tasks:show-task-details",
+      "type": "step",
+      "name": "Show Task Details",
+      "summary": "Opens a read-only window with the full details of one ranked task.",
+      "tags": [
+        "ui",
+        "details"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "lineRange": [
+        68,
+        82
+      ]
+    },
+    {
+      "id": "flow:rank-claude-code-tasks",
+      "type": "flow",
+      "name": "Rank Claude Code Tasks",
+      "summary": "Builds the Claude Code part of the task-history menu from local transcripts and ranks prompts by token cost.",
+      "tags": [
+        "claude-code",
+        "ranking",
+        "transcripts"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entryPoint": "5-hour or weekly task button in the widget (MainWindow.OpenTasks)",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:rank-claude-code-tasks:open-task-menu",
+      "type": "step",
+      "name": "Open Task Menu",
+      "summary": "Starts the Claude task read alongside the Codex one and groups results by tool.",
+      "tags": [
+        "ui",
+        "menu"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "lineRange": [
+        17,
+        66
+      ]
+    },
+    {
+      "id": "step:rank-claude-code-tasks:read-claude-tasks",
+      "type": "step",
+      "name": "Read Claude Tasks",
+      "summary": "Computes the window start, reads transcripts, links subagent tasks to parent prompts and ranks them.",
+      "tags": [
+        "transcripts",
+        "ranking"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        24,
+        34
+      ]
+    },
+    {
+      "id": "step:rank-claude-code-tasks:compute-window-start",
+      "type": "step",
+      "name": "Compute Window Start",
+      "summary": "Reuses the shared quota-window start rule from the Codex task history.",
+      "tags": [
+        "quota-window"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        58,
+        62
+      ]
+    },
+    {
+      "id": "step:rank-claude-code-tasks:read-transcripts",
+      "type": "step",
+      "name": "Read Transcripts",
+      "summary": "Enumerates projects/**/*.jsonl, evicts deleted files from the cache and re-parses changed files.",
+      "tags": [
+        "transcripts",
+        "cache"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        40,
+        70
+      ]
+    },
+    {
+      "id": "step:rank-claude-code-tasks:parse-transcript",
+      "type": "step",
+      "name": "Parse Transcript",
+      "summary": "Creates tasks for genuine user prompts and attributes tool steps, models and de-duplicated token usage.",
+      "tags": [
+        "parsing",
+        "jsonl"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        81,
+        161
+      ]
+    },
+    {
+      "id": "step:rank-claude-code-tasks:extract-prompt-text",
+      "type": "step",
+      "name": "Extract Prompt Text",
+      "summary": "Skips meta records, tool results, local commands, interruption markers and system reminders.",
+      "tags": [
+        "filtering"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        175,
+        185
+      ]
+    },
+    {
+      "id": "step:rank-claude-code-tasks:rank-by-token-cost",
+      "type": "step",
+      "name": "Rank by Token Cost",
+      "summary": "Ranks Claude tasks with the shared ranking and percentage-point estimate.",
+      "tags": [
+        "ranking",
+        "estimation"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        97,
+        130
+      ]
+    },
+    {
+      "id": "domain:usage-limit-recovery",
+      "type": "domain",
+      "name": "Usage-Limit Recovery",
+      "summary": "Helps work continue after a usage limit stops it. For Codex it queues interrupted chats and, once live usage allows, auto-resumes them through the Desktop app socket or a Codex CLI process. For Claude Code it only announces when an interrupted session can continue and offers a 'claude --resume' command to copy; it never runs claude itself.",
+      "tags": [
+        "auto-resume",
+        "usage-limits",
+        "notifications"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entities": [
+          "InterruptedTask",
+          "ResumeEntry",
+          "ResumeState",
+          "ResumeController",
+          "ClaudeInterruption",
+          "ClaudeResumeState",
+          "ClaudeResumeNotices"
+        ],
+        "businessRules": [
+          "Codex auto-resume runs only when LiveUsage.CanResume holds: ordinary usage allowed, account known, snapshot under 30 seconds old, and every window with room and a future reset.",
+          "Each task is re-verified before dispatch: the chat must be idle, its last turn failed by usageLimitExceeded, and its queue empty.",
+          "CLI resume refuses to run unless the recorded sandbox, approval, provider, chat id and workspace are preserved exactly; a process that opens an unexpected thread is killed.",
+          "Entries interrupted mid-dispatch are demoted to Manual on restart; the queue persists in resume-state.json.",
+          "Claude notices are notify-only, announce each interruption exactly once, look back at most 8 days, and remember dismissed IDs in claude-resume.json.",
+          "Resume commands reject session IDs that fail a strict regex and escape single quotes in the workspace path."
+        ],
+        "crossDomainInteractions": [
+          "Waits on Codex live usage and uses CodexClient to resume Desktop chats.",
+          "Compares Claude usage snapshots with interruption times before announcing a resume.",
+          "Reuses the ClaudeTranscripts reader from Task Cost History to find usage-limit interruptions.",
+          "Reads its on/off options and storage folder from Widget Preferences and Windows Integration."
+        ]
+      }
+    },
+    {
+      "id": "flow:configure-recovery",
+      "type": "flow",
+      "name": "Configure Recovery",
+      "summary": "User turns Codex auto-resume (Desktop or CLI target) and Claude resume notices on or off.",
+      "tags": [
+        "settings",
+        "auto-resume"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "Options menu > resume target and Claude resume notices",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:configure-recovery:choose-recovery-option",
+      "type": "step",
+      "name": "Choose Recovery Option",
+      "summary": "Options menu offers the resume target and Claude notice toggles.",
+      "tags": [
+        "menu",
+        "ui"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        673,
+        744
+      ]
+    },
+    {
+      "id": "step:configure-recovery:apply-recovery-settings",
+      "type": "step",
+      "name": "Apply Recovery Settings",
+      "summary": "Applies the settings to both recovery components, saves settings and triggers a refresh.",
+      "tags": [
+        "settings"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        606,
+        617
+      ]
+    },
+    {
+      "id": "step:configure-recovery:enable-codex-auto-resume",
+      "type": "step",
+      "name": "Enable Codex Auto-Resume",
+      "summary": "Enables or disables auto-resume for a target and Codex home, cancelling pending work and resetting or restoring state.",
+      "tags": [
+        "auto-resume",
+        "state"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/ResumeController.cs",
+      "lineRange": [
+        60,
+        71
+      ]
+    },
+    {
+      "id": "step:configure-recovery:enable-claude-resume-notices",
+      "type": "step",
+      "name": "Enable Claude Resume Notices",
+      "summary": "Turns notices on or off with a new enable timestamp and clears the ready list.",
+      "tags": [
+        "notifications",
+        "state"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        41,
+        47
+      ]
+    },
+    {
+      "id": "step:configure-recovery:persist-notice-state",
+      "type": "step",
+      "name": "Persist Notice State",
+      "summary": "Writes claude-resume.json via a temp file and move, tolerating IO errors.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        101,
+        110
+      ]
+    },
+    {
+      "id": "flow:auto-resume-codex-tasks",
+      "type": "flow",
+      "name": "Auto-Resume Codex Tasks",
+      "summary": "Finds Codex chats stopped by a usage limit, waits until live usage allows, re-verifies each chat and continues it through the Desktop app or the Codex CLI.",
+      "tags": [
+        "codex",
+        "auto-resume",
+        "queue"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entryPoint": "ResumeController.TickAsync, called from each 15-second Codex refresh",
+        "entryType": "cron"
+      }
+    },
+    {
+      "id": "step:auto-resume-codex-tasks:tick-resume-queue",
+      "type": "step",
+      "name": "Tick Resume Queue",
+      "summary": "Syncs the queue with the latest interrupted tasks and drives each entry through its stages.",
+      "tags": [
+        "queue",
+        "state-machine"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/ResumeController.cs",
+      "lineRange": [
+        80,
+        181
+      ]
+    },
+    {
+      "id": "step:auto-resume-codex-tasks:scan-session-files",
+      "type": "step",
+      "name": "Scan Session Files",
+      "summary": "Re-reads only changed session files and returns the latest interrupted task per chat.",
+      "tags": [
+        "session-logs",
+        "cache"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/ResumeController.cs",
+      "lineRange": [
+        264,
+        284
+      ]
+    },
+    {
+      "id": "step:auto-resume-codex-tasks:detect-interrupted-turn",
+      "type": "step",
+      "name": "Detect Interrupted Turn",
+      "summary": "Returns a task only when the latest turn failed with usage_limit_exceeded and no later user action followed.",
+      "tags": [
+        "parsing",
+        "usage-limits"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/ResumeController.cs",
+      "lineRange": [
+        286,
+        349
+      ]
+    },
+    {
+      "id": "step:auto-resume-codex-tasks:wait-for-resumable-usage",
+      "type": "step",
+      "name": "Wait for Resumable Usage",
+      "summary": "Allows resuming only for a fresh snapshot with room and future resets in every window.",
+      "tags": [
+        "gate",
+        "rate-limits"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        16,
+        19
+      ]
+    },
+    {
+      "id": "step:auto-resume-codex-tasks:reverify-failed-turn",
+      "type": "step",
+      "name": "Re-Verify Failed Turn",
+      "summary": "Confirms the chat is idle and its last turn failed with usageLimitExceeded.",
+      "tags": [
+        "verification"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ResumeController.cs",
+      "lineRange": [
+        183,
+        191
+      ]
+    },
+    {
+      "id": "step:auto-resume-codex-tasks:resume-desktop-chat",
+      "type": "step",
+      "name": "Resume Desktop Chat",
+      "summary": "Queues and starts the resume prompt in an idle Desktop chat, deleting the queued message if the start is not confirmed.",
+      "tags": [
+        "codex-desktop",
+        "json-rpc"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        186,
+        228
+      ]
+    },
+    {
+      "id": "step:auto-resume-codex-tasks:build-cli-resume-command",
+      "type": "step",
+      "name": "Build CLI Resume Command",
+      "summary": "Builds the Codex CLI resume command, refusing unless sandbox, approval, provider, chat id and workspace are preserved.",
+      "tags": [
+        "cli",
+        "safety"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/ResumeController.cs",
+      "lineRange": [
+        193,
+        227
+      ]
+    },
+    {
+      "id": "step:auto-resume-codex-tasks:observe-cli-continuation",
+      "type": "step",
+      "name": "Observe CLI Continuation",
+      "summary": "Reads the CLI event stream, kills unexpected threads and marks the entry Completed or Manual.",
+      "tags": [
+        "cli",
+        "monitoring"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/ResumeController.cs",
+      "lineRange": [
+        229,
+        262
+      ]
+    },
+    {
+      "id": "flow:notify-claude-session-resume",
+      "type": "flow",
+      "name": "Notify Claude Session Resume",
+      "summary": "Detects Claude Code sessions stopped by a usage limit and announces once, in a tray balloon, when each can continue.",
+      "tags": [
+        "claude-code",
+        "notifications",
+        "usage-limits"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "MainWindow.ReadClaudeAsync on each 15-second refresh when notices are on",
+        "entryType": "cron"
+      }
+    },
+    {
+      "id": "step:notify-claude-session-resume:compute-lookback",
+      "type": "step",
+      "name": "Compute Lookback",
+      "summary": "Starts the scan at the enable time, capped to an 8-day lookback.",
+      "tags": [
+        "lookback"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        30,
+        30
+      ]
+    },
+    {
+      "id": "step:notify-claude-session-resume:find-interruptions",
+      "type": "step",
+      "name": "Find Interruptions",
+      "summary": "Returns the latest usage-limit interruption per session since the lookback.",
+      "tags": [
+        "transcripts"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        36,
+        38
+      ]
+    },
+    {
+      "id": "step:notify-claude-session-resume:classify-usage-limit-error",
+      "type": "step",
+      "name": "Classify Usage-Limit Error",
+      "summary": "Classifies an API error as a usage limit by rate_limit code or limit wording.",
+      "tags": [
+        "classification"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        167,
+        173
+      ]
+    },
+    {
+      "id": "step:notify-claude-session-resume:select-ready-interruptions",
+      "type": "step",
+      "name": "Select Ready Interruptions",
+      "summary": "Prunes stale IDs and selects newly continuable interruptions to announce exactly once.",
+      "tags": [
+        "dedupe",
+        "state"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        64,
+        75
+      ]
+    },
+    {
+      "id": "step:notify-claude-session-resume:check-can-continue",
+      "type": "step",
+      "name": "Check Can Continue",
+      "summary": "True when a newer snapshot shows room in every window or every full window has reset.",
+      "tags": [
+        "gate",
+        "rate-limits"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        53,
+        61
+      ]
+    },
+    {
+      "id": "step:notify-claude-session-resume:format-notice-message",
+      "type": "step",
+      "name": "Format Notice Message",
+      "summary": "Names the truncated session title and workspace folder that can continue.",
+      "tags": [
+        "formatting"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        94,
+        99
+      ]
+    },
+    {
+      "id": "step:notify-claude-session-resume:show-resume-balloon",
+      "type": "step",
+      "name": "Show Resume Balloon",
+      "summary": "Shows a 'Claude usage has reset' tray balloon and keeps the resume command for a click.",
+      "tags": [
+        "tray",
+        "notification"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        396,
+        400
+      ]
+    },
+    {
+      "id": "flow:act-on-claude-resume-notice",
+      "type": "flow",
+      "name": "Act on Claude Resume Notice",
+      "summary": "User copies the 'claude --resume' command for a ready session or dismisses the notice.",
+      "tags": [
+        "claude-code",
+        "resume",
+        "user-action"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "Tray balloon click or Options menu > resumable Claude session",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:act-on-claude-resume-notice:list-resumable-sessions",
+      "type": "step",
+      "name": "List Resumable Sessions",
+      "summary": "Options menu lists ready sessions with Copy resume command and Dismiss items.",
+      "tags": [
+        "menu",
+        "ui"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        673,
+        744
+      ]
+    },
+    {
+      "id": "step:act-on-claude-resume-notice:build-resume-command",
+      "type": "step",
+      "name": "Build Resume Command",
+      "summary": "Builds a PowerShell command that changes to the workspace and runs 'claude --resume', validating the session ID.",
+      "tags": [
+        "command",
+        "safety"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        86,
+        92
+      ]
+    },
+    {
+      "id": "step:act-on-claude-resume-notice:copy-resume-command",
+      "type": "step",
+      "name": "Copy Resume Command",
+      "summary": "Copies the command to the clipboard, showing it in a message box when the clipboard fails.",
+      "tags": [
+        "clipboard"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        408,
+        413
+      ]
+    },
+    {
+      "id": "step:act-on-claude-resume-notice:dismiss-interruption",
+      "type": "step",
+      "name": "Dismiss Interruption",
+      "summary": "Marks an interruption dismissed and removes it from the ready list.",
+      "tags": [
+        "state"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        77,
+        83
+      ]
+    },
+    {
+      "id": "step:act-on-claude-resume-notice:persist-dismissal",
+      "type": "step",
+      "name": "Persist Dismissal",
+      "summary": "Saves the dismissed ID to claude-resume.json so it is not announced again.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        101,
+        110
+      ]
+    },
+    {
+      "id": "domain:widget-preferences-and-windows-integration",
+      "type": "domain",
+      "name": "Widget Preferences and Windows Integration",
+      "summary": "Owns the widget's lifecycle and everything it remembers: single-instance startup, settings.json with position, always-on-top, compact mode, provider choice (Codex, Claude or Both) and per-layout sizes, plus Windows shell integration for start at sign-in and a Start menu shortcut.",
+      "tags": [
+        "settings",
+        "lifecycle",
+        "windows-shell"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entities": [
+          "WidgetSettings",
+          "AppData",
+          "WindowsShell",
+          "App",
+          "Provider (Codex, Claude, Both)"
+        ],
+        "businessRules": [
+          "Only one instance runs; a second launch forwards a show request to the running widget.",
+          "Settings are written to a temp file and atomically moved over settings.json; invalid Provider or ResumeTarget values are normalized to defaults.",
+          "The legacy CodexUsageWidget data folder is migrated once, only when the new folder does not exist.",
+          "A saved position unreachable on any monitor (DPI-aware check) is clamped and docked to the bottom-right of the work area.",
+          "Start at sign-in uses the HKCU Run key; the Run entry and Start menu shortcut count as on only when they point at this exact executable."
+        ],
+        "crossDomainInteractions": [
+          "Provider mode decides which of Codex and Claude Code Usage Monitoring run.",
+          "Layout settings drive Usage Display and Forecasting.",
+          "Stores auto-resume options and the AppData folder used by Usage-Limit Recovery."
+        ]
+      }
+    },
+    {
+      "id": "flow:launch-widget",
+      "type": "flow",
+      "name": "Launch Widget",
+      "summary": "Starts the widget as a single instance, restores saved settings and window position, and begins refreshing usage.",
+      "tags": [
+        "startup",
+        "lifecycle"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "Start TokenUsageTracker.exe (App.OnStartup)",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:launch-widget:enforce-single-instance",
+      "type": "step",
+      "name": "Enforce Single Instance",
+      "summary": "Acquires the instance mutex, forwards a show request if another instance runs, otherwise shows MainWindow.",
+      "tags": [
+        "startup",
+        "mutex"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/App.xaml.cs",
+      "lineRange": [
+        13,
+        37
+      ]
+    },
+    {
+      "id": "step:launch-widget:construct-main-window",
+      "type": "step",
+      "name": "Construct Main Window",
+      "summary": "Wires usage cells, tray menu and taskbar info, restores settings and hooks refresh and cleanup events.",
+      "tags": [
+        "ui",
+        "wiring"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        63,
+        111
+      ]
+    },
+    {
+      "id": "step:launch-widget:load-settings",
+      "type": "step",
+      "name": "Load Settings",
+      "summary": "Deserializes settings.json, falling back to defaults on IO, permission or JSON errors.",
+      "tags": [
+        "settings",
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        70,
+        78
+      ]
+    },
+    {
+      "id": "step:launch-widget:migrate-legacy-folder",
+      "type": "step",
+      "name": "Migrate Legacy Folder",
+      "summary": "Moves the CodexUsageWidget folder to the new name only when the new folder does not exist.",
+      "tags": [
+        "migration"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/AppData.cs",
+      "lineRange": [
+        21,
+        33
+      ]
+    },
+    {
+      "id": "step:launch-widget:normalize-settings",
+      "type": "step",
+      "name": "Normalize Settings",
+      "summary": "Repairs invalid Provider or ResumeTarget values to defaults.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        36,
+        40
+      ]
+    },
+    {
+      "id": "step:launch-widget:restore-position",
+      "type": "step",
+      "name": "Restore Position",
+      "summary": "Restores the saved position, docking the window bottom-right when unreachable on every monitor.",
+      "tags": [
+        "window",
+        "dpi"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        428,
+        448
+      ]
+    },
+    {
+      "id": "step:launch-widget:apply-provider-mode",
+      "type": "step",
+      "name": "Apply Provider Mode",
+      "summary": "Applies the saved Codex, Claude or Both mode to titles, blocks, trays and layout.",
+      "tags": [
+        "provider-mode"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        621,
+        645
+      ]
+    },
+    {
+      "id": "step:launch-widget:start-refresh",
+      "type": "step",
+      "name": "Start Refresh",
+      "summary": "Runs the first usage read; the 15-second timer repeats it.",
+      "tags": [
+        "refresh",
+        "timer"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        134,
+        152
+      ]
+    },
+    {
+      "id": "flow:switch-provider-mode",
+      "type": "flow",
+      "name": "Switch Provider Mode",
+      "summary": "User chooses to track Codex, Claude Code or both; the widget re-lays itself out and refreshes.",
+      "tags": [
+        "provider-mode",
+        "settings"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "Options menu > Codex / Claude / Both",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:switch-provider-mode:choose-provider",
+      "type": "step",
+      "name": "Choose Provider",
+      "summary": "Options menu offers the Codex, Claude and Both modes.",
+      "tags": [
+        "menu",
+        "ui"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        673,
+        744
+      ]
+    },
+    {
+      "id": "step:switch-provider-mode:apply-provider-mode",
+      "type": "step",
+      "name": "Apply Provider Mode",
+      "summary": "Updates titles, tooltips, visible blocks, trays and layout for the chosen mode.",
+      "tags": [
+        "provider-mode"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        621,
+        645
+      ]
+    },
+    {
+      "id": "step:switch-provider-mode:reset-tray-icons",
+      "type": "step",
+      "name": "Reset Tray Icons",
+      "summary": "Clears overlay and badges and shows the second Claude tray icon only in Both mode.",
+      "tags": [
+        "tray"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        383,
+        394
+      ]
+    },
+    {
+      "id": "step:switch-provider-mode:choose-responsive-layout",
+      "type": "step",
+      "name": "Choose Responsive Layout",
+      "summary": "Chooses provider columns, rings or bars and detail rows for the current size and mode.",
+      "tags": [
+        "layout"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        481,
+        579
+      ]
+    },
+    {
+      "id": "step:switch-provider-mode:refresh-readings",
+      "type": "step",
+      "name": "Refresh Readings",
+      "summary": "Reads the providers for the new mode, rerunning if the mode changed mid-refresh.",
+      "tags": [
+        "refresh"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        134,
+        152
+      ]
+    },
+    {
+      "id": "flow:resize-and-compact-widget",
+      "type": "flow",
+      "name": "Resize and Compact Widget",
+      "summary": "User toggles compact mode; the widget saves the current size, restores the size saved for the other layout and re-lays itself out.",
+      "tags": [
+        "layout",
+        "settings"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "Compact mode button in the widget header (ToggleCompact)",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:resize-and-compact-widget:toggle-compact",
+      "type": "step",
+      "name": "Toggle Compact",
+      "summary": "Switches compact mode, applies size limits and the saved size, and optionally saves settings.",
+      "tags": [
+        "layout"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        462,
+        479
+      ]
+    },
+    {
+      "id": "step:resize-and-compact-widget:remember-current-size",
+      "type": "step",
+      "name": "Remember Current Size",
+      "summary": "Stores the current width and height in the slot for this layout and provider mode.",
+      "tags": [
+        "settings"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        54,
+        63
+      ]
+    },
+    {
+      "id": "step:resize-and-compact-widget:persist-settings",
+      "type": "step",
+      "name": "Persist Settings",
+      "summary": "Writes settings.json through a temp file and atomic move; reports failure in the status text.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        80,
+        91
+      ]
+    },
+    {
+      "id": "step:resize-and-compact-widget:load-layout-size",
+      "type": "step",
+      "name": "Load Layout Size",
+      "summary": "Returns the saved size for the compact or full layout, with built-in defaults.",
+      "tags": [
+        "settings"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        44,
+        52
+      ]
+    },
+    {
+      "id": "step:resize-and-compact-widget:choose-responsive-layout",
+      "type": "step",
+      "name": "Choose Responsive Layout",
+      "summary": "Chooses columns, rings or bars and detail rows for the new size.",
+      "tags": [
+        "layout"
+      ],
+      "complexity": "complex",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        481,
+        579
+      ]
+    },
+    {
+      "id": "step:resize-and-compact-widget:refresh-footer",
+      "type": "step",
+      "name": "Refresh Footer",
+      "summary": "Recomposes footer lines for the new layout.",
+      "tags": [
+        "ui"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        263,
+        291
+      ]
+    },
+    {
+      "id": "flow:toggle-windows-integration",
+      "type": "flow",
+      "name": "Toggle Windows Integration",
+      "summary": "User turns start at sign-in and the Start menu shortcut on or off for the portable executable.",
+      "tags": [
+        "windows-shell",
+        "registry",
+        "shortcut"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "Options menu > Taskbar and Start",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:toggle-windows-integration:open-windows-menu",
+      "type": "step",
+      "name": "Open Windows Menu",
+      "summary": "Builds the Taskbar and Start submenu with toggles.",
+      "tags": [
+        "menu",
+        "ui"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "lineRange": [
+        746,
+        773
+      ]
+    },
+    {
+      "id": "step:toggle-windows-integration:check-sign-in-entry",
+      "type": "step",
+      "name": "Check Sign-In Entry",
+      "summary": "Reports whether the HKCU Run entry launches this exact executable.",
+      "tags": [
+        "registry"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        42,
+        46
+      ]
+    },
+    {
+      "id": "step:toggle-windows-integration:check-start-menu-shortcut",
+      "type": "step",
+      "name": "Check Start Menu Shortcut",
+      "summary": "Checks that the Start menu shortcut exists and targets this executable.",
+      "tags": [
+        "shortcut"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "step:toggle-windows-integration:read-shortcut-target",
+      "type": "step",
+      "name": "Read Shortcut Target",
+      "summary": "Loads the .lnk file through COM and returns its target path.",
+      "tags": [
+        "com",
+        "shortcut"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        60,
+        71
+      ]
+    },
+    {
+      "id": "step:toggle-windows-integration:set-sign-in-entry",
+      "type": "step",
+      "name": "Set Sign-In Entry",
+      "summary": "Adds or removes the HKCU Run value that starts the widget at sign-in.",
+      "tags": [
+        "registry"
+      ],
+      "complexity": "simple",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        48,
+        53
+      ]
+    },
+    {
+      "id": "step:toggle-windows-integration:set-start-menu-shortcut",
+      "type": "step",
+      "name": "Set Start Menu Shortcut",
+      "summary": "Creates the .lnk via IShellLinkW or deletes it when disabled.",
+      "tags": [
+        "com",
+        "shortcut"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        25,
+        39
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "domain:codex-usage-monitoring",
+      "target": "flow:poll-codex-live-usage",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:poll-codex-live-usage",
+      "target": "step:poll-codex-live-usage:start-parallel-refresh",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:poll-codex-live-usage",
+      "target": "step:poll-codex-live-usage:read-codex-with-fallback",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:poll-codex-live-usage",
+      "target": "step:poll-codex-live-usage:locate-codex-executable",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:poll-codex-live-usage",
+      "target": "step:poll-codex-live-usage:connect-app-server",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:poll-codex-live-usage",
+      "target": "step:poll-codex-live-usage:perform-handshake",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:poll-codex-live-usage",
+      "target": "step:poll-codex-live-usage:read-account-rate-limits",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:poll-codex-live-usage",
+      "target": "step:poll-codex-live-usage:parse-usage-buckets",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "domain:codex-usage-monitoring",
+      "target": "flow:read-codex-session-log-usage",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:read-codex-session-log-usage",
+      "target": "step:read-codex-session-log-usage:enumerate-session-logs",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:read-codex-session-log-usage",
+      "target": "step:read-codex-session-log-usage:tail-latest-log",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:read-codex-session-log-usage",
+      "target": "step:read-codex-session-log-usage:parse-token-count-event",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:read-codex-session-log-usage",
+      "target": "step:read-codex-session-log-usage:validate-rate-limit-window",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "domain:claude-code-usage-monitoring",
+      "target": "flow:capture-claude-status-line",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:capture-claude-status-line",
+      "target": "step:capture-claude-status-line:dispatch-status-line-mode",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:capture-claude-status-line",
+      "target": "step:capture-claude-status-line:run-status-line-handler",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:capture-claude-status-line",
+      "target": "step:capture-claude-status-line:parse-status-line-json",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:capture-claude-status-line",
+      "target": "step:capture-claude-status-line:load-saved-reading",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:capture-claude-status-line",
+      "target": "step:capture-claude-status-line:merge-usage-windows",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:capture-claude-status-line",
+      "target": "step:capture-claude-status-line:persist-allowances",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:claude-code-usage-monitoring",
+      "target": "flow:read-claude-usage-snapshot",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:read-claude-usage-snapshot",
+      "target": "step:read-claude-usage-snapshot:read-claude-provider",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:read-claude-usage-snapshot",
+      "target": "step:read-claude-usage-snapshot:read-saved-snapshot",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:read-claude-usage-snapshot",
+      "target": "step:read-claude-usage-snapshot:validate-saved-file",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:read-claude-usage-snapshot",
+      "target": "step:read-claude-usage-snapshot:check-status-line-setup",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:read-claude-usage-snapshot",
+      "target": "step:read-claude-usage-snapshot:describe-prompt-cache",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "domain:claude-code-usage-monitoring",
+      "target": "flow:set-up-claude-status-line",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:set-up-claude-status-line",
+      "target": "step:set-up-claude-status-line:open-options-menu",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:set-up-claude-status-line",
+      "target": "step:set-up-claude-status-line:run-setup",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:set-up-claude-status-line",
+      "target": "step:set-up-claude-status-line:build-bridge-command",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:set-up-claude-status-line",
+      "target": "step:set-up-claude-status-line:install-status-line",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "domain:usage-display-and-forecasting",
+      "target": "flow:render-usage-windows",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:render-usage-windows",
+      "target": "step:render-usage-windows:store-provider-reading",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:render-usage-windows",
+      "target": "step:render-usage-windows:render-window-cell",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:render-usage-windows",
+      "target": "step:render-usage-windows:forecast-run-out-time",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:render-usage-windows",
+      "target": "step:render-usage-windows:classify-usage-level",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:render-usage-windows",
+      "target": "step:render-usage-windows:pick-usage-colours",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:render-usage-windows",
+      "target": "step:render-usage-windows:draw-ring-gauge",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:render-usage-windows",
+      "target": "step:render-usage-windows:compose-footer",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "domain:usage-display-and-forecasting",
+      "target": "flow:update-taskbar-and-tray-badge",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:update-taskbar-and-tray-badge",
+      "target": "step:update-taskbar-and-tray-badge:update-taskbar-button",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:update-taskbar-and-tray-badge",
+      "target": "step:update-taskbar-and-tray-badge:pick-tightest-tool",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:update-taskbar-and-tray-badge",
+      "target": "step:update-taskbar-and-tray-badge:derive-taskbar-reading",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:update-taskbar-and-tray-badge",
+      "target": "step:update-taskbar-and-tray-badge:format-tray-tooltip",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:update-taskbar-and-tray-badge",
+      "target": "step:update-taskbar-and-tray-badge:refresh-tray-icon",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:update-taskbar-and-tray-badge",
+      "target": "step:update-taskbar-and-tray-badge:render-badge-icon",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:task-cost-history",
+      "target": "flow:rank-codex-tasks",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:rank-codex-tasks",
+      "target": "step:rank-codex-tasks:open-task-menu",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:rank-codex-tasks",
+      "target": "step:rank-codex-tasks:compute-window-start",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:rank-codex-tasks",
+      "target": "step:rank-codex-tasks:read-session-logs",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:rank-codex-tasks",
+      "target": "step:rank-codex-tasks:parse-session-turns",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:rank-codex-tasks",
+      "target": "step:rank-codex-tasks:rank-by-token-cost",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:rank-codex-tasks",
+      "target": "step:rank-codex-tasks:show-task-details",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:task-cost-history",
+      "target": "flow:rank-claude-code-tasks",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:rank-claude-code-tasks",
+      "target": "step:rank-claude-code-tasks:open-task-menu",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:rank-claude-code-tasks",
+      "target": "step:rank-claude-code-tasks:read-claude-tasks",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:rank-claude-code-tasks",
+      "target": "step:rank-claude-code-tasks:compute-window-start",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:rank-claude-code-tasks",
+      "target": "step:rank-claude-code-tasks:read-transcripts",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:rank-claude-code-tasks",
+      "target": "step:rank-claude-code-tasks:parse-transcript",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:rank-claude-code-tasks",
+      "target": "step:rank-claude-code-tasks:extract-prompt-text",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:rank-claude-code-tasks",
+      "target": "step:rank-claude-code-tasks:rank-by-token-cost",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "domain:usage-limit-recovery",
+      "target": "flow:configure-recovery",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:configure-recovery",
+      "target": "step:configure-recovery:choose-recovery-option",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:configure-recovery",
+      "target": "step:configure-recovery:apply-recovery-settings",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:configure-recovery",
+      "target": "step:configure-recovery:enable-codex-auto-resume",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:configure-recovery",
+      "target": "step:configure-recovery:enable-claude-resume-notices",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:configure-recovery",
+      "target": "step:configure-recovery:persist-notice-state",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "domain:usage-limit-recovery",
+      "target": "flow:auto-resume-codex-tasks",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:auto-resume-codex-tasks",
+      "target": "step:auto-resume-codex-tasks:tick-resume-queue",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:auto-resume-codex-tasks",
+      "target": "step:auto-resume-codex-tasks:scan-session-files",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:auto-resume-codex-tasks",
+      "target": "step:auto-resume-codex-tasks:detect-interrupted-turn",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:auto-resume-codex-tasks",
+      "target": "step:auto-resume-codex-tasks:wait-for-resumable-usage",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:auto-resume-codex-tasks",
+      "target": "step:auto-resume-codex-tasks:reverify-failed-turn",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:auto-resume-codex-tasks",
+      "target": "step:auto-resume-codex-tasks:resume-desktop-chat",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:auto-resume-codex-tasks",
+      "target": "step:auto-resume-codex-tasks:build-cli-resume-command",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "flow:auto-resume-codex-tasks",
+      "target": "step:auto-resume-codex-tasks:observe-cli-continuation",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "domain:usage-limit-recovery",
+      "target": "flow:notify-claude-session-resume",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:notify-claude-session-resume",
+      "target": "step:notify-claude-session-resume:compute-lookback",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:notify-claude-session-resume",
+      "target": "step:notify-claude-session-resume:find-interruptions",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:notify-claude-session-resume",
+      "target": "step:notify-claude-session-resume:classify-usage-limit-error",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:notify-claude-session-resume",
+      "target": "step:notify-claude-session-resume:select-ready-interruptions",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:notify-claude-session-resume",
+      "target": "step:notify-claude-session-resume:check-can-continue",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:notify-claude-session-resume",
+      "target": "step:notify-claude-session-resume:format-notice-message",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:notify-claude-session-resume",
+      "target": "step:notify-claude-session-resume:show-resume-balloon",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "domain:usage-limit-recovery",
+      "target": "flow:act-on-claude-resume-notice",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:act-on-claude-resume-notice",
+      "target": "step:act-on-claude-resume-notice:list-resumable-sessions",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:act-on-claude-resume-notice",
+      "target": "step:act-on-claude-resume-notice:build-resume-command",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:act-on-claude-resume-notice",
+      "target": "step:act-on-claude-resume-notice:copy-resume-command",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:act-on-claude-resume-notice",
+      "target": "step:act-on-claude-resume-notice:dismiss-interruption",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:act-on-claude-resume-notice",
+      "target": "step:act-on-claude-resume-notice:persist-dismissal",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "domain:widget-preferences-and-windows-integration",
+      "target": "flow:launch-widget",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:launch-widget",
+      "target": "step:launch-widget:enforce-single-instance",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:launch-widget",
+      "target": "step:launch-widget:construct-main-window",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:launch-widget",
+      "target": "step:launch-widget:load-settings",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:launch-widget",
+      "target": "step:launch-widget:migrate-legacy-folder",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:launch-widget",
+      "target": "step:launch-widget:normalize-settings",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:launch-widget",
+      "target": "step:launch-widget:restore-position",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:launch-widget",
+      "target": "step:launch-widget:apply-provider-mode",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "flow:launch-widget",
+      "target": "step:launch-widget:start-refresh",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "domain:widget-preferences-and-windows-integration",
+      "target": "flow:switch-provider-mode",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:switch-provider-mode",
+      "target": "step:switch-provider-mode:choose-provider",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:switch-provider-mode",
+      "target": "step:switch-provider-mode:apply-provider-mode",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:switch-provider-mode",
+      "target": "step:switch-provider-mode:reset-tray-icons",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:switch-provider-mode",
+      "target": "step:switch-provider-mode:choose-responsive-layout",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:switch-provider-mode",
+      "target": "step:switch-provider-mode:refresh-readings",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "domain:widget-preferences-and-windows-integration",
+      "target": "flow:resize-and-compact-widget",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:resize-and-compact-widget",
+      "target": "step:resize-and-compact-widget:toggle-compact",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:resize-and-compact-widget",
+      "target": "step:resize-and-compact-widget:remember-current-size",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:resize-and-compact-widget",
+      "target": "step:resize-and-compact-widget:persist-settings",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:resize-and-compact-widget",
+      "target": "step:resize-and-compact-widget:load-layout-size",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:resize-and-compact-widget",
+      "target": "step:resize-and-compact-widget:choose-responsive-layout",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:resize-and-compact-widget",
+      "target": "step:resize-and-compact-widget:refresh-footer",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:widget-preferences-and-windows-integration",
+      "target": "flow:toggle-windows-integration",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:toggle-windows-integration",
+      "target": "step:toggle-windows-integration:open-windows-menu",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.1
+    },
+    {
+      "source": "flow:toggle-windows-integration",
+      "target": "step:toggle-windows-integration:check-sign-in-entry",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:toggle-windows-integration",
+      "target": "step:toggle-windows-integration:check-start-menu-shortcut",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:toggle-windows-integration",
+      "target": "step:toggle-windows-integration:read-shortcut-target",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:toggle-windows-integration",
+      "target": "step:toggle-windows-integration:set-sign-in-entry",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:toggle-windows-integration",
+      "target": "step:toggle-windows-integration:set-start-menu-shortcut",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:usage-limit-recovery",
+      "target": "domain:codex-usage-monitoring",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Codex auto-resume waits until LiveUsage.CanResume allows it and continues chats through CodexClient (Desktop socket) or a Codex CLI process.",
+      "weight": 0.8
+    },
+    {
+      "source": "domain:usage-limit-recovery",
+      "target": "domain:claude-code-usage-monitoring",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Claude resume notices compare the latest Claude usage snapshot with each interruption time (CanContinue).",
+      "weight": 0.7
+    },
+    {
+      "source": "domain:usage-limit-recovery",
+      "target": "domain:task-cost-history",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Claude interruption detection reuses the ClaudeTranscripts reader and parse cache that builds the Claude task ranking.",
+      "weight": 0.5
+    },
+    {
+      "source": "domain:task-cost-history",
+      "target": "domain:codex-usage-monitoring",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "The Codex ranking is scoped to the quota window from reported reset times and apportions the reported used percentage points.",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:task-cost-history",
+      "target": "domain:claude-code-usage-monitoring",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "The Claude ranking is scoped to the quota window from the saved Claude snapshot's reset times.",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:usage-display-and-forecasting",
+      "target": "domain:codex-usage-monitoring",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Renders Codex provider readings, windows, plan text and status.",
+      "weight": 0.8
+    },
+    {
+      "source": "domain:usage-display-and-forecasting",
+      "target": "domain:claude-code-usage-monitoring",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Renders Claude readings, prompt-cache countdowns and status-line setup warnings.",
+      "weight": 0.8
+    },
+    {
+      "source": "domain:widget-preferences-and-windows-integration",
+      "target": "domain:usage-display-and-forecasting",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Provider mode, compact mode and saved sizes drive layout, trays and footers.",
+      "weight": 0.7
+    },
+    {
+      "source": "domain:widget-preferences-and-windows-integration",
+      "target": "domain:codex-usage-monitoring",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Provider mode decides whether Codex is read; settings resolve the Codex data folder (explicit folder, CODEX_HOME or ~/.codex).",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:widget-preferences-and-windows-integration",
+      "target": "domain:claude-code-usage-monitoring",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Startup dispatches the --claude-statusline mode; provider mode decides whether Claude is read.",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:widget-preferences-and-windows-integration",
+      "target": "domain:usage-limit-recovery",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Persists auto-resume and Claude notice options and provides the AppData folder for resume state.",
+      "weight": 0.5
+    }
+  ],
+  "layers": [],
+  "tour": []
+}

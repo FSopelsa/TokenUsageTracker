@@ -1,0 +1,3358 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "95518b0e6bf53f3072868f7c34712c8d3e732818",
+  "generatedAt": "2026-12-21T15:09:18.324Z",
+  "files": {
+    ".github/workflows/windows.yml": {
+      "filePath": ".github/workflows/windows.yml",
+      "contentHash": "d26b40e9892fa6653883114503ae99e52ff2632360d7e492462fa377c8248fee",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    ".omni/project.md": {
+      "filePath": ".omni/project.md",
+      "contentHash": "2a2ac036feb66b2072d1ab816b64d362a7b4ae5bf5caaa2f5c16f40ba89768d4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    ".projectmem/PROJECT_MAP.md": {
+      "filePath": ".projectmem/PROJECT_MAP.md",
+      "contentHash": "e569f9a10c6ee3446a9f47eebc8bdf9f96d5ebb6cefa7b61c8b569a16ba1c464",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    ".projectmem/config.toml": {
+      "filePath": ".projectmem/config.toml",
+      "contentHash": "3d4c6e627eaf6df1d9e8f6a1bcac7a01f930af4a9851801732598975aad5787b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    ".projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md": {
+      "filePath": ".projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+      "contentHash": "1ccbfd4a9e1df7fef4fd6b83be3d87451e8e24faf51e02b0d66508e4b7b7f320",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    ".projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md": {
+      "filePath": ".projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md",
+      "contentHash": "132766a2327d00d8dfe436a10303e116fa3904af1b0185265f6603e5649d20c6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    ".projectmem/plan.md": {
+      "filePath": ".projectmem/plan.md",
+      "contentHash": "02dad684217a63f97f8f30ff7e2f4aa9a861aad573843720dfe78a1b94037d71",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    ".projectmem/summary.md": {
+      "filePath": ".projectmem/summary.md",
+      "contentHash": "f22386457bf3007fafd108c75d120bc915bf8c6c108f9718bd31ec6ce42a25d0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "AGENTS.md": {
+      "filePath": "AGENTS.md",
+      "contentHash": "f352cbe4c5237495bd27225c0367db6ef86a96df0f7e204733fba19c7787b449",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": false
+    },
+    "Build.cmd": {
+      "filePath": "Build.cmd",
+      "contentHash": "2869f38d12189b62ed0266c428da1c363b01c4d6c86eca8672bc603287fb9867",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "17d89772fcfa8f6411706bfaf4db12b06466a1c349fb4c42f41c209406cfbf79",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "Launch.cmd": {
+      "filePath": "Launch.cmd",
+      "contentHash": "ad95bbc559eb62048ef17af45a163fbed964357c749539226852cd8d0c00d9a3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "NuGet.Config": {
+      "filePath": "NuGet.Config",
+      "contentHash": "aec93b5637ab6d62470979a008990a4a336a287ab83a3f2541849ae735674055",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "a517ba4736c088c42b04ad764c89a57fe0bfea1bc055276bbb6928163919c470",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 170,
+      "hasStructuralAnalysis": false
+    },
+    "TODO.md": {
+      "filePath": "TODO.md",
+      "contentHash": "cc49778eb022ed9f5ddb13de9a11a603619ddeb31798e3bedb6fbc0d9c1cf17e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "docs/cloud-environment.md": {
+      "filePath": "docs/cloud-environment.md",
+      "contentHash": "5333cf438f26ebe957ba23e027fac36595f690577db358b9683249252ddf87f7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md": {
+      "filePath": "docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+      "contentHash": "d526f054e567d14eb537e29c2a3e5a1ce735edef9d3ac011415aef1fcbbc5ec8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2833,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/plans/2026-12-02-responsive-widget-layout.md": {
+      "filePath": "docs/superpowers/plans/2026-12-02-responsive-widget-layout.md",
+      "contentHash": "9068a007dd8249c7fd86d426cf65dbe0866646dbee9d4761fc44d35810f03423",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 74,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md": {
+      "filePath": "docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "contentHash": "2fe0997907a8754b89a00190d09e73c07ba9bd9678c09820b1efae0300beb850",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 108,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md": {
+      "filePath": "docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "contentHash": "5e6fa8caf4f037374a23e6385021f731aa713b96c3bbfd693d1a3fc0f1403f6e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md": {
+      "filePath": "docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "contentHash": "a89585e6df11d74e6f183c4d717b661b569ee404ae5e6b03cb582387a84f10ac",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 200,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md": {
+      "filePath": "docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "contentHash": "f2cda9b091ce3ae442c16834a8154c12bbb5d151a194eb4ff0854259ea6a3765",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/Build.ps1": {
+      "filePath": "scripts/Build.ps1",
+      "contentHash": "e53a33c6d78c1e437899a9b36c67b8aa9729e19dc977659f60523cb624d05f0b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/cloud-setup.sh": {
+      "filePath": "scripts/cloud-setup.sh",
+      "contentHash": "d562ef17b3623eb3b6b292d038bb614f098b9745a01b9b2071b113604c50bf77",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "src/TokenUsageTracker/App.xaml": {
+      "filePath": "src/TokenUsageTracker/App.xaml",
+      "contentHash": "9ab833a701ff164f57a829a787d790ac41f5f739e085fede3f5b9eb9c6178a04",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "src/TokenUsageTracker/App.xaml.cs": {
+      "filePath": "src/TokenUsageTracker/App.xaml.cs",
+      "contentHash": "f5c1b97ef10994ca5c52e6a81baaee506f8b5863ecb95667c897d917f2e3e12a",
+      "functions": [
+        {
+          "name": "OnStartup",
+          "params": [
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "OnExit",
+          "params": [
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "App",
+          "methods": [
+            "OnStartup",
+            "OnExit"
+          ],
+          "properties": [
+            "instance",
+            "showRequest",
+            "showListener"
+          ],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Threading",
+          "specifiers": [
+            "Threading"
+          ]
+        },
+        {
+          "source": "System.Windows",
+          "specifiers": [
+            "Windows"
+          ]
+        }
+      ],
+      "exports": [
+        "App"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/AppData.cs": {
+      "filePath": "src/TokenUsageTracker/AppData.cs",
+      "contentHash": "94f3192288638daea652bec130a75c0845e8c5243b6e2c87a58e97bda330acae",
+      "functions": [
+        {
+          "name": "Folder",
+          "params": [
+            "baseFolder"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "MigrateLegacyFolder",
+          "params": [
+            "baseFolder"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "AppData",
+          "methods": [
+            "Folder",
+            "MigrateLegacyFolder"
+          ],
+          "properties": [
+            "FolderName",
+            "LegacyFolderName",
+            "DefaultBase"
+          ],
+          "exported": true,
+          "lineCount": 28
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        }
+      ],
+      "exports": [
+        "FolderName",
+        "LegacyFolderName",
+        "DefaultBase",
+        "Folder",
+        "MigrateLegacyFolder",
+        "AppData"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/ClaudeResumeNotices.cs": {
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "contentHash": "531cacee7c106a9386325f1e0583a98a52985ec2fb413adeb072e87c304faaa9",
+      "functions": [
+        {
+          "name": "ScanSince",
+          "params": [
+            "now"
+          ],
+          "returnType": "DateTimeOffset",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "ClaudeResumeNotices",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "Configure",
+          "params": [
+            "on",
+            "now"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "CanContinue",
+          "params": [
+            "interruption",
+            "snapshot",
+            "now"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "Tick",
+          "params": [
+            "found",
+            "snapshot",
+            "now"
+          ],
+          "returnType": "IReadOnlyList<ClaudeInterruption>",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "Dismiss",
+          "params": [
+            "errorId"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Command",
+          "params": [
+            "interruption"
+          ],
+          "returnType": "string?",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Message",
+          "params": [
+            "interruption"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "Save",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClaudeResumeState",
+          "methods": [],
+          "properties": [
+            "EnabledAt",
+            "Notified",
+            "Dismissed"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "ClaudeResumeNotices",
+          "methods": [
+            "ScanSince",
+            "ClaudeResumeNotices",
+            "Configure",
+            "CanContinue",
+            "Tick",
+            "Dismiss",
+            "Command",
+            "Message",
+            "Save"
+          ],
+          "properties": [
+            "FullPercent",
+            "statePath",
+            "state",
+            "Ready",
+            "Enabled"
+          ],
+          "exported": true,
+          "lineCount": 91
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Linq",
+          "specifiers": [
+            "Linq"
+          ]
+        },
+        {
+          "source": "System.Text.Json",
+          "specifiers": [
+            "Json"
+          ]
+        },
+        {
+          "source": "System.Text.RegularExpressions",
+          "specifiers": [
+            "RegularExpressions"
+          ]
+        }
+      ],
+      "exports": [
+        "EnabledAt",
+        "Notified",
+        "Dismissed",
+        "ClaudeResumeState",
+        "FullPercent",
+        "Ready",
+        "Enabled",
+        "ScanSince",
+        "ClaudeResumeNotices",
+        "Configure",
+        "CanContinue",
+        "Tick",
+        "Dismiss",
+        "Command",
+        "Message",
+        "ClaudeResumeNotices"
+      ],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/ClaudeTranscripts.cs": {
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "contentHash": "3483767de3b899d13b9237e3eaebcac2c4de8a3727067860411527d89a474da5",
+      "functions": [
+        {
+          "name": "ReadTasks",
+          "params": [
+            "claudeFolder",
+            "window",
+            "fallbackMinutes",
+            "now"
+          ],
+          "returnType": "TaskRanking",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "Interruptions",
+          "params": [
+            "claudeFolder",
+            "since"
+          ],
+          "returnType": "IReadOnlyList<ClaudeInterruption>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "Read",
+          "params": [
+            "claudeFolder",
+            "since",
+            "incomplete",
+            "problem"
+          ],
+          "returnType": "List<ClaudeTranscript>",
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "LinkAgents",
+          "params": [
+            "tasks"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "Parse",
+          "params": [
+            "path"
+          ],
+          "returnType": "ClaudeTranscript",
+          "exported": true,
+          "lineCount": 81
+        },
+        {
+          "name": "IsUsageLimit",
+          "params": [
+            "root"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "PromptText",
+          "params": [
+            "root"
+          ],
+          "returnType": "string?",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "MessageText",
+          "params": [
+            "content"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClaudeInterruption",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "ClaudeTranscript",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "ClaudeTranscripts",
+          "methods": [
+            "ReadTasks",
+            "Interruptions",
+            "Read",
+            "LinkAgents",
+            "Parse",
+            "IsUsageLimit",
+            "PromptText",
+            "MessageText"
+          ],
+          "properties": [
+            "EstimateNote",
+            "cache"
+          ],
+          "exported": true,
+          "lineCount": 175
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.Globalization",
+          "specifiers": [
+            "Globalization"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Linq",
+          "specifiers": [
+            "Linq"
+          ]
+        },
+        {
+          "source": "System.Text.Json",
+          "specifiers": [
+            "Json"
+          ]
+        }
+      ],
+      "exports": [
+        "ClaudeInterruption",
+        "ClaudeTranscript",
+        "EstimateNote",
+        "ReadTasks",
+        "Interruptions",
+        "Parse",
+        "IsUsageLimit",
+        "ClaudeTranscripts"
+      ],
+      "totalLines": 194,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/ClaudeUsage.cs": {
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "contentHash": "eb4b868bb3c7c658f860af27ae56be2b7cb564462baa4c72368c4c992ec40f0a",
+      "functions": [
+        {
+          "name": "CachePath",
+          "params": [
+            "folder"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "Parse",
+          "params": [
+            "data",
+            "receivedAt"
+          ],
+          "returnType": "UsageSnapshot",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "UnixTime",
+          "params": [
+            "value"
+          ],
+          "returnType": "DateTimeOffset?",
+          "exported": false,
+          "lineCount": 2
+        },
+        {
+          "name": "Merge",
+          "params": [
+            "next",
+            "last",
+            "now"
+          ],
+          "returnType": "UsageWindow?",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "Capture",
+          "params": [
+            "input",
+            "folder",
+            "receivedAt"
+          ],
+          "returnType": "UsageSnapshot",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "Lock",
+          "params": [
+            "path"
+          ],
+          "returnType": "FileStream",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "Load",
+          "params": [
+            "path"
+          ],
+          "returnType": "UsageSnapshot?",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "Read",
+          "params": [
+            "folder"
+          ],
+          "returnType": "UsageResult",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "RunStatusLine",
+          "params": [
+            "input",
+            "output",
+            "error",
+            "folder"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "BridgeCommand",
+          "params": [
+            "executable"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "ConfigureStatusLine",
+          "params": [
+            "folder",
+            "executable"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "GetStatusLineState",
+          "params": [
+            "folder",
+            "executable"
+          ],
+          "returnType": "StatusLineState",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "AtomicWrite",
+          "params": [
+            "path",
+            "text",
+            "beforeMove"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClaudeUsage",
+          "methods": [
+            "CachePath",
+            "Parse",
+            "UnixTime",
+            "Merge",
+            "Capture",
+            "Lock",
+            "Load",
+            "Read",
+            "RunStatusLine",
+            "BridgeCommand",
+            "ConfigureStatusLine",
+            "GetStatusLineState",
+            "AtomicWrite"
+          ],
+          "properties": [
+            "ConfigFolder"
+          ],
+          "exported": true,
+          "lineCount": 189
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Globalization",
+          "specifiers": [
+            "Globalization"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Text",
+          "specifiers": [
+            "Text"
+          ]
+        },
+        {
+          "source": "System.Text.Json",
+          "specifiers": [
+            "Json"
+          ]
+        },
+        {
+          "source": "System.Text.Json.Nodes",
+          "specifiers": [
+            "Nodes"
+          ]
+        },
+        {
+          "source": "System.Threading",
+          "specifiers": [
+            "Threading"
+          ]
+        }
+      ],
+      "exports": [
+        "ConfigFolder",
+        "Parse",
+        "Merge",
+        "Capture",
+        "Read",
+        "RunStatusLine",
+        "BridgeCommand",
+        "ConfigureStatusLine",
+        "GetStatusLineState",
+        "ClaudeUsage"
+      ],
+      "totalLines": 200,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/CodexClient.cs": {
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "contentHash": "3a874d6662ecead9ef99983c6d8e1cb0a533f69139548a693b77ae22f9735690",
+      "functions": [
+        {
+          "name": "CanResume",
+          "params": [
+            "now"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "CodexClient",
+          "params": [
+            "process"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "FindExecutable",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "StartInfo",
+          "params": [
+            "executable",
+            "home"
+          ],
+          "returnType": "ProcessStartInfo",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "DesktopSocket",
+          "params": [
+            "home"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "ConnectAsync",
+          "params": [
+            "home",
+            "desktop",
+            "token"
+          ],
+          "returnType": "Task<CodexClient>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "ConnectProcessAsync",
+          "params": [
+            "start",
+            "token"
+          ],
+          "returnType": "Task<CodexClient>",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "RequestAsync",
+          "params": [
+            "method",
+            "parameters",
+            "token"
+          ],
+          "returnType": "Task<JsonElement>",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "ReadUsageAsync",
+          "params": [
+            "token"
+          ],
+          "returnType": "Task<LiveUsage>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "ParseUsage",
+          "params": [
+            "result",
+            "fetched",
+            "account"
+          ],
+          "returnType": "LiveUsage",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "Blocked",
+          "params": [
+            "bucket"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "ResumeDesktopAsync",
+          "params": [
+            "task",
+            "queued",
+            "token"
+          ],
+          "returnType": "Task<string>",
+          "exported": true,
+          "lineCount": 43
+        },
+        {
+          "name": "Dispose",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Get",
+          "params": [
+            "obj",
+            "name"
+          ],
+          "returnType": "JsonElement",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "Text",
+          "params": [
+            "obj",
+            "name"
+          ],
+          "returnType": "string?",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "TryGetInt32Safe",
+          "params": [
+            "value",
+            "n"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "LiveUsage",
+          "methods": [
+            "CanResume"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "CodexClient",
+          "methods": [
+            "CodexClient",
+            "FindExecutable",
+            "StartInfo",
+            "DesktopSocket",
+            "ConnectAsync",
+            "ConnectProcessAsync",
+            "RequestAsync",
+            "ReadUsageAsync",
+            "ParseUsage",
+            "Blocked",
+            "ResumeDesktopAsync",
+            "Dispose"
+          ],
+          "properties": [
+            "process",
+            "nextId"
+          ],
+          "exported": true,
+          "lineCount": 215
+        },
+        {
+          "name": "Json",
+          "methods": [
+            "Get",
+            "Text",
+            "TryGetInt32Safe"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.Diagnostics",
+          "specifiers": [
+            "Diagnostics"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Linq",
+          "specifiers": [
+            "Linq"
+          ]
+        },
+        {
+          "source": "System.Security.Cryptography",
+          "specifiers": [
+            "Cryptography"
+          ]
+        },
+        {
+          "source": "System.Text",
+          "specifiers": [
+            "Text"
+          ]
+        },
+        {
+          "source": "System.Text.Json",
+          "specifiers": [
+            "Json"
+          ]
+        },
+        {
+          "source": "System.Threading",
+          "specifiers": [
+            "Threading"
+          ]
+        },
+        {
+          "source": "System.Threading.Tasks",
+          "specifiers": [
+            "Tasks"
+          ]
+        }
+      ],
+      "exports": [
+        "CanResume",
+        "LiveUsage",
+        "FindExecutable",
+        "StartInfo",
+        "DesktopSocket",
+        "ConnectAsync",
+        "ConnectProcessAsync",
+        "RequestAsync",
+        "ReadUsageAsync",
+        "ParseUsage",
+        "ResumeDesktopAsync",
+        "Dispose",
+        "CodexClient",
+        "Get",
+        "Text",
+        "TryGetInt32Safe"
+      ],
+      "totalLines": 249,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/MainWindow.Tasks.cs": {
+      "filePath": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "contentHash": "8b1a0a352eb91fbe018fe486677e0aa87c41b6f9914c5279551a1d401b0f6366",
+      "functions": [
+        {
+          "name": "OpenTasks",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 50
+        },
+        {
+          "name": "ShowTaskDetails",
+          "params": [
+            "task"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [
+        {
+          "name": "MainWindow",
+          "methods": [
+            "OpenTasks",
+            "ShowTaskDetails"
+          ],
+          "properties": [
+            "history",
+            "transcripts",
+            "historyBusy"
+          ],
+          "exported": true,
+          "lineCount": 73
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.Threading.Tasks",
+          "specifiers": [
+            "Tasks"
+          ]
+        },
+        {
+          "source": "System.Windows",
+          "specifiers": [
+            "Windows"
+          ]
+        },
+        {
+          "source": "System.Windows.Controls",
+          "specifiers": [
+            "Controls"
+          ]
+        },
+        {
+          "source": "System.Windows.Controls.Primitives",
+          "specifiers": [
+            "Primitives"
+          ]
+        },
+        {
+          "source": "System.Windows.Media",
+          "specifiers": [
+            "Media"
+          ]
+        }
+      ],
+      "exports": [
+        "MainWindow"
+      ],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/MainWindow.xaml": {
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml",
+      "contentHash": "02911e6a2f8cff94eab7a0bb61f82bdb8afbb7fc77b6dffffb1135ef46d3eb58",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 175,
+      "hasStructuralAnalysis": false
+    },
+    "src/TokenUsageTracker/MainWindow.xaml.cs": {
+      "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "contentHash": "3e4a68b888f1870180451e923a14ca16a9bdeaa221149b91940f7b09574eb80d",
+      "functions": [
+        {
+          "name": "MainWindow",
+          "params": [],
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "NewTray",
+          "params": [
+            "text"
+          ],
+          "returnType": "Forms.NotifyIcon",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "ShownTools",
+          "params": [],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "ReadLiveAsync",
+          "params": [
+            "folder",
+            "token"
+          ],
+          "returnType": "Task<LiveUsage>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "RefreshAsync",
+          "params": [],
+          "returnType": "Task",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "ShowWhenReadAsync",
+          "params": [
+            "read"
+          ],
+          "returnType": "Task",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "IsStale",
+          "params": [
+            "snapshot",
+            "now"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "PlanOf",
+          "params": [
+            "snapshot",
+            "fallback"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "ReadCodexAsync",
+          "params": [
+            "folder"
+          ],
+          "returnType": "Task<ProviderReading?>",
+          "exported": false,
+          "lineCount": 49
+        },
+        {
+          "name": "ReadClaudeAsync",
+          "params": [
+            "folder"
+          ],
+          "returnType": "Task<ProviderReading?>",
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "ShowReading",
+          "params": [
+            "r"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "ShowFooter",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "BrushOf",
+          "params": [
+            "color"
+          ],
+          "returnType": "Brush",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "ShowWindow",
+          "params": [
+            "w",
+            "cell",
+            "provider",
+            "now",
+            "readAt",
+            "stale"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "ShowOnTaskbar",
+          "params": [
+            "now"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "UpdateTray",
+          "params": [
+            "icon",
+            "current",
+            "shown",
+            "tool",
+            "snapshot",
+            "now"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "ResetTrays",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "ShowResumeBalloon",
+          "params": [
+            "interruption"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "CopyBalloonCommand",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "CopyResumeCommand",
+          "params": [
+            "command"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "Countdown",
+          "params": [
+            "span"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 2
+        },
+        {
+          "name": "Age",
+          "params": [
+            "span"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 2
+        },
+        {
+          "name": "DragWidget",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "RestorePosition",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "SaveSettings",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "RestoreWidget",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "UpdatePin",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "ToggleCompact",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "SetCompact",
+          "params": [
+            "compact",
+            "save"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "UpdateResponsiveLayout",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 99
+        },
+        {
+          "name": "ResizeWindow",
+          "params": [
+            "horizontal",
+            "vertical"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "ResizeDragged",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "ResizeCompleted",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "ResizeKeyDown",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "TogglePin",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "AutoResumeChanged",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "ConfigureResume",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "RefreshClicked",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "OpenMenu",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "UpdateProvider",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "SetProvider",
+          "params": [
+            "provider"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "SetupClaude",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "OpenUrl",
+          "params": [
+            "url"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "ShowMenu",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 72
+        },
+        {
+          "name": "WindowsMenu",
+          "params": [],
+          "returnType": "MenuItem",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "OnKeyDown",
+          "params": [
+            "sender",
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "MainWindow",
+          "methods": [
+            "MainWindow",
+            "NewTray",
+            "ShownTools",
+            "ReadLiveAsync",
+            "RefreshAsync",
+            "ShowWhenReadAsync",
+            "IsStale",
+            "PlanOf",
+            "ReadCodexAsync",
+            "ReadClaudeAsync",
+            "ShowReading",
+            "ShowFooter",
+            "BrushOf",
+            "ShowWindow",
+            "ShowOnTaskbar",
+            "UpdateTray",
+            "ResetTrays",
+            "ShowResumeBalloon",
+            "CopyBalloonCommand",
+            "CopyResumeCommand",
+            "Countdown",
+            "Age",
+            "DragWidget",
+            "RestorePosition",
+            "SaveSettings",
+            "RestoreWidget",
+            "UpdatePin",
+            "ToggleCompact",
+            "SetCompact",
+            "UpdateResponsiveLayout",
+            "ResizeWindow",
+            "ResizeDragged",
+            "ResizeCompleted",
+            "ResizeKeyDown",
+            "TogglePin",
+            "AutoResumeChanged",
+            "ConfigureResume",
+            "RefreshClicked",
+            "OpenMenu",
+            "UpdateProvider",
+            "SetProvider",
+            "SetupClaude",
+            "OpenUrl",
+            "ShowMenu",
+            "WindowsMenu",
+            "OnKeyDown"
+          ],
+          "properties": [
+            "CodexDashboard",
+            "ClaudeDashboard",
+            "settings",
+            "reader",
+            "resume",
+            "notices",
+            "lifetime",
+            "latest",
+            "mainCells",
+            "claudeCells",
+            "lastLive",
+            "timer",
+            "tray",
+            "trayMenu",
+            "appIcon",
+            "badge",
+            "shownReading",
+            "claudeTray",
+            "claudeBadge",
+            "shownClaudeReading",
+            "balloonCommand",
+            "layoutBoth",
+            "reading",
+            "readLive",
+            "notifyResume",
+            "Green",
+            "Amber",
+            "Red",
+            "Muted",
+            "SourceDim",
+            "LevelBrushes"
+          ],
+          "exported": true,
+          "lineCount": 759
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.Diagnostics",
+          "specifiers": [
+            "Diagnostics"
+          ]
+        },
+        {
+          "source": "System.Globalization",
+          "specifiers": [
+            "Globalization"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Linq",
+          "specifiers": [
+            "Linq"
+          ]
+        },
+        {
+          "source": "System.Runtime.InteropServices",
+          "specifiers": [
+            "InteropServices"
+          ]
+        },
+        {
+          "source": "System.Threading",
+          "specifiers": [
+            "Threading"
+          ]
+        },
+        {
+          "source": "System.Threading.Tasks",
+          "specifiers": [
+            "Tasks"
+          ]
+        },
+        {
+          "source": "System.Windows",
+          "specifiers": [
+            "Windows"
+          ]
+        },
+        {
+          "source": "System.Windows.Automation",
+          "specifiers": [
+            "Automation"
+          ]
+        },
+        {
+          "source": "System.Windows.Controls",
+          "specifiers": [
+            "Controls"
+          ]
+        },
+        {
+          "source": "System.Windows.Controls.Primitives",
+          "specifiers": [
+            "Primitives"
+          ]
+        },
+        {
+          "source": "System.Windows.Input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "System.Windows.Media",
+          "specifiers": [
+            "Media"
+          ]
+        },
+        {
+          "source": "System.Windows.Shell",
+          "specifiers": [
+            "Shell"
+          ]
+        },
+        {
+          "source": "System.Windows.Threading",
+          "specifiers": [
+            "Threading"
+          ]
+        },
+        {
+          "source": "System.Windows.Forms",
+          "specifiers": [
+            "Forms"
+          ]
+        }
+      ],
+      "exports": [
+        "MainWindow",
+        "MainWindow"
+      ],
+      "totalLines": 781,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/ResumeController.cs": {
+      "filePath": "src/TokenUsageTracker/ResumeController.cs",
+      "contentHash": "18c3087a710feed3e09a99a75792fbfb6e50cdc3cb87a88dcdc274c1a5b4d914",
+      "functions": [
+        {
+          "name": "ResumeController",
+          "params": [
+            "path",
+            "connect"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "Configure",
+          "params": [
+            "on",
+            "target",
+            "home",
+            "now"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "Save",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "TickAsync",
+          "params": [
+            "live",
+            "token"
+          ],
+          "returnType": "Task",
+          "exported": true,
+          "lineCount": 102
+        },
+        {
+          "name": "IsFailedTurn",
+          "params": [
+            "response",
+            "task"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "CliStartInfo",
+          "params": [
+            "task",
+            "home",
+            "executable"
+          ],
+          "returnType": "ProcessStartInfo",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "ObserveCliAsync",
+          "params": [
+            "process",
+            "entry"
+          ],
+          "returnType": "Task",
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "Scan",
+          "params": [
+            "home"
+          ],
+          "returnType": "(List<InterruptedTask> Tasks, int Unreadable)",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "ReadInterrupted",
+          "params": [
+            "path"
+          ],
+          "returnType": "InterruptedTask?",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "Dispose",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "InterruptedTask",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ResumeEntry",
+          "methods": [],
+          "properties": [
+            "Task",
+            "Stage",
+            "QueueId",
+            "StartedTurn"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "ResumeState",
+          "methods": [],
+          "properties": [
+            "Home",
+            "Target",
+            "EnabledAt",
+            "Account",
+            "Entries"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "ResumeController",
+          "methods": [
+            "ResumeController",
+            "Configure",
+            "Save",
+            "TickAsync",
+            "IsFailedTurn",
+            "CliStartInfo",
+            "ObserveCliAsync",
+            "Scan",
+            "ReadInterrupted",
+            "Dispose"
+          ],
+          "properties": [
+            "Prompt",
+            "statePath",
+            "connect",
+            "state",
+            "cache",
+            "running",
+            "revision",
+            "enabled",
+            "pendingCancellation",
+            "Status",
+            "PendingCount"
+          ],
+          "exported": true,
+          "lineCount": 325
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.Diagnostics",
+          "specifiers": [
+            "Diagnostics"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Linq",
+          "specifiers": [
+            "Linq"
+          ]
+        },
+        {
+          "source": "System.Text.Json",
+          "specifiers": [
+            "Json"
+          ]
+        },
+        {
+          "source": "System.Threading",
+          "specifiers": [
+            "Threading"
+          ]
+        },
+        {
+          "source": "System.Threading.Tasks",
+          "specifiers": [
+            "Tasks"
+          ]
+        }
+      ],
+      "exports": [
+        "InterruptedTask",
+        "Task",
+        "Stage",
+        "QueueId",
+        "StartedTurn",
+        "ResumeEntry",
+        "Home",
+        "Target",
+        "EnabledAt",
+        "Account",
+        "Entries",
+        "ResumeState",
+        "Prompt",
+        "Status",
+        "PendingCount",
+        "ResumeController",
+        "Configure",
+        "TickAsync",
+        "IsFailedTurn",
+        "CliStartInfo",
+        "ReadInterrupted",
+        "Dispose",
+        "ResumeController"
+      ],
+      "totalLines": 357,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/TaskHistory.cs": {
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "contentHash": "a9050e846a7f738f9a5a1533abef80675a39b7e440cf2e71d3d24ee1337b90cc",
+      "functions": [
+        {
+          "name": "Short",
+          "params": [
+            "text",
+            "length"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "WindowStart",
+          "params": [
+            "window",
+            "fallbackMinutes",
+            "now"
+          ],
+          "returnType": "(DateTimeOffset Start, bool Exact)",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "Read",
+          "params": [
+            "home",
+            "window",
+            "fallbackMinutes",
+            "now"
+          ],
+          "returnType": "TaskRanking",
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "Rank",
+          "params": [
+            "source",
+            "start",
+            "end",
+            "used",
+            "note"
+          ],
+          "returnType": "TaskRanking",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "Parse",
+          "params": [
+            "path"
+          ],
+          "returnType": "List<UsageTask>",
+          "exported": true,
+          "lineCount": 85
+        },
+        {
+          "name": "Number",
+          "params": [
+            "value",
+            "key"
+          ],
+          "returnType": "long",
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "TaskTokens",
+          "methods": [],
+          "properties": [
+            "Total"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "UsageTask",
+          "methods": [
+            "Short"
+          ],
+          "properties": [
+            "Session",
+            "Turn",
+            "RootTurn",
+            "Parent",
+            "Agent",
+            "Prompt",
+            "Model",
+            "Workspace",
+            "Status",
+            "Result",
+            "Started",
+            "Steps",
+            "Tokens",
+            "Title"
+          ],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "RankedTask",
+          "methods": [],
+          "properties": [
+            "Total",
+            "Cost",
+            "Hover",
+            "Details"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "TaskRanking",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "TaskHistory",
+          "methods": [
+            "WindowStart",
+            "Read",
+            "Rank",
+            "Parse",
+            "Number"
+          ],
+          "properties": [
+            "EstimateNote",
+            "cache"
+          ],
+          "exported": true,
+          "lineCount": 168
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Linq",
+          "specifiers": [
+            "Linq"
+          ]
+        },
+        {
+          "source": "System.Text.Json",
+          "specifiers": [
+            "Json"
+          ]
+        }
+      ],
+      "exports": [
+        "Total",
+        "TaskTokens",
+        "Session",
+        "Turn",
+        "RootTurn",
+        "Parent",
+        "Agent",
+        "Prompt",
+        "Model",
+        "Workspace",
+        "Status",
+        "Result",
+        "Started",
+        "Steps",
+        "Tokens",
+        "Title",
+        "Short",
+        "UsageTask",
+        "Total",
+        "Cost",
+        "Hover",
+        "Details",
+        "RankedTask",
+        "TaskRanking",
+        "EstimateNote",
+        "WindowStart",
+        "Read",
+        "Rank",
+        "Parse",
+        "TaskHistory"
+      ],
+      "totalLines": 220,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/TaskbarReading.cs": {
+      "filePath": "src/TokenUsageTracker/TaskbarReading.cs",
+      "contentHash": "f0a7fb510d2659baf4893fcde99600ae002a14efc7fa1f6169165182ffe4456d",
+      "functions": [
+        {
+          "name": "LevelOf",
+          "params": [
+            "remaining"
+          ],
+          "returnType": "UsageLevel",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "From",
+          "params": [
+            "snapshot",
+            "now"
+          ],
+          "returnType": "TaskbarReading",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "Lowest",
+          "params": [
+            "tools",
+            "now"
+          ],
+          "returnType": "(string Provider, TaskbarReading Reading)",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "TrayText",
+          "params": [
+            "provider",
+            "snapshot",
+            "now",
+            "age"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "Usable",
+          "params": [
+            "snapshot",
+            "now"
+          ],
+          "returnType": "IEnumerable<UsageWindow>",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "TaskbarReading",
+          "methods": [
+            "LevelOf",
+            "From",
+            "Lowest",
+            "TrayText",
+            "Usable"
+          ],
+          "properties": [
+            "TrayTextLimit",
+            "Empty"
+          ],
+          "exported": true,
+          "lineCount": 51
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.Globalization",
+          "specifiers": [
+            "Globalization"
+          ]
+        }
+      ],
+      "exports": [
+        "TrayTextLimit",
+        "Empty",
+        "LevelOf",
+        "From",
+        "Lowest",
+        "TrayText",
+        "TaskbarReading"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/TokenUsageTracker.csproj": {
+      "filePath": "src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "contentHash": "c53c6875c9c62d9745e808484ed5fd4dd845cea8ef1177c0662746af501993d0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    "src/TokenUsageTracker/TrayBadge.cs": {
+      "filePath": "src/TokenUsageTracker/TrayBadge.cs",
+      "contentHash": "cf349319ba0545c0275704f7c7666da15f4ce02f658bf74dbc37763517966156",
+      "functions": [
+        {
+          "name": "TrayBadge",
+          "params": [
+            "handle"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "Render",
+          "params": [
+            "text",
+            "level",
+            "size",
+            "provider",
+            "both"
+          ],
+          "returnType": "TrayBadge",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "RoundedSquare",
+          "params": [
+            "size",
+            "radius"
+          ],
+          "returnType": "GraphicsPath",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "Dispose",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "TrayBadge",
+          "methods": [
+            "TrayBadge",
+            "Render",
+            "RoundedSquare",
+            "Dispose"
+          ],
+          "properties": [
+            "handle",
+            "Icon",
+            "Image"
+          ],
+          "exported": false,
+          "lineCount": 73
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Drawing",
+          "specifiers": [
+            "Drawing"
+          ]
+        },
+        {
+          "source": "System.Drawing.Drawing2D",
+          "specifiers": [
+            "Drawing2D"
+          ]
+        },
+        {
+          "source": "System.Drawing.Text",
+          "specifiers": [
+            "Text"
+          ]
+        },
+        {
+          "source": "System.Windows",
+          "specifiers": [
+            "Windows"
+          ]
+        },
+        {
+          "source": "System.Windows.Media",
+          "specifiers": [
+            "Media"
+          ]
+        },
+        {
+          "source": "System.Windows.Media.Imaging",
+          "specifiers": [
+            "Imaging"
+          ]
+        }
+      ],
+      "exports": [
+        "Icon",
+        "Image",
+        "Render",
+        "Dispose"
+      ],
+      "totalLines": 85,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/UsageColors.cs": {
+      "filePath": "src/TokenUsageTracker/UsageColors.cs",
+      "contentHash": "a7d02aa7fef5ec5760d484bd97d98abfda9c119ecae0506565dbec6858139d78",
+      "functions": [
+        {
+          "name": "Text",
+          "params": [
+            "level"
+          ],
+          "returnType": "Rgb",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Bar",
+          "params": [
+            "level",
+            "provider",
+            "both"
+          ],
+          "returnType": "Rgb",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Contrast",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "double",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "UsageColors",
+          "methods": [
+            "Text",
+            "Bar",
+            "Contrast"
+          ],
+          "properties": [
+            "Card",
+            "Green",
+            "Amber",
+            "Red",
+            "Muted",
+            "ClaudeGreen",
+            "ClaudeAmber",
+            "ClaudeRose"
+          ],
+          "exported": true,
+          "lineCount": 51
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        }
+      ],
+      "exports": [
+        "Card",
+        "Green",
+        "Amber",
+        "Red",
+        "Muted",
+        "ClaudeGreen",
+        "ClaudeAmber",
+        "ClaudeRose",
+        "Text",
+        "Bar",
+        "Contrast",
+        "UsageColors"
+      ],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/UsageReader.cs": {
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "contentHash": "b5cbe26363bec6b4fcbd5024e2af463c2d95c4179ea17b77bf57e860a4ca54c4",
+      "functions": [
+        {
+          "name": "IsExpired",
+          "params": [
+            "now"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "RunsOutAt",
+          "params": [
+            "readAt"
+          ],
+          "returnType": "DateTimeOffset?",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "Describe",
+          "params": [
+            "now"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Read",
+          "params": [
+            "codexHome"
+          ],
+          "returnType": "UsageResult",
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "ReadLatest",
+          "params": [
+            "path"
+          ],
+          "returnType": "UsageSnapshot?",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "ParseLine",
+          "params": [
+            "line"
+          ],
+          "returnType": "UsageSnapshot?",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "ParseWindow",
+          "params": [
+            "limits",
+            "name"
+          ],
+          "returnType": "UsageWindow?",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "Text",
+          "params": [
+            "obj",
+            "key"
+          ],
+          "returnType": "string?",
+          "exported": false,
+          "lineCount": 2
+        }
+      ],
+      "classes": [
+        {
+          "name": "UsageWindow",
+          "methods": [
+            "IsExpired",
+            "RunsOutAt"
+          ],
+          "properties": [
+            "Remaining",
+            "Label"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "PromptCache",
+          "methods": [
+            "Describe"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "UsageSnapshot",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "UsageResult",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "UsageReader",
+          "methods": [
+            "Read",
+            "ReadLatest",
+            "ParseLine",
+            "ParseWindow",
+            "Text"
+          ],
+          "properties": [
+            "cache"
+          ],
+          "exported": true,
+          "lineCount": 103
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Collections.Generic",
+          "specifiers": [
+            "Generic"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Linq",
+          "specifiers": [
+            "Linq"
+          ]
+        },
+        {
+          "source": "System.Text.Json",
+          "specifiers": [
+            "Json"
+          ]
+        }
+      ],
+      "exports": [
+        "Remaining",
+        "IsExpired",
+        "Label",
+        "RunsOutAt",
+        "UsageWindow",
+        "Describe",
+        "PromptCache",
+        "UsageSnapshot",
+        "UsageResult",
+        "Read",
+        "ParseLine",
+        "UsageReader"
+      ],
+      "totalLines": 151,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/UsageRing.cs": {
+      "filePath": "src/TokenUsageTracker/UsageRing.cs",
+      "contentHash": "5faf6b7800f441c658c49766c24f1ec5b97cf1add65be4632bf9f41aa181a209",
+      "functions": [
+        {
+          "name": "UsageRing",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "UsageRing",
+          "params": [],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SetReading",
+          "params": [
+            "remaining",
+            "numberBrush",
+            "arcBrush",
+            "details"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "OnCreateAutomationPeer",
+          "params": [],
+          "returnType": "AutomationPeer",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "OnRender",
+          "params": [
+            "drawing"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 38
+        },
+        {
+          "name": "OnIsKeyboardFocusedChanged",
+          "params": [
+            "e"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "UsageRing",
+          "methods": [
+            "UsageRing",
+            "UsageRing",
+            "SetReading",
+            "OnCreateAutomationPeer",
+            "OnRender",
+            "OnIsKeyboardFocusedChanged"
+          ],
+          "properties": [
+            "Track",
+            "FocusOutline",
+            "NumberTypeface",
+            "remaining",
+            "numberBrush",
+            "arcBrush"
+          ],
+          "exported": true,
+          "lineCount": 79
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.Globalization",
+          "specifiers": [
+            "Globalization"
+          ]
+        },
+        {
+          "source": "System.Windows",
+          "specifiers": [
+            "Windows"
+          ]
+        },
+        {
+          "source": "System.Windows.Automation",
+          "specifiers": [
+            "Automation"
+          ]
+        },
+        {
+          "source": "System.Windows.Automation.Peers",
+          "specifiers": [
+            "Peers"
+          ]
+        },
+        {
+          "source": "System.Windows.Controls",
+          "specifiers": [
+            "Controls"
+          ]
+        },
+        {
+          "source": "System.Windows.Media",
+          "specifiers": [
+            "Media"
+          ]
+        }
+      ],
+      "exports": [
+        "UsageRing",
+        "UsageRing"
+      ],
+      "totalLines": 90,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/WidgetSettings.cs": {
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "contentHash": "1846b712511ca51f7063cdb31b23918c3c0a89e2bc1a37a9aa0d177fb076cb82",
+      "functions": [
+        {
+          "name": "Normalize",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "WindowSize",
+          "params": [
+            "compact"
+          ],
+          "returnType": "(double Width, double Height)",
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "WindowSize",
+          "params": [
+            "compact",
+            "both"
+          ],
+          "returnType": "(double Width, double Height)",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "RememberSize",
+          "params": [
+            "compact",
+            "width",
+            "height"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "Load",
+          "params": [],
+          "returnType": "WidgetSettings",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "Save",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [
+        {
+          "name": "WidgetSettings",
+          "methods": [
+            "Normalize",
+            "WindowSize",
+            "WindowSize",
+            "RememberSize",
+            "Load",
+            "Save"
+          ],
+          "properties": [
+            "FilePath",
+            "Left",
+            "Top",
+            "AlwaysOnTop",
+            "ShowInTaskbar",
+            "CompactMode",
+            "Provider",
+            "FullWidth",
+            "FullHeight",
+            "CompactWidth",
+            "CompactHeight",
+            "BothFullWidth",
+            "BothFullHeight",
+            "BothCompactWidth",
+            "BothCompactHeight",
+            "AutoResume",
+            "ResumeTarget",
+            "CodexFolder",
+            "ClaudeResumeNotice",
+            "Both",
+            "ShowsCodex",
+            "ShowsClaude",
+            "DataFolder"
+          ],
+          "exported": true,
+          "lineCount": 85
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Text.Json",
+          "specifiers": [
+            "Json"
+          ]
+        },
+        {
+          "source": "System.Text.Json.Serialization",
+          "specifiers": [
+            "Serialization"
+          ]
+        }
+      ],
+      "exports": [
+        "Left",
+        "Top",
+        "AlwaysOnTop",
+        "ShowInTaskbar",
+        "CompactMode",
+        "Provider",
+        "FullWidth",
+        "FullHeight",
+        "CompactWidth",
+        "CompactHeight",
+        "BothFullWidth",
+        "BothFullHeight",
+        "BothCompactWidth",
+        "BothCompactHeight",
+        "AutoResume",
+        "ResumeTarget",
+        "CodexFolder",
+        "ClaudeResumeNotice",
+        "Both",
+        "ShowsCodex",
+        "ShowsClaude",
+        "Normalize",
+        "WindowSize",
+        "WindowSize",
+        "RememberSize",
+        "DataFolder",
+        "Load",
+        "Save",
+        "WidgetSettings"
+      ],
+      "totalLines": 93,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/WindowsShell.cs": {
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "contentHash": "aa9f58d2e9f88e97129faabd1400da92344972335c4b73728826ccb068881543",
+      "functions": [
+        {
+          "name": "HasStartMenuShortcut",
+          "params": [
+            "exe"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "SetStartMenuShortcut",
+          "params": [
+            "exe",
+            "enabled"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "StartsWithWindows",
+          "params": [
+            "exe"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SetStartsWithWindows",
+          "params": [
+            "exe",
+            "enabled"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "RunCommand",
+          "params": [
+            "exe"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "SamePath",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "bool",
+          "exported": false,
+          "lineCount": 2
+        },
+        {
+          "name": "ShortcutTarget",
+          "params": [
+            "path"
+          ],
+          "returnType": "string?",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "AllowSetForegroundWindow",
+          "params": [
+            "processId"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "DestroyIcon",
+          "params": [
+            "handle"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [
+        {
+          "name": "WindowsShell",
+          "methods": [
+            "HasStartMenuShortcut",
+            "SetStartMenuShortcut",
+            "StartsWithWindows",
+            "SetStartsWithWindows",
+            "RunCommand",
+            "SamePath",
+            "ShortcutTarget",
+            "AllowSetForegroundWindow",
+            "DestroyIcon"
+          ],
+          "properties": [
+            "RunKey",
+            "RunValue",
+            "StartMenuShortcut",
+            "SLGP_RAWPATH",
+            "ASFW_ANY"
+          ],
+          "exported": false,
+          "lineCount": 94
+        }
+      ],
+      "imports": [
+        {
+          "source": "System",
+          "specifiers": [
+            "System"
+          ]
+        },
+        {
+          "source": "System.IO",
+          "specifiers": [
+            "IO"
+          ]
+        },
+        {
+          "source": "System.Runtime.InteropServices",
+          "specifiers": [
+            "InteropServices"
+          ]
+        },
+        {
+          "source": "System.Runtime.InteropServices.ComTypes",
+          "specifiers": [
+            "ComTypes"
+          ]
+        },
+        {
+          "source": "System.Text",
+          "specifiers": [
+            "Text"
+          ]
+        },
+        {
+          "source": "Microsoft.Win32",
+          "specifiers": [
+            "Win32"
+          ]
+        }
+      ],
+      "exports": [
+        "StartMenuShortcut",
+        "HasStartMenuShortcut",
+        "SetStartMenuShortcut",
+        "StartsWithWindows",
+        "SetStartsWithWindows",
+        "ASFW_ANY",
+        "AllowSetForegroundWindow",
+        "DestroyIcon"
+      ],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "src/TokenUsageTracker/app.manifest": {
+      "filePath": "src/TokenUsageTracker/app.manifest",
+      "contentHash": "868b88efbe01983b8fd8cea04fdac7580a542d9343b69a3ed9a80ef91793717a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    }
+  }
+}

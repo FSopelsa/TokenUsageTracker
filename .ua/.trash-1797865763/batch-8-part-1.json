@@ -1,0 +1,1133 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "type": "file",
+      "name": "ClaudeResumeNotices.cs",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "summary": "Decides when a Claude Code session interrupted by a usage limit can safely continue, tracks which interruptions were announced or dismissed in a persisted JSON state file, and builds the 'claude --resume' PowerShell command and notice text. It only notifies and never runs Claude Code itself.",
+      "tags": [
+        "service",
+        "auto-resume",
+        "claude-code",
+        "state-persistence",
+        "notification"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "type": "file",
+      "name": "ClaudeTranscripts.cs",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "summary": "Reads local Claude Code JSONL transcripts under <config>/projects to build the ranked Claude task list and to detect sessions whose last reply was a usage-limit error. Caches parsed transcripts by file size and timestamp and links subagent tasks to their parent prompts.",
+      "tags": [
+        "parser",
+        "claude-code",
+        "transcripts",
+        "task-history",
+        "caching"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "type": "file",
+      "name": "ClaudeUsage.cs",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "summary": "Claude Code status-line bridge: parses status-line JSON for 5-hour and weekly rate-limit windows, merges it with the last saved reading under a file lock, and persists only allowances to usage-widget/usage.json. Also installs and inspects the widget's statusLine entry in the user's Claude settings.json.",
+      "tags": [
+        "claude-code",
+        "status-line",
+        "integration",
+        "state-persistence",
+        "configuration"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses System.Text.Json.Nodes (JsonNode) to edit settings.json in place while tolerating comments and trailing commas, and a temp-file plus File.Move atomic write with a callback that re-checks for concurrent edits just before the move."
+    },
+    {
+      "id": "class:src/TokenUsageTracker/ClaudeResumeNotices.cs:ClaudeResumeState",
+      "type": "class",
+      "name": "ClaudeResumeState",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        10,
+        15
+      ],
+      "summary": "Persisted state DTO recording when Claude resume notices were enabled and which interruption error IDs were already notified or dismissed.",
+      "tags": [
+        "data-model",
+        "state-persistence",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/ClaudeResumeNotices.cs:ClaudeResumeNotices",
+      "type": "class",
+      "name": "ClaudeResumeNotices",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        21,
+        111
+      ],
+      "summary": "Stateful notifier that loads claude-resume.json from the app data folder, decides which Claude Code usage-limit interruptions are ready to continue, and exposes the ready list, resume command and message to the UI.",
+      "tags": [
+        "service",
+        "auto-resume",
+        "notification",
+        "claude-code"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:ScanSince",
+      "type": "function",
+      "name": "ScanSince",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        30,
+        30
+      ],
+      "summary": "Returns the earliest time from which interruptions are announced: the enable time, capped to an 8-day lookback because older limits have reset anyway.",
+      "tags": [
+        "time-window",
+        "utility",
+        "auto-resume"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Configure",
+      "type": "function",
+      "name": "Configure",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        41,
+        47
+      ],
+      "summary": "Turns resume notices on or off, resetting state with a new enable timestamp, clearing the ready list and persisting the change.",
+      "tags": [
+        "configuration",
+        "state-management",
+        "toggle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:CanContinue",
+      "type": "function",
+      "name": "CanContinue",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        53,
+        61
+      ],
+      "summary": "Returns true when a usage snapshot newer than the interruption shows room in every unexpired window, or when every full window has a known reset time that has passed.",
+      "tags": [
+        "validation",
+        "rate-limit",
+        "decision-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Tick",
+      "type": "function",
+      "name": "Tick",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        64,
+        75
+      ],
+      "summary": "Prunes stale notified and dismissed IDs, selects newly continuable interruptions to announce exactly once, refreshes the Ready list, and saves state when it changed.",
+      "tags": [
+        "polling",
+        "notification",
+        "state-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Dismiss",
+      "type": "function",
+      "name": "Dismiss",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        77,
+        83
+      ],
+      "summary": "Marks an interruption as dismissed, removes it from the Ready list and persists the change.",
+      "tags": [
+        "event-handler",
+        "state-management",
+        "notification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Command",
+      "type": "function",
+      "name": "Command",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        86,
+        92
+      ],
+      "summary": "Builds a PowerShell command that changes to the session workspace and runs 'claude --resume', rejecting session IDs that fail a strict regex and escaping single quotes in the path.",
+      "tags": [
+        "command-builder",
+        "security",
+        "validation",
+        "powershell"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Message",
+      "type": "function",
+      "name": "Message",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        94,
+        99
+      ],
+      "summary": "Formats the notification text naming the truncated session title and workspace folder that can continue.",
+      "tags": [
+        "formatting",
+        "notification",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Save",
+      "type": "function",
+      "name": "Save",
+      "filePath": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "lineRange": [
+        101,
+        110
+      ],
+      "summary": "Writes resume state as indented JSON via a temp file and move, swallowing IO errors so a failed save only risks a repeated notice after restart.",
+      "tags": [
+        "state-persistence",
+        "atomic-write",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeInterruption",
+      "type": "class",
+      "name": "ClaudeInterruption",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        11,
+        11
+      ],
+      "summary": "Record describing a Claude Code session whose last reply was a usage-limit error: session ID, error ID, time, workspace and title.",
+      "tags": [
+        "data-model",
+        "record",
+        "claude-code"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeTranscript",
+      "type": "class",
+      "name": "ClaudeTranscript",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        13,
+        13
+      ],
+      "summary": "Record bundling the tasks parsed from one transcript file with its optional trailing usage-limit interruption.",
+      "tags": [
+        "data-model",
+        "record",
+        "transcripts"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeTranscripts",
+      "type": "class",
+      "name": "ClaudeTranscripts",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        19,
+        193
+      ],
+      "summary": "Transcript reader with a per-file cache keyed by length and modification time; produces Claude task rankings and the latest usage-limit interruption per session.",
+      "tags": [
+        "service",
+        "parser",
+        "caching",
+        "claude-code"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:ReadTasks",
+      "type": "function",
+      "name": "ReadTasks",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        24,
+        34
+      ],
+      "summary": "Computes the quota window start, reads transcripts, links subagent tasks to parent prompts and ranks them through TaskHistory.Rank with an explanatory note.",
+      "tags": [
+        "task-history",
+        "ranking",
+        "api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Interruptions",
+      "type": "function",
+      "name": "Interruptions",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        36,
+        38
+      ],
+      "summary": "Returns the most recent usage-limit interruption per session at or after a given time.",
+      "tags": [
+        "query",
+        "claude-code",
+        "auto-resume"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Read",
+      "type": "function",
+      "name": "Read",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        40,
+        70
+      ],
+      "summary": "Enumerates projects/**/*.jsonl, evicts deleted files from the cache, re-parses changed files modified since the start time, and reports incomplete reads or folder problems.",
+      "tags": [
+        "file-io",
+        "caching",
+        "error-handling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Parse",
+      "type": "function",
+      "name": "Parse",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        81,
+        161
+      ],
+      "summary": "Streams one JSONL transcript, creating UsageTask entries for genuine user prompts, attributing assistant tool steps, results, models and de-duplicated token usage, and tracking a trailing usage-limit error as an interruption.",
+      "tags": [
+        "parser",
+        "json",
+        "streaming",
+        "token-accounting"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:IsUsageLimit",
+      "type": "function",
+      "name": "IsUsageLimit",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        167,
+        173
+      ],
+      "summary": "Leniently classifies an API error record as a usage-limit error by a rate_limit error code or 'usage limit' / 'limit reached' wording.",
+      "tags": [
+        "classification",
+        "heuristic",
+        "rate-limit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:PromptText",
+      "type": "function",
+      "name": "PromptText",
+      "filePath": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "lineRange": [
+        175,
+        185
+      ],
+      "summary": "Extracts genuine user prompt text, skipping meta records, tool results, local commands, interruption markers and system reminders.",
+      "tags": [
+        "parser",
+        "filtering",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/ClaudeUsage.cs:ClaudeUsage",
+      "type": "class",
+      "name": "ClaudeUsage",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        11,
+        199
+      ],
+      "summary": "Static bridge between Claude Code's status line and the widget, covering capture, persistence, reading and settings.json setup.",
+      "tags": [
+        "claude-code",
+        "status-line",
+        "integration",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:Parse",
+      "type": "function",
+      "name": "Parse",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        17,
+        35
+      ],
+      "summary": "Converts status-line JSON into a UsageSnapshot with validated five_hour and seven_day windows and optional prompt-cache expiry and recache size.",
+      "tags": [
+        "parser",
+        "validation",
+        "rate-limit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:Merge",
+      "type": "function",
+      "name": "Merge",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        41,
+        43
+      ],
+      "summary": "Merges a newly reported usage window with the last one, keeping an unexpired previous window when none is reported and the higher usage for the same reset time.",
+      "tags": [
+        "merge-logic",
+        "rate-limit",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:Capture",
+      "type": "function",
+      "name": "Capture",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        45,
+        75
+      ],
+      "summary": "Parses incoming status-line input, merges it with the saved snapshot under an exclusive file lock, applies the rate_limits_available contract, and atomically persists only allowance and cache fields.",
+      "tags": [
+        "status-line",
+        "concurrency",
+        "state-persistence",
+        "privacy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:Load",
+      "type": "function",
+      "name": "Load",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        86,
+        96
+      ],
+      "summary": "Loads and validates the saved usage.json snapshot, rejecting oversized files and implausible future timestamps.",
+      "tags": [
+        "file-io",
+        "validation",
+        "deserialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:Read",
+      "type": "function",
+      "name": "Read",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        98,
+        110
+      ],
+      "summary": "Returns a UsageResult with the saved Claude snapshot, or a user-facing message when setup is missing, no subscription windows are reported, or the file is unreadable.",
+      "tags": [
+        "api",
+        "error-handling",
+        "usage-reading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:RunStatusLine",
+      "type": "function",
+      "name": "RunStatusLine",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        112,
+        123
+      ],
+      "summary": "Handler for --claude-statusline mode: captures stdin, prints remaining 5-hour and weekly percentages, and returns a process exit code.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "status-line"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:BridgeCommand",
+      "type": "function",
+      "name": "BridgeCommand",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        125,
+        130
+      ],
+      "summary": "Builds a base64-encoded PowerShell command that pipes status-line stdin into this executable with --claude-statusline.",
+      "tags": [
+        "command-builder",
+        "powershell",
+        "integration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:ConfigureStatusLine",
+      "type": "function",
+      "name": "ConfigureStatusLine",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        132,
+        166
+      ],
+      "summary": "Installs the widget's statusLine command in Claude settings.json, refusing to overwrite foreign commands, backing up the original file, and guarding against concurrent edits during the atomic write.",
+      "tags": [
+        "configuration",
+        "setup",
+        "atomic-write",
+        "concurrency"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/ClaudeUsage.cs:GetStatusLineState",
+      "type": "function",
+      "name": "GetStatusLineState",
+      "filePath": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "lineRange": [
+        171,
+        190
+      ],
+      "summary": "Reports whether Claude settings are unconfigured, point at this widget, at a moved widget copy, at a custom command, or are unreadable.",
+      "tags": [
+        "configuration",
+        "diagnostics",
+        "status-line"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeResumeNotices.cs:ClaudeResumeState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeResumeNotices.cs:ClaudeResumeState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeResumeNotices.cs:ClaudeResumeNotices",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeResumeNotices.cs:ClaudeResumeNotices",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:ScanSince",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:ScanSince",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Configure",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Configure",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:CanContinue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:CanContinue",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Tick",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Tick",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Dismiss",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Dismiss",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Command",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Command",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Message",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Message",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeInterruption",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeInterruption",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeTranscript",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeTranscript",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeTranscripts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeTranscripts.cs:ClaudeTranscripts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:ReadTasks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:ReadTasks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Interruptions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Interruptions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Read",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Parse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Parse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:IsUsageLimit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:IsUsageLimit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:PromptText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeUsage.cs:ClaudeUsage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "class:src/TokenUsageTracker/ClaudeUsage.cs:ClaudeUsage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Parse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Parse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Merge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Merge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Capture",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Capture",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Load",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Read",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Read",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:RunStatusLine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:RunStatusLine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:BridgeCommand",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:BridgeCommand",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:ConfigureStatusLine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:ConfigureStatusLine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:GetStatusLineState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:GetStatusLineState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "file:src/TokenUsageTracker/AppData.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "target": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "file:src/TokenUsageTracker/CodexClient.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "file:src/TokenUsageTracker/CodexClient.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:ReadTasks",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:WindowStart",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:ReadTasks",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Rank",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:ReadTasks",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Read",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Interruptions",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Read",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Read",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Parse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Parse",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:IsUsageLimit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:Parse",
+      "target": "function:src/TokenUsageTracker/ClaudeTranscripts.cs:PromptText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Tick",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:CanContinue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Configure",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Save",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Dismiss",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Save",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Tick",
+      "target": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Save",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeUsage.cs:Capture",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Parse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeUsage.cs:Capture",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Merge",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeUsage.cs:Capture",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Load",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeUsage.cs:Read",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Load",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeUsage.cs:Load",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Parse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeUsage.cs:RunStatusLine",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:Capture",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeUsage.cs:ConfigureStatusLine",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:BridgeCommand",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeUsage.cs:GetStatusLineState",
+      "target": "function:src/TokenUsageTracker/ClaudeUsage.cs:BridgeCommand",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/ClaudeResumeNotices.cs:Message",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Short",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

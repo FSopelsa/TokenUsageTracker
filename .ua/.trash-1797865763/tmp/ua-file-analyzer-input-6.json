@@ -1,0 +1,17 @@
+{
+  "projectRoot": "C:/Users/F/IdeaProjects/TokenUsageTracker/TokenUsageTracker",
+  "batchFiles": [
+    {"path": "src/TokenUsageTracker/UsageReader.cs", "language": "csharp", "sizeLines": 150, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/UsageRing.cs", "language": "csharp", "sizeLines": 89, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/WidgetSettings.cs", "language": "csharp", "sizeLines": 92, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/WindowsShell.cs", "language": "csharp", "sizeLines": 107, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/app.manifest", "language": "manifest", "sizeLines": 10, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "src/TokenUsageTracker/UsageReader.cs": [],
+    "src/TokenUsageTracker/UsageRing.cs": [],
+    "src/TokenUsageTracker/WidgetSettings.cs": [],
+    "src/TokenUsageTracker/WindowsShell.cs": [],
+    "src/TokenUsageTracker/app.manifest": []
+  }
+}

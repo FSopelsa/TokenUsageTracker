@@ -1,0 +1,126 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "nodeIds": [
+      "document:README.md"
+    ],
+    "description": "Token Usage Tracker is a small WPF desktop widget that shows how much of your Codex plan, your Claude Code plan, or both is left, with reset countdowns for the 5-hour and weekly windows. The README lists the features this tour walks through: pace forecasts, a Claude prompt-cache countdown, task-history estimates, opt-in Codex auto-resume, Claude resume notices, and tray and taskbar integration. It also explains that the widget reuses existing Codex and Claude Code sign-ins, so no API key is needed."
+  },
+  {
+    "order": 2,
+    "title": "Application Startup",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/App.xaml",
+      "file:src/TokenUsageTracker/App.xaml.cs",
+      "file:src/TokenUsageTracker/app.manifest"
+    ],
+    "description": "There is no Program.cs: App.xaml declares the WPF application, and its generated partial class supplies the real entry point, while the process shuts down when the main window closes. App.xaml.cs makes the first big branch: launched with --claude-statusline, the executable runs as a headless Claude Code status-line bridge; otherwise it enforces a single instance and opens the MainWindow widget. The app.manifest runs the executable asInvoker (no elevation) and declares PerMonitorV2 DPI awareness so the widget stays sharp on mixed-DPI monitors.",
+    "languageLesson": "In WPF, App.xaml and App.xaml.cs are two halves of one C# partial class. The XAML compiler generates the Main method and the InitializeComponent code, so the code-behind only has to add the startup behaviour specific to this app."
+  },
+  {
+    "order": 3,
+    "title": "Reading Codex Usage",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/UsageReader.cs",
+      "file:src/TokenUsageTracker/CodexClient.cs",
+      "file:src/TokenUsageTracker/TaskHistory.cs"
+    ],
+    "description": "UsageReader.cs defines the shared usage records (windows, prompt cache, snapshot, result) used everywhere else, and reads Codex plan usage from the newest rate_limits event in the session JSONL logs, caching each file by length and timestamp so a poll only re-parses changed logs. CodexClient.cs adds live data: it talks JSON-RPC over stdio to the local Codex app-server to read account and rate-limit information, and it also hosts the internal Json helper that every parser in the project shares. TaskHistory.cs turns the same JSONL logs into per-turn task records ranked by token cost, and defines the task model the Claude side reuses in the next step.",
+    "languageLesson": "C# record types give value-based equality and concise immutable data shapes, which suits snapshot objects such as the usage windows and task entries that are created once per poll and then only read."
+  },
+  {
+    "order": 4,
+    "title": "Reading Claude Code Usage",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md"
+    ],
+    "description": "ClaudeUsage.cs is the status-line bridge that the --claude-statusline mode from Step 2 runs: it parses Claude Code status-line JSON for the 5-hour and weekly windows, merges it with the last saved reading under a file lock, and persists only the allowances to usage.json. It can also install and inspect the widget's statusLine entry in the user's Claude settings.json. ClaudeTranscripts.cs reads local Claude Code JSONL transcripts to build a ranked task list with the task model from Step 3, and to spot sessions whose last reply was a usage-limit error. The cache-and-pace design spec explains why the merge is monotonic (new sessions must not blank the widget) and introduces the prompt-cache countdown and the stateless RunsOutAt pace forecast."
+  },
+  {
+    "order": 5,
+    "title": "The Main Widget Hub",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/MainWindow.xaml",
+      "file:src/TokenUsageTracker/MainWindow.xaml.cs"
+    ],
+    "description": "MainWindow.xaml.cs has the highest fan-in in the project and is the hub that ties Steps 3 and 4 together: every 15 seconds it polls Codex live usage and Claude Code snapshots, then renders the usage cells, taskbar progress and tray badges. It also drives auto-resume and Claude resume notices, and hosts the options menu and the responsive layout. MainWindow.xaml defines the borderless, transparent widget itself: a header with mode, pin, options and auto-resume controls, Codex and Claude usage cells with bars and ring gauges, task-list buttons, a footer and a resize grip."
+  },
+  {
+    "order": 6,
+    "title": "Gauges, Colours and Badges",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/TaskbarReading.cs",
+      "file:src/TokenUsageTracker/UsageColors.cs",
+      "file:src/TokenUsageTracker/UsageRing.cs",
+      "file:src/TokenUsageTracker/TrayBadge.cs"
+    ],
+    "description": "These small files turn the snapshots from Steps 3 and 4 into what the user actually sees. TaskbarReading.cs maps a usage snapshot to a UsageLevel, a fraction and the badge text, and UsageColors.cs is the single palette for percentages, bars and badges, including Claude-specific shades and a WCAG contrast-ratio helper. UsageRing.cs is a custom WPF element that draws the circular gauge with a keyboard focus outline and screen-reader text, and TrayBadge.cs renders the remaining percentage as a GDI+ icon for the notification area and the taskbar overlay.",
+    "languageLesson": "Deriving from FrameworkElement lets a WPF control draw itself directly instead of composing other controls. It is a lightweight choice for a small gauge, but the control must then supply its own accessibility details, which is why UsageRing exposes screen-reader text itself."
+  },
+  {
+    "order": 7,
+    "title": "Both Mode and Responsive Layout",
+    "nodeIds": [
+      "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md"
+    ],
+    "description": "These two design specs explain why the code from Steps 5 and 6 looks the way it does. The Both-mode spec shows Codex and Claude Code in one widget, with per-tool palettes, independent parallel reads, dual tray icons, a taskbar reading that follows whichever tool is lowest, Claude task lists from transcripts, and Claude resume notifications. The responsive-layout spec lets either the Full or Compact view resize: providers sit side by side when the window is wide, stack when it is narrow, and switch to the percentage rings with accessible tooltips at the smallest sizes."
+  },
+  {
+    "order": 8,
+    "title": "Task History Menus",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/MainWindow.Tasks.cs"
+    ],
+    "description": "MainWindow.Tasks.cs is a second partial-class file of the window from Step 5 that turns the ranked task data from Steps 3 and 4 into the 5-hour and weekly task-history menus. It ranks Codex and Claude Code tasks by token cost and opens a per-task detail window, which answers the question \"what used up my plan?\". Keeping this code in its own partial file keeps the already large MainWindow code-behind focused on polling and rendering.",
+    "languageLesson": "A C# partial class can span several files that compile into one type. Here MainWindow.xaml, MainWindow.xaml.cs and MainWindow.Tasks.cs all contribute members to the same MainWindow class, so the split is about organisation, not separate objects."
+  },
+  {
+    "order": 9,
+    "title": "Auto-Resume After Usage Limits",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/ResumeController.cs",
+      "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md"
+    ],
+    "description": "ResumeController.cs is the opt-in Codex auto-resume engine: it scans session JSONL files for turns that failed on usage limits, persists a resume queue, and once the live usage from Step 3 allows it, continues each chat through the Codex Desktop app socket or a Codex CLI process. ClaudeResumeNotices.cs takes a deliberately softer approach for Claude Code: it decides when an interrupted session can continue, remembers which notices were shown or dismissed, and builds a ready-to-paste claude --resume command, but it never runs Claude Code itself. The 2026-10-22 design spec documents the eligibility rules, the six-step recovery flow, the Desktop and CLI targets, and the crash-safe persistence behind the queue."
+  },
+  {
+    "order": 10,
+    "title": "Settings and Windows Integration",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "file:src/TokenUsageTracker/AppData.cs",
+      "file:src/TokenUsageTracker/WindowsShell.cs"
+    ],
+    "description": "WidgetSettings.cs stores everything the widget remembers, such as position, always-on-top, compact mode, the Codex/Claude/Both provider choice, per-layout window sizes and auto-resume options, as JSON in the app data folder. AppData.cs resolves that per-user LocalAppData folder (also used for the resume state from Step 9) and migrates once from the legacy CodexUsageWidget folder name. WindowsShell.cs keeps the widget portable: it creates or removes a Start menu shortcut, toggles start-at-sign-in through the HKCU Run registry key, and declares the few user32 P/Invokes the app needs.",
+    "languageLesson": "P/Invoke ([DllImport] or [LibraryImport]) lets C# call native Windows functions such as user32 AllowSetForegroundWindow directly. It is the standard escape hatch when WPF has no managed API for a shell feature."
+  },
+  {
+    "order": 11,
+    "title": "Build and CI Pipeline",
+    "nodeIds": [
+      "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "file:scripts/Build.ps1",
+      "file:Build.cmd",
+      "file:Launch.cmd",
+      "pipeline:.github/workflows/windows.yml"
+    ],
+    "description": "The project file builds a WinExe for net10.0-windows with WPF and Windows Forms enabled, nullable reference types on and implicit usings off, and it wires in the manifest from Step 2. scripts/Build.ps1 is the single build path: it checks for the .NET SDK and a running widget, runs the UsageChecks and WindowChecks suites, then publishes a self-contained single-file executable for win-x64 or win-arm64 into dist/. Build.cmd and Launch.cmd are double-click wrappers around that script, and the GitHub Actions workflow runs the same script on every push or pull request and uploads TokenUsageTracker.exe as an artifact.",
+    "languageLesson": "GitHub Actions workflows start from on triggers (push, pull_request, workflow_dispatch) and run job steps in order. Reusing scripts/Build.ps1 in CI means a local build and a CI build run exactly the same checks."
+  },
+  {
+    "order": 12,
+    "title": "Contributor and Agent Guides",
+    "nodeIds": [
+      "document:AGENTS.md",
+      "document:CLAUDE.md",
+      "document:docs/cloud-environment.md",
+      "file:scripts/cloud-setup.sh"
+    ],
+    "description": "AGENTS.md is the best map once you have finished this tour: it lists the build and test commands, gives a file-by-file guide to the Codex, Claude Code, UI and taskbar code, and sets safety rules about credentials and credit spend. CLAUDE.md includes it and adds one rule: test the status-line bridge from Step 4 through the usage checks, never by editing the real ~/.claude/settings.json. The cloud-environment guide and cloud-setup.sh show how to run the same checks from Step 11 in a Linux cloud environment by installing the .NET 10 SDK and building with a Windows target."
+  }
+]

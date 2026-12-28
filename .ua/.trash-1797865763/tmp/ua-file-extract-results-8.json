@@ -1,0 +1,3908 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 111,
+      "nonEmptyLines": 99,
+      "functions": [
+        {
+          "name": "ScanSince",
+          "startLine": 30,
+          "endLine": 30,
+          "params": [
+            "now"
+          ]
+        },
+        {
+          "name": "ClaudeResumeNotices",
+          "startLine": 32,
+          "endLine": 39,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "Configure",
+          "startLine": 41,
+          "endLine": 47,
+          "params": [
+            "on",
+            "now"
+          ]
+        },
+        {
+          "name": "CanContinue",
+          "startLine": 53,
+          "endLine": 61,
+          "params": [
+            "interruption",
+            "snapshot",
+            "now"
+          ]
+        },
+        {
+          "name": "Tick",
+          "startLine": 64,
+          "endLine": 75,
+          "params": [
+            "found",
+            "snapshot",
+            "now"
+          ]
+        },
+        {
+          "name": "Dismiss",
+          "startLine": 77,
+          "endLine": 83,
+          "params": [
+            "errorId"
+          ]
+        },
+        {
+          "name": "Command",
+          "startLine": 86,
+          "endLine": 92,
+          "params": [
+            "interruption"
+          ]
+        },
+        {
+          "name": "Message",
+          "startLine": 94,
+          "endLine": 99,
+          "params": [
+            "interruption"
+          ]
+        },
+        {
+          "name": "Save",
+          "startLine": 101,
+          "endLine": 110,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClaudeResumeState",
+          "startLine": 10,
+          "endLine": 15,
+          "methods": [],
+          "properties": [
+            "EnabledAt",
+            "Notified",
+            "Dismissed"
+          ]
+        },
+        {
+          "name": "ClaudeResumeNotices",
+          "startLine": 21,
+          "endLine": 111,
+          "methods": [
+            "ScanSince",
+            "ClaudeResumeNotices",
+            "Configure",
+            "CanContinue",
+            "Tick",
+            "Dismiss",
+            "Command",
+            "Message",
+            "Save"
+          ],
+          "properties": [
+            "FullPercent",
+            "statePath",
+            "state",
+            "Ready",
+            "Enabled"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "EnabledAt",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "Notified",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "Dismissed",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeResumeState",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "FullPercent",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "Ready",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "Enabled",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "ScanSince",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeResumeNotices",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "Configure",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "CanContinue",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "Tick",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "Dismiss",
+          "line": 77,
+          "isDefault": false
+        },
+        {
+          "name": "Command",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "Message",
+          "line": 94,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeResumeNotices",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ScanSince",
+          "callee": "now.AddDays",
+          "lineNumber": 30
+        },
+        {
+          "caller": "ScanSince",
+          "callee": "now.AddDays",
+          "lineNumber": 30
+        },
+        {
+          "caller": "ClaudeResumeNotices",
+          "callee": "Path.Combine",
+          "lineNumber": 34
+        },
+        {
+          "caller": "ClaudeResumeNotices",
+          "callee": "AppData.Folder",
+          "lineNumber": 34
+        },
+        {
+          "caller": "ClaudeResumeNotices",
+          "callee": "JsonSerializer.Deserialize<ClaudeResumeState>",
+          "lineNumber": 35
+        },
+        {
+          "caller": "ClaudeResumeNotices",
+          "callee": "File.ReadAllText",
+          "lineNumber": 35
+        },
+        {
+          "caller": "Configure",
+          "callee": "Array.Empty<ClaudeInterruption>",
+          "lineNumber": 45
+        },
+        {
+          "caller": "Configure",
+          "callee": "Save",
+          "lineNumber": 46
+        },
+        {
+          "caller": "CanContinue",
+          "callee": "new[] { snapshot.Primary, snapshot.Secondary }.OfType<UsageWindow>().ToArray",
+          "lineNumber": 56
+        },
+        {
+          "caller": "CanContinue",
+          "callee": "new[] { snapshot.Primary, snapshot.Secondary }.OfType<UsageWindow>",
+          "lineNumber": 56
+        },
+        {
+          "caller": "CanContinue",
+          "callee": "windows.All",
+          "lineNumber": 58
+        },
+        {
+          "caller": "CanContinue",
+          "callee": "w.IsExpired",
+          "lineNumber": 58
+        },
+        {
+          "caller": "CanContinue",
+          "callee": "windows.Where(w => w.UsedPercent >= FullPercent).ToArray",
+          "lineNumber": 59
+        },
+        {
+          "caller": "CanContinue",
+          "callee": "windows.Where",
+          "lineNumber": 59
+        },
+        {
+          "caller": "CanContinue",
+          "callee": "blocking.All",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Tick",
+          "callee": "Array.Empty<ClaudeInterruption>",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Tick",
+          "callee": "found.Where(i => i.At >= state.EnabledAt).ToList",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Tick",
+          "callee": "found.Where",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Tick",
+          "callee": "current.Select(i => i.ErrorId).ToHashSet",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Tick",
+          "callee": "current.Select",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Tick",
+          "callee": "state.Notified.RemoveAll",
+          "lineNumber": 69
+        },
+        {
+          "caller": "Tick",
+          "callee": "ids.Contains",
+          "lineNumber": 69
+        },
+        {
+          "caller": "Tick",
+          "callee": "state.Dismissed.RemoveAll",
+          "lineNumber": 69
+        },
+        {
+          "caller": "Tick",
+          "callee": "ids.Contains",
+          "lineNumber": 69
+        },
+        {
+          "caller": "Tick",
+          "callee": "current.Where(i => !state.Notified.Contains(i.ErrorId) && CanContinue(i, snapshot, now)).OrderBy(i => i.At).ToList",
+          "lineNumber": 70
+        },
+        {
+          "caller": "Tick",
+          "callee": "current.Where(i => !state.Notified.Contains(i.ErrorId) && CanContinue(i, snapshot, now)).OrderBy",
+          "lineNumber": 70
+        },
+        {
+          "caller": "Tick",
+          "callee": "current.Where",
+          "lineNumber": 70
+        },
+        {
+          "caller": "Tick",
+          "callee": "state.Notified.Contains",
+          "lineNumber": 70
+        },
+        {
+          "caller": "Tick",
+          "callee": "CanContinue",
+          "lineNumber": 70
+        },
+        {
+          "caller": "Tick",
+          "callee": "state.Notified.AddRange",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Tick",
+          "callee": "due.Select",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Tick",
+          "callee": "current.Where(i => state.Notified.Contains(i.ErrorId) && !state.Dismissed.Contains(i.ErrorId)).OrderBy(i => i.At).ToList",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Tick",
+          "callee": "current.Where(i => state.Notified.Contains(i.ErrorId) && !state.Dismissed.Contains(i.ErrorId)).OrderBy",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Tick",
+          "callee": "current.Where",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Tick",
+          "callee": "state.Notified.Contains",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Tick",
+          "callee": "state.Dismissed.Contains",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Tick",
+          "callee": "Save",
+          "lineNumber": 73
+        },
+        {
+          "caller": "Dismiss",
+          "callee": "state.Dismissed.Contains",
+          "lineNumber": 79
+        },
+        {
+          "caller": "Dismiss",
+          "callee": "state.Dismissed.Add",
+          "lineNumber": 80
+        },
+        {
+          "caller": "Dismiss",
+          "callee": "Ready.Where(i => i.ErrorId != errorId).ToList",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Dismiss",
+          "callee": "Ready.Where",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Dismiss",
+          "callee": "Save",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Command",
+          "callee": "Regex.IsMatch",
+          "lineNumber": 88
+        },
+        {
+          "caller": "Command",
+          "callee": "interruption.Workspace.Replace",
+          "lineNumber": 91
+        },
+        {
+          "caller": "Message",
+          "callee": "interruption.Workspace.TrimEnd",
+          "lineNumber": 96
+        },
+        {
+          "caller": "Message",
+          "callee": "path.LastIndexOfAny",
+          "lineNumber": 97
+        },
+        {
+          "caller": "Message",
+          "callee": "UsageTask.Short",
+          "lineNumber": 98
+        },
+        {
+          "caller": "Save",
+          "callee": "Directory.CreateDirectory",
+          "lineNumber": 105
+        },
+        {
+          "caller": "Save",
+          "callee": "Path.GetDirectoryName",
+          "lineNumber": 105
+        },
+        {
+          "caller": "Save",
+          "callee": "File.WriteAllText",
+          "lineNumber": 106
+        },
+        {
+          "caller": "Save",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 106
+        },
+        {
+          "caller": "Save",
+          "callee": "new JsonSerializerOptions",
+          "lineNumber": 106
+        },
+        {
+          "caller": "Save",
+          "callee": "File.Move",
+          "lineNumber": 107
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 16,
+        "functionCount": 9,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 193,
+      "nonEmptyLines": 181,
+      "functions": [
+        {
+          "name": "ReadTasks",
+          "startLine": 24,
+          "endLine": 34,
+          "params": [
+            "claudeFolder",
+            "window",
+            "fallbackMinutes",
+            "now"
+          ]
+        },
+        {
+          "name": "Interruptions",
+          "startLine": 36,
+          "endLine": 38,
+          "params": [
+            "claudeFolder",
+            "since"
+          ]
+        },
+        {
+          "name": "Read",
+          "startLine": 40,
+          "endLine": 70,
+          "params": [
+            "claudeFolder",
+            "since",
+            "incomplete",
+            "problem"
+          ]
+        },
+        {
+          "name": "LinkAgents",
+          "startLine": 73,
+          "endLine": 79,
+          "params": [
+            "tasks"
+          ]
+        },
+        {
+          "name": "Parse",
+          "startLine": 81,
+          "endLine": 161,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "IsUsageLimit",
+          "startLine": 167,
+          "endLine": 173,
+          "params": [
+            "root"
+          ]
+        },
+        {
+          "name": "PromptText",
+          "startLine": 175,
+          "endLine": 185,
+          "params": [
+            "root"
+          ]
+        },
+        {
+          "name": "MessageText",
+          "startLine": 187,
+          "endLine": 192,
+          "params": [
+            "content"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClaudeInterruption",
+          "startLine": 11,
+          "endLine": 11,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ClaudeTranscript",
+          "startLine": 13,
+          "endLine": 13,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ClaudeTranscripts",
+          "startLine": 19,
+          "endLine": 193,
+          "methods": [
+            "ReadTasks",
+            "Interruptions",
+            "Read",
+            "LinkAgents",
+            "Parse",
+            "IsUsageLimit",
+            "PromptText",
+            "MessageText"
+          ],
+          "properties": [
+            "EstimateNote",
+            "cache"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ClaudeInterruption",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeTranscript",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "EstimateNote",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "ReadTasks",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "Interruptions",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "Parse",
+          "line": 81,
+          "isDefault": false
+        },
+        {
+          "name": "IsUsageLimit",
+          "line": 167,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeTranscripts",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ReadTasks",
+          "callee": "TaskHistory.WindowStart",
+          "lineNumber": 26
+        },
+        {
+          "caller": "ReadTasks",
+          "callee": "Read",
+          "lineNumber": 27
+        },
+        {
+          "caller": "ReadTasks",
+          "callee": "Array.Empty<RankedTask>",
+          "lineNumber": 28
+        },
+        {
+          "caller": "ReadTasks",
+          "callee": "transcripts.SelectMany(t => t.Tasks).ToList",
+          "lineNumber": 29
+        },
+        {
+          "caller": "ReadTasks",
+          "callee": "transcripts.SelectMany",
+          "lineNumber": 29
+        },
+        {
+          "caller": "ReadTasks",
+          "callee": "LinkAgents",
+          "lineNumber": 30
+        },
+        {
+          "caller": "ReadTasks",
+          "callee": "TaskHistory.Rank",
+          "lineNumber": 31
+        },
+        {
+          "caller": "ReadTasks",
+          "callee": "start.ToLocalTime",
+          "lineNumber": 32
+        },
+        {
+          "caller": "ReadTasks",
+          "callee": "now.ToLocalTime",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "Read(claudeFolder, since, out _, out _).Select(t => t.Interruption).OfType<ClaudeInterruption>()\r\n            .Where(i => i.At >= since).GroupBy(i => i.SessionId).Select(g => g.OrderBy(i => i.At).Last()).ToList",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "Read(claudeFolder, since, out _, out _).Select(t => t.Interruption).OfType<ClaudeInterruption>()\r\n            .Where(i => i.At >= since).GroupBy(i => i.SessionId).Select",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "Read(claudeFolder, since, out _, out _).Select(t => t.Interruption).OfType<ClaudeInterruption>()\r\n            .Where(i => i.At >= since).GroupBy",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "Read(claudeFolder, since, out _, out _).Select(t => t.Interruption).OfType<ClaudeInterruption>()\r\n            .Where",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "Read(claudeFolder, since, out _, out _).Select(t => t.Interruption).OfType<ClaudeInterruption>",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "Read(claudeFolder, since, out _, out _).Select",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "Read",
+          "lineNumber": 37
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "g.OrderBy(i => i.At).Last",
+          "lineNumber": 38
+        },
+        {
+          "caller": "Interruptions",
+          "callee": "g.OrderBy",
+          "lineNumber": 38
+        },
+        {
+          "caller": "Read",
+          "callee": "new List<ClaudeTranscript>",
+          "lineNumber": 43
+        },
+        {
+          "caller": "Read",
+          "callee": "Path.Combine",
+          "lineNumber": 44
+        },
+        {
+          "caller": "Read",
+          "callee": "Directory.Exists",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Read",
+          "callee": "Directory.GetFiles",
+          "lineNumber": 48
+        },
+        {
+          "caller": "Read",
+          "callee": "paths.ToHashSet",
+          "lineNumber": 51
+        },
+        {
+          "caller": "Read",
+          "callee": "cache.Keys.Where(p => !present.Contains(p)).ToArray",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Read",
+          "callee": "cache.Keys.Where",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Read",
+          "callee": "present.Contains",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Read",
+          "callee": "cache.Remove",
+          "lineNumber": 52
+        },
+        {
+          "caller": "Read",
+          "callee": "new FileInfo",
+          "lineNumber": 57
+        },
+        {
+          "caller": "Read",
+          "callee": "cache.TryGetValue",
+          "lineNumber": 59
+        },
+        {
+          "caller": "Read",
+          "callee": "Parse",
+          "lineNumber": 60
+        },
+        {
+          "caller": "Read",
+          "callee": "result.Add",
+          "lineNumber": 61
+        },
+        {
+          "caller": "LinkAgents",
+          "callee": "tasks.Where(t => !t.Agent).GroupBy(t => t.Session).ToDictionary",
+          "lineNumber": 75
+        },
+        {
+          "caller": "LinkAgents",
+          "callee": "tasks.Where(t => !t.Agent).GroupBy",
+          "lineNumber": 75
+        },
+        {
+          "caller": "LinkAgents",
+          "callee": "tasks.Where",
+          "lineNumber": 75
+        },
+        {
+          "caller": "LinkAgents",
+          "callee": "g.OrderBy(t => t.Started).ToList",
+          "lineNumber": 75
+        },
+        {
+          "caller": "LinkAgents",
+          "callee": "g.OrderBy",
+          "lineNumber": 75
+        },
+        {
+          "caller": "LinkAgents",
+          "callee": "tasks.Where",
+          "lineNumber": 76
+        },
+        {
+          "caller": "LinkAgents",
+          "callee": "prompts.TryGetValue",
+          "lineNumber": 77
+        },
+        {
+          "caller": "LinkAgents",
+          "callee": "list.LastOrDefault",
+          "lineNumber": 77
+        },
+        {
+          "caller": "Parse",
+          "callee": "new FileStream",
+          "lineNumber": 83
+        },
+        {
+          "caller": "Parse",
+          "callee": "new StreamReader",
+          "lineNumber": 84
+        },
+        {
+          "caller": "Parse",
+          "callee": "new List<UsageTask>",
+          "lineNumber": 85
+        },
+        {
+          "caller": "Parse",
+          "callee": "new Dictionary<string, (UsageTask Task, int Index)>",
+          "lineNumber": 86
+        },
+        {
+          "caller": "Parse",
+          "callee": "reader.ReadLine",
+          "lineNumber": 90
+        },
+        {
+          "caller": "Parse",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 95
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 97
+        },
+        {
+          "caller": "Parse",
+          "callee": "DateTimeOffset.TryParse",
+          "lineNumber": 99
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 99
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 100
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 101
+        },
+        {
+          "caller": "Parse",
+          "callee": "Path.GetFileNameWithoutExtension",
+          "lineNumber": 101
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 102
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 103
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "Parse",
+          "callee": "PromptText",
+          "lineNumber": 107
+        },
+        {
+          "caller": "Parse",
+          "callee": "new UsageTask",
+          "lineNumber": 109
+        },
+        {
+          "caller": "Parse",
+          "callee": "tasks.Add",
+          "lineNumber": 114
+        },
+        {
+          "caller": "Parse",
+          "callee": "IsUsageLimit",
+          "lineNumber": 120
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 126
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 133
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 134
+        },
+        {
+          "caller": "Parse",
+          "callee": "content.EnumerateArray",
+          "lineNumber": 136
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 138
+        },
+        {
+          "caller": "Parse",
+          "callee": "current.Steps.Add",
+          "lineNumber": 139
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 139
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 140
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 142
+        },
+        {
+          "caller": "Parse",
+          "callee": "TaskHistory.Number",
+          "lineNumber": 144
+        },
+        {
+          "caller": "Parse",
+          "callee": "new TaskTokens",
+          "lineNumber": 145
+        },
+        {
+          "caller": "Parse",
+          "callee": "TaskHistory.Number",
+          "lineNumber": 146
+        },
+        {
+          "caller": "Parse",
+          "callee": "TaskHistory.Number",
+          "lineNumber": 146
+        },
+        {
+          "caller": "Parse",
+          "callee": "TaskHistory.Number",
+          "lineNumber": 147
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 147
+        },
+        {
+          "caller": "Parse",
+          "callee": "replies.TryGetValue",
+          "lineNumber": 149
+        },
+        {
+          "caller": "Parse",
+          "callee": "current.Tokens.Add",
+          "lineNumber": 154
+        },
+        {
+          "caller": "Parse",
+          "callee": "new ClaudeInterruption",
+          "lineNumber": 159
+        },
+        {
+          "caller": "IsUsageLimit",
+          "callee": "Json.Get",
+          "lineNumber": 169
+        },
+        {
+          "caller": "IsUsageLimit",
+          "callee": "Json.Text",
+          "lineNumber": 170
+        },
+        {
+          "caller": "IsUsageLimit",
+          "callee": "error.Contains",
+          "lineNumber": 170
+        },
+        {
+          "caller": "IsUsageLimit",
+          "callee": "MessageText",
+          "lineNumber": 171
+        },
+        {
+          "caller": "IsUsageLimit",
+          "callee": "Json.Get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "IsUsageLimit",
+          "callee": "Json.Get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "IsUsageLimit",
+          "callee": "text.Contains",
+          "lineNumber": 172
+        },
+        {
+          "caller": "IsUsageLimit",
+          "callee": "text.Contains",
+          "lineNumber": 172
+        },
+        {
+          "caller": "PromptText",
+          "callee": "Json.Get",
+          "lineNumber": 177
+        },
+        {
+          "caller": "PromptText",
+          "callee": "Json.Get",
+          "lineNumber": 178
+        },
+        {
+          "caller": "PromptText",
+          "callee": "Json.Get",
+          "lineNumber": 178
+        },
+        {
+          "caller": "PromptText",
+          "callee": "content.EnumerateArray().Any",
+          "lineNumber": 179
+        },
+        {
+          "caller": "PromptText",
+          "callee": "content.EnumerateArray",
+          "lineNumber": 179
+        },
+        {
+          "caller": "PromptText",
+          "callee": "Json.Text",
+          "lineNumber": 179
+        },
+        {
+          "caller": "PromptText",
+          "callee": "MessageText(content).Trim",
+          "lineNumber": 180
+        },
+        {
+          "caller": "PromptText",
+          "callee": "MessageText",
+          "lineNumber": 180
+        },
+        {
+          "caller": "PromptText",
+          "callee": "text.StartsWith",
+          "lineNumber": 181
+        },
+        {
+          "caller": "PromptText",
+          "callee": "text.StartsWith",
+          "lineNumber": 182
+        },
+        {
+          "caller": "PromptText",
+          "callee": "text.StartsWith",
+          "lineNumber": 182
+        },
+        {
+          "caller": "MessageText",
+          "callee": "content.GetString",
+          "lineNumber": 189
+        },
+        {
+          "caller": "MessageText",
+          "callee": "string.Join",
+          "lineNumber": 190
+        },
+        {
+          "caller": "MessageText",
+          "callee": "content.EnumerateArray().Where(c => Json.Text(c, \"type\") == \"text\").Select(c => Json.Text(c, \"text\")).OfType<string>",
+          "lineNumber": 190
+        },
+        {
+          "caller": "MessageText",
+          "callee": "content.EnumerateArray().Where(c => Json.Text(c, \"type\") == \"text\").Select",
+          "lineNumber": 190
+        },
+        {
+          "caller": "MessageText",
+          "callee": "content.EnumerateArray().Where",
+          "lineNumber": 190
+        },
+        {
+          "caller": "MessageText",
+          "callee": "content.EnumerateArray",
+          "lineNumber": 190
+        },
+        {
+          "caller": "MessageText",
+          "callee": "Json.Text",
+          "lineNumber": 190
+        },
+        {
+          "caller": "MessageText",
+          "callee": "Json.Text",
+          "lineNumber": 190
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 8,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 184,
+      "functions": [
+        {
+          "name": "CachePath",
+          "startLine": 15,
+          "endLine": 15,
+          "params": [
+            "folder"
+          ]
+        },
+        {
+          "name": "Parse",
+          "startLine": 17,
+          "endLine": 35,
+          "params": [
+            "data",
+            "receivedAt"
+          ]
+        },
+        {
+          "name": "UnixTime",
+          "startLine": 37,
+          "endLine": 38,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "Merge",
+          "startLine": 41,
+          "endLine": 43,
+          "params": [
+            "next",
+            "last",
+            "now"
+          ]
+        },
+        {
+          "name": "Capture",
+          "startLine": 45,
+          "endLine": 75,
+          "params": [
+            "input",
+            "folder",
+            "receivedAt"
+          ]
+        },
+        {
+          "name": "Lock",
+          "startLine": 77,
+          "endLine": 84,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "Load",
+          "startLine": 86,
+          "endLine": 96,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "Read",
+          "startLine": 98,
+          "endLine": 110,
+          "params": [
+            "folder"
+          ]
+        },
+        {
+          "name": "RunStatusLine",
+          "startLine": 112,
+          "endLine": 123,
+          "params": [
+            "input",
+            "output",
+            "error",
+            "folder"
+          ]
+        },
+        {
+          "name": "BridgeCommand",
+          "startLine": 125,
+          "endLine": 130,
+          "params": [
+            "executable"
+          ]
+        },
+        {
+          "name": "ConfigureStatusLine",
+          "startLine": 132,
+          "endLine": 166,
+          "params": [
+            "folder",
+            "executable"
+          ]
+        },
+        {
+          "name": "GetStatusLineState",
+          "startLine": 171,
+          "endLine": 190,
+          "params": [
+            "folder",
+            "executable"
+          ]
+        },
+        {
+          "name": "AtomicWrite",
+          "startLine": 192,
+          "endLine": 198,
+          "params": [
+            "path",
+            "text",
+            "beforeMove"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClaudeUsage",
+          "startLine": 11,
+          "endLine": 199,
+          "methods": [
+            "CachePath",
+            "Parse",
+            "UnixTime",
+            "Merge",
+            "Capture",
+            "Lock",
+            "Load",
+            "Read",
+            "RunStatusLine",
+            "BridgeCommand",
+            "ConfigureStatusLine",
+            "GetStatusLineState",
+            "AtomicWrite"
+          ],
+          "properties": [
+            "ConfigFolder"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConfigFolder",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "Parse",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "Merge",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "Capture",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "Read",
+          "line": 98,
+          "isDefault": false
+        },
+        {
+          "name": "RunStatusLine",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "BridgeCommand",
+          "line": 125,
+          "isDefault": false
+        },
+        {
+          "name": "ConfigureStatusLine",
+          "line": 132,
+          "isDefault": false
+        },
+        {
+          "name": "GetStatusLineState",
+          "line": 171,
+          "isDefault": false
+        },
+        {
+          "name": "ClaudeUsage",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CachePath",
+          "callee": "Path.Combine",
+          "lineNumber": 15
+        },
+        {
+          "caller": "Parse",
+          "callee": "new JsonException",
+          "lineNumber": 19
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 20
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "Parse",
+          "callee": "used.TryGetDouble",
+          "lineNumber": 25
+        },
+        {
+          "caller": "Parse",
+          "callee": "double.IsFinite",
+          "lineNumber": 26
+        },
+        {
+          "caller": "Parse",
+          "callee": "UnixTime",
+          "lineNumber": 27
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 29
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 30
+        },
+        {
+          "caller": "Parse",
+          "callee": "new PromptCache",
+          "lineNumber": 31
+        },
+        {
+          "caller": "Parse",
+          "callee": "UnixTime",
+          "lineNumber": 31
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 31
+        },
+        {
+          "caller": "Parse",
+          "callee": "recache.TryGetInt64",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Parse",
+          "callee": "Window",
+          "lineNumber": 33
+        },
+        {
+          "caller": "Parse",
+          "callee": "Window",
+          "lineNumber": 33
+        },
+        {
+          "caller": "UnixTime",
+          "callee": "value.TryGetInt64",
+          "lineNumber": 37
+        },
+        {
+          "caller": "UnixTime",
+          "callee": "DateTimeOffset.FromUnixTimeSeconds",
+          "lineNumber": 38
+        },
+        {
+          "caller": "Merge",
+          "callee": "last.IsExpired",
+          "lineNumber": 42
+        },
+        {
+          "caller": "Capture",
+          "callee": "new IOException",
+          "lineNumber": 47
+        },
+        {
+          "caller": "Capture",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 48
+        },
+        {
+          "caller": "Capture",
+          "callee": "Parse",
+          "lineNumber": 49
+        },
+        {
+          "caller": "Capture",
+          "callee": "CachePath",
+          "lineNumber": 50
+        },
+        {
+          "caller": "Capture",
+          "callee": "Directory.CreateDirectory",
+          "lineNumber": 51
+        },
+        {
+          "caller": "Capture",
+          "callee": "Path.GetDirectoryName",
+          "lineNumber": 51
+        },
+        {
+          "caller": "Capture",
+          "callee": "Lock",
+          "lineNumber": 53
+        },
+        {
+          "caller": "Capture",
+          "callee": "Load",
+          "lineNumber": 55
+        },
+        {
+          "caller": "Capture",
+          "callee": "Json.Get",
+          "lineNumber": 58
+        },
+        {
+          "caller": "Capture",
+          "callee": "Merge",
+          "lineNumber": 62
+        },
+        {
+          "caller": "Capture",
+          "callee": "Merge",
+          "lineNumber": 62
+        },
+        {
+          "caller": "Capture",
+          "callee": "Merge",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Capture",
+          "callee": "Merge",
+          "lineNumber": 63
+        },
+        {
+          "caller": "Capture",
+          "callee": "new UsageSnapshot",
+          "lineNumber": 65
+        },
+        {
+          "caller": "Capture",
+          "callee": "w.ResetsAt?.ToUnixTimeSeconds",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Capture",
+          "callee": "AtomicWrite",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Capture",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 68
+        },
+        {
+          "caller": "Capture",
+          "callee": "Window",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Capture",
+          "callee": "Window",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Capture",
+          "callee": "c.ExpiresAt?.ToUnixTimeSeconds",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Lock",
+          "callee": "new FileStream",
+          "lineNumber": 81
+        },
+        {
+          "caller": "Lock",
+          "callee": "Thread.Sleep",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Load",
+          "callee": "File.Exists",
+          "lineNumber": 88
+        },
+        {
+          "caller": "Load",
+          "callee": "new FileStream",
+          "lineNumber": 89
+        },
+        {
+          "caller": "Load",
+          "callee": "new IOException",
+          "lineNumber": 90
+        },
+        {
+          "caller": "Load",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 91
+        },
+        {
+          "caller": "Load",
+          "callee": "DateTimeOffset.TryParse",
+          "lineNumber": 92
+        },
+        {
+          "caller": "Load",
+          "callee": "Json.Text",
+          "lineNumber": 92
+        },
+        {
+          "caller": "Load",
+          "callee": "DateTimeOffset.UtcNow.AddMinutes",
+          "lineNumber": 93
+        },
+        {
+          "caller": "Load",
+          "callee": "new JsonException",
+          "lineNumber": 94
+        },
+        {
+          "caller": "Load",
+          "callee": "Parse",
+          "lineNumber": 95
+        },
+        {
+          "caller": "Read",
+          "callee": "Load",
+          "lineNumber": 102
+        },
+        {
+          "caller": "Read",
+          "callee": "CachePath",
+          "lineNumber": 102
+        },
+        {
+          "caller": "RunStatusLine",
+          "callee": "Capture",
+          "lineNumber": 116
+        },
+        {
+          "caller": "RunStatusLine",
+          "callee": "input.ReadToEnd",
+          "lineNumber": 116
+        },
+        {
+          "caller": "RunStatusLine",
+          "callee": "w.IsExpired",
+          "lineNumber": 117
+        },
+        {
+          "caller": "RunStatusLine",
+          "callee": "w.Remaining.ToString",
+          "lineNumber": 117
+        },
+        {
+          "caller": "RunStatusLine",
+          "callee": "output.WriteLine",
+          "lineNumber": 118
+        },
+        {
+          "caller": "RunStatusLine",
+          "callee": "Display",
+          "lineNumber": 118
+        },
+        {
+          "caller": "RunStatusLine",
+          "callee": "Display",
+          "lineNumber": 118
+        },
+        {
+          "caller": "RunStatusLine",
+          "callee": "error.WriteLine",
+          "lineNumber": 122
+        },
+        {
+          "caller": "BridgeCommand",
+          "callee": "executable.Replace",
+          "lineNumber": 128
+        },
+        {
+          "caller": "BridgeCommand",
+          "callee": "Convert.ToBase64String",
+          "lineNumber": 129
+        },
+        {
+          "caller": "BridgeCommand",
+          "callee": "Encoding.Unicode.GetBytes",
+          "lineNumber": 129
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "Path.Combine",
+          "lineNumber": 134
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "File.Exists",
+          "lineNumber": 135
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "File.ReadAllText",
+          "lineNumber": 135
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "new JsonObject",
+          "lineNumber": 136
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "JsonNode.Parse",
+          "lineNumber": 136
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "new JsonDocumentOptions",
+          "lineNumber": 136
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "new JsonException",
+          "lineNumber": 138
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "BridgeCommand",
+          "lineNumber": 139
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "Path.Combine",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "File.Exists",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "File.ReadAllText",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "value.TryGetValue<string>",
+          "lineNumber": 145
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "string.IsNullOrWhiteSpace",
+          "lineNumber": 147
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "new JsonObject",
+          "lineNumber": 149
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "Directory.CreateDirectory",
+          "lineNumber": 154
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "File.Exists",
+          "lineNumber": 155
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "File.Copy",
+          "lineNumber": 155
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "File.Exists",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "File.ReadAllText",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "new IOException",
+          "lineNumber": 159
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "EnsureUnchanged",
+          "lineNumber": 161
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "AtomicWrite",
+          "lineNumber": 163
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "settings.ToJsonString",
+          "lineNumber": 163
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "new JsonSerializerOptions",
+          "lineNumber": 163
+        },
+        {
+          "caller": "ConfigureStatusLine",
+          "callee": "AtomicWrite",
+          "lineNumber": 164
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "Path.Combine",
+          "lineNumber": 175
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "File.Exists",
+          "lineNumber": 176
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "JsonNode.Parse",
+          "lineNumber": 177
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "File.ReadAllText",
+          "lineNumber": 177
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "new JsonDocumentOptions",
+          "lineNumber": 177
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "new JsonException",
+          "lineNumber": 179
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "value.TryGetValue<string>",
+          "lineNumber": 182
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "BridgeCommand",
+          "lineNumber": 184
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "Path.Combine",
+          "lineNumber": 185
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "File.Exists",
+          "lineNumber": 186
+        },
+        {
+          "caller": "GetStatusLineState",
+          "callee": "File.ReadAllText",
+          "lineNumber": 186
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "Directory.CreateDirectory",
+          "lineNumber": 194
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "Path.GetDirectoryName",
+          "lineNumber": 194
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "Guid.NewGuid().ToString",
+          "lineNumber": 195
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "Guid.NewGuid",
+          "lineNumber": 195
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "File.WriteAllText",
+          "lineNumber": 196
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "beforeMove?.Invoke",
+          "lineNumber": 196
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "File.Move",
+          "lineNumber": 196
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "File.Exists",
+          "lineNumber": 197
+        },
+        {
+          "caller": "AtomicWrite",
+          "callee": "File.Delete",
+          "lineNumber": 197
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 13,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/CodexClient.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 248,
+      "nonEmptyLines": 233,
+      "functions": [
+        {
+          "name": "CanResume",
+          "startLine": 16,
+          "endLine": 19,
+          "params": [
+            "now"
+          ]
+        },
+        {
+          "name": "CodexClient",
+          "startLine": 27,
+          "endLine": 27,
+          "params": [
+            "process"
+          ]
+        },
+        {
+          "name": "FindExecutable",
+          "startLine": 29,
+          "endLine": 52,
+          "params": []
+        },
+        {
+          "name": "StartInfo",
+          "startLine": 54,
+          "endLine": 74,
+          "params": [
+            "executable",
+            "home"
+          ]
+        },
+        {
+          "name": "DesktopSocket",
+          "startLine": 76,
+          "endLine": 76,
+          "params": [
+            "home"
+          ]
+        },
+        {
+          "name": "ConnectAsync",
+          "startLine": 78,
+          "endLine": 85,
+          "params": [
+            "home",
+            "desktop",
+            "token"
+          ]
+        },
+        {
+          "name": "ConnectProcessAsync",
+          "startLine": 87,
+          "endLine": 104,
+          "params": [
+            "start",
+            "token"
+          ]
+        },
+        {
+          "name": "RequestAsync",
+          "startLine": 106,
+          "endLine": 132,
+          "params": [
+            "method",
+            "parameters",
+            "token"
+          ]
+        },
+        {
+          "name": "ReadUsageAsync",
+          "startLine": 134,
+          "endLine": 144,
+          "params": [
+            "token"
+          ]
+        },
+        {
+          "name": "ParseUsage",
+          "startLine": 146,
+          "endLine": 176,
+          "params": [
+            "result",
+            "fetched",
+            "account"
+          ]
+        },
+        {
+          "name": "Blocked",
+          "startLine": 178,
+          "endLine": 184,
+          "params": [
+            "bucket"
+          ]
+        },
+        {
+          "name": "ResumeDesktopAsync",
+          "startLine": 186,
+          "endLine": 228,
+          "params": [
+            "task",
+            "queued",
+            "token"
+          ]
+        },
+        {
+          "name": "Dispose",
+          "startLine": 230,
+          "endLine": 236,
+          "params": []
+        },
+        {
+          "name": "Get",
+          "startLine": 241,
+          "endLine": 242,
+          "params": [
+            "obj",
+            "name"
+          ]
+        },
+        {
+          "name": "Text",
+          "startLine": 243,
+          "endLine": 243,
+          "params": [
+            "obj",
+            "name"
+          ]
+        },
+        {
+          "name": "TryGetInt32Safe",
+          "startLine": 244,
+          "endLine": 247,
+          "params": [
+            "value",
+            "n"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "LiveUsage",
+          "startLine": 14,
+          "endLine": 20,
+          "methods": [
+            "CanResume"
+          ],
+          "properties": []
+        },
+        {
+          "name": "CodexClient",
+          "startLine": 23,
+          "endLine": 237,
+          "methods": [
+            "CodexClient",
+            "FindExecutable",
+            "StartInfo",
+            "DesktopSocket",
+            "ConnectAsync",
+            "ConnectProcessAsync",
+            "RequestAsync",
+            "ReadUsageAsync",
+            "ParseUsage",
+            "Blocked",
+            "ResumeDesktopAsync",
+            "Dispose"
+          ],
+          "properties": [
+            "process",
+            "nextId"
+          ]
+        },
+        {
+          "name": "Json",
+          "startLine": 239,
+          "endLine": 248,
+          "methods": [
+            "Get",
+            "Text",
+            "TryGetInt32Safe"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CanResume",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "LiveUsage",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "FindExecutable",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "StartInfo",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "DesktopSocket",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "ConnectAsync",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "ConnectProcessAsync",
+          "line": 87,
+          "isDefault": false
+        },
+        {
+          "name": "RequestAsync",
+          "line": 106,
+          "isDefault": false
+        },
+        {
+          "name": "ReadUsageAsync",
+          "line": 134,
+          "isDefault": false
+        },
+        {
+          "name": "ParseUsage",
+          "line": 146,
+          "isDefault": false
+        },
+        {
+          "name": "ResumeDesktopAsync",
+          "line": 186,
+          "isDefault": false
+        },
+        {
+          "name": "Dispose",
+          "line": 230,
+          "isDefault": false
+        },
+        {
+          "name": "CodexClient",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "Get",
+          "line": 241,
+          "isDefault": false
+        },
+        {
+          "name": "Text",
+          "line": 243,
+          "isDefault": false
+        },
+        {
+          "name": "TryGetInt32Safe",
+          "line": 244,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CanResume",
+          "callee": "TimeSpan.FromSeconds",
+          "lineNumber": 17
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "(Environment.GetEnvironmentVariable(\"PATH\") ?? \"\").Split",
+          "lineNumber": 31
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Environment.GetEnvironmentVariable",
+          "lineNumber": 31
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Path.Combine",
+          "lineNumber": 33
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "dir.Trim",
+          "lineNumber": 33
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "File.Exists",
+          "lineNumber": 34
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Path.Combine",
+          "lineNumber": 36
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Environment.GetFolderPath",
+          "lineNumber": 36
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Directory.Exists",
+          "lineNumber": 37
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Directory.EnumerateFiles(desktop, \"codex.exe\", SearchOption.AllDirectories)\r\n                .OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault",
+          "lineNumber": 39
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Directory.EnumerateFiles(desktop, \"codex.exe\", SearchOption.AllDirectories)\r\n                .OrderByDescending",
+          "lineNumber": 39
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Directory.EnumerateFiles",
+          "lineNumber": 39
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "(Environment.GetEnvironmentVariable(\"PATH\") ?? \"\").Split",
+          "lineNumber": 44
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Environment.GetEnvironmentVariable",
+          "lineNumber": 44
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Path.Combine",
+          "lineNumber": 46
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "dir.Trim",
+          "lineNumber": 46
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Directory.Exists",
+          "lineNumber": 47
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Directory.EnumerateFiles(vendor, \"codex.exe\", SearchOption.AllDirectories).FirstOrDefault",
+          "lineNumber": 48
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "Directory.EnumerateFiles",
+          "lineNumber": 48
+        },
+        {
+          "caller": "FindExecutable",
+          "callee": "new IOException",
+          "lineNumber": 51
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "new ProcessStartInfo",
+          "lineNumber": 56
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "(Environment.GetEnvironmentVariable(\"PATH\", EnvironmentVariableTarget.Machine) ?? \"\")\r\n            .Split(Path.PathSeparator).Select(dir => dir.Trim().Trim('\"'))\r\n            .FirstOrDefault",
+          "lineNumber": 61
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "(Environment.GetEnvironmentVariable(\"PATH\", EnvironmentVariableTarget.Machine) ?? \"\")\r\n            .Split(Path.PathSeparator).Select",
+          "lineNumber": 61
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "(Environment.GetEnvironmentVariable(\"PATH\", EnvironmentVariableTarget.Machine) ?? \"\")\r\n            .Split",
+          "lineNumber": 61
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "Environment.GetEnvironmentVariable",
+          "lineNumber": 61
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "dir.Trim().Trim",
+          "lineNumber": 62
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "dir.Trim",
+          "lineNumber": 62
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "File.Exists",
+          "lineNumber": 63
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "Path.Combine",
+          "lineNumber": 63
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "string.Join",
+          "lineNumber": 67
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "new[] { systemGit }.Concat",
+          "lineNumber": 67
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "(start.Environment[\"PATH\"] ?? \"\").Split(Path.PathSeparator).Select(dir => dir.Trim().Trim('\"'))\r\n                    .Where",
+          "lineNumber": 68
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "(start.Environment[\"PATH\"] ?? \"\").Split(Path.PathSeparator).Select",
+          "lineNumber": 68
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "(start.Environment[\"PATH\"] ?? \"\").Split",
+          "lineNumber": 68
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "dir.Trim().Trim",
+          "lineNumber": 68
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "dir.Trim",
+          "lineNumber": 68
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "File.Exists",
+          "lineNumber": 69
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "Path.Combine",
+          "lineNumber": 69
+        },
+        {
+          "caller": "StartInfo",
+          "callee": "start.ArgumentList.Add",
+          "lineNumber": 72
+        },
+        {
+          "caller": "DesktopSocket",
+          "callee": "Path.Combine",
+          "lineNumber": 76
+        },
+        {
+          "caller": "ConnectAsync",
+          "callee": "File.Exists",
+          "lineNumber": 80
+        },
+        {
+          "caller": "ConnectAsync",
+          "callee": "DesktopSocket",
+          "lineNumber": 80
+        },
+        {
+          "caller": "ConnectAsync",
+          "callee": "new IOException",
+          "lineNumber": 81
+        },
+        {
+          "caller": "ConnectAsync",
+          "callee": "DesktopSocket",
+          "lineNumber": 82
+        },
+        {
+          "caller": "ConnectAsync",
+          "callee": "ConnectProcessAsync",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ConnectAsync",
+          "callee": "StartInfo",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ConnectAsync",
+          "callee": "FindExecutable",
+          "lineNumber": 84
+        },
+        {
+          "caller": "ConnectProcessAsync",
+          "callee": "Process.Start",
+          "lineNumber": 89
+        },
+        {
+          "caller": "ConnectProcessAsync",
+          "callee": "new IOException",
+          "lineNumber": 89
+        },
+        {
+          "caller": "ConnectProcessAsync",
+          "callee": "process.BeginErrorReadLine",
+          "lineNumber": 91
+        },
+        {
+          "caller": "ConnectProcessAsync",
+          "callee": "new CodexClient",
+          "lineNumber": 92
+        },
+        {
+          "caller": "ConnectProcessAsync",
+          "callee": "client.RequestAsync",
+          "lineNumber": 95
+        },
+        {
+          "caller": "ConnectProcessAsync",
+          "callee": "process.StandardInput.WriteLineAsync",
+          "lineNumber": 100
+        },
+        {
+          "caller": "ConnectProcessAsync",
+          "callee": "\"{\\\"method\\\":\\\"initialized\\\"}\".AsMemory",
+          "lineNumber": 100
+        },
+        {
+          "caller": "ConnectProcessAsync",
+          "callee": "client.Dispose",
+          "lineNumber": 103
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "process.StandardInput.WriteLineAsync",
+          "lineNumber": 109
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "JsonSerializer.Serialize(new { id, method, @params = parameters }).AsMemory",
+          "lineNumber": 109
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 109
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "process.StandardOutput.ReadLineAsync",
+          "lineNumber": 112
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "new IOException",
+          "lineNumber": 113
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 114
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "root.TryGetProperty",
+          "lineNumber": 117
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "root.TryGetProperty",
+          "lineNumber": 117
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "process.StandardInput.WriteLineAsync",
+          "lineNumber": 120
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "JsonSerializer.Serialize(new\r\n                {\r\n                    id = serverId.Clone(), error = new { code = -32601, message = \"Use Codex to respond to this request.\" }\r\n                }).AsMemory",
+          "lineNumber": 120
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "JsonSerializer.Serialize",
+          "lineNumber": 120
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "serverId.Clone",
+          "lineNumber": 122
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "root.TryGetProperty",
+          "lineNumber": 126
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "replyId.TryGetInt32",
+          "lineNumber": 126
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "root.TryGetProperty",
+          "lineNumber": 127
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "new IOException",
+          "lineNumber": 128
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "root.TryGetProperty",
+          "lineNumber": 129
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "new IOException",
+          "lineNumber": 129
+        },
+        {
+          "caller": "RequestAsync",
+          "callee": "result.Clone",
+          "lineNumber": 130
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "RequestAsync",
+          "lineNumber": 136
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Json.Text",
+          "lineNumber": 137
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Json.Get",
+          "lineNumber": 137
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "new IOException",
+          "lineNumber": 138
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "RequestAsync",
+          "lineNumber": 139
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Json.Text",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Json.Text",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Json.Get",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Json.Text",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Json.Get",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "string.IsNullOrEmpty",
+          "lineNumber": 142
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Convert.ToHexString",
+          "lineNumber": 142
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "SHA256.HashData",
+          "lineNumber": 142
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "Encoding.UTF8.GetBytes",
+          "lineNumber": 142
+        },
+        {
+          "caller": "ReadUsageAsync",
+          "callee": "ParseUsage",
+          "lineNumber": 143
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 148
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 149
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 149
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Text",
+          "lineNumber": 150
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "new IOException",
+          "lineNumber": 151
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 154
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 155
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "used.TryGetDouble",
+          "lineNumber": 156
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "double.IsFinite",
+          "lineNumber": 157
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 158
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "duration.TryGetInt32Safe",
+          "lineNumber": 159
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 160
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "reset.TryGetInt64",
+          "lineNumber": 161
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "DateTimeOffset.FromUnixTimeSeconds",
+          "lineNumber": 162
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Window",
+          "lineNumber": 165
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Window",
+          "lineNumber": 165
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "new IOException",
+          "lineNumber": 166
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 167
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "buckets.EnumerateObject",
+          "lineNumber": 169
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Blocked",
+          "lineNumber": 170
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Blocked",
+          "lineNumber": 171
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 173
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Get",
+          "lineNumber": 174
+        },
+        {
+          "caller": "ParseUsage",
+          "callee": "Json.Text",
+          "lineNumber": 175
+        },
+        {
+          "caller": "Blocked",
+          "callee": "Json.Get",
+          "lineNumber": 178
+        },
+        {
+          "caller": "Blocked",
+          "callee": "Json.Get",
+          "lineNumber": 179
+        },
+        {
+          "caller": "Blocked",
+          "callee": "new[] { \"primary\", \"secondary\" }.Any",
+          "lineNumber": 180
+        },
+        {
+          "caller": "Blocked",
+          "callee": "Json.Get",
+          "lineNumber": 182
+        },
+        {
+          "caller": "Blocked",
+          "callee": "Json.Get",
+          "lineNumber": 182
+        },
+        {
+          "caller": "Blocked",
+          "callee": "used.TryGetDouble",
+          "lineNumber": 183
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "RequestAsync",
+          "lineNumber": 188
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get",
+          "lineNumber": 189
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get",
+          "lineNumber": 190
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Text",
+          "lineNumber": 191
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Text",
+          "lineNumber": 191
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get",
+          "lineNumber": 191
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "turns.GetArrayLength",
+          "lineNumber": 192
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "new IOException",
+          "lineNumber": 193
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "turns.GetArrayLength",
+          "lineNumber": 194
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Text",
+          "lineNumber": 195
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Text",
+          "lineNumber": 195
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Text",
+          "lineNumber": 196
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get",
+          "lineNumber": 196
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "new IOException",
+          "lineNumber": 197
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "RequestAsync",
+          "lineNumber": 198
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get",
+          "lineNumber": 199
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get(list, \"data\").GetArrayLength",
+          "lineNumber": 199
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get",
+          "lineNumber": 199
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "new IOException",
+          "lineNumber": 200
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "RequestAsync",
+          "lineNumber": 201
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Guid.NewGuid().ToString",
+          "lineNumber": 203
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Guid.NewGuid",
+          "lineNumber": 203
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Text",
+          "lineNumber": 206
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get",
+          "lineNumber": 206
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "new IOException",
+          "lineNumber": 206
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "queued",
+          "lineNumber": 210
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "RequestAsync",
+          "lineNumber": 211
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Get",
+          "lineNumber": 212
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Text",
+          "lineNumber": 213
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "Json.Text",
+          "lineNumber": 213
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "new IOException",
+          "lineNumber": 214
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "new CancellationTokenSource",
+          "lineNumber": 223
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "TimeSpan.FromSeconds",
+          "lineNumber": 223
+        },
+        {
+          "caller": "ResumeDesktopAsync",
+          "callee": "RequestAsync",
+          "lineNumber": 224
+        },
+        {
+          "caller": "Dispose",
+          "callee": "process.Kill",
+          "lineNumber": 232
+        },
+        {
+          "caller": "Dispose",
+          "callee": "process.Dispose",
+          "lineNumber": 235
+        },
+        {
+          "caller": "Get",
+          "callee": "obj.TryGetProperty",
+          "lineNumber": 242
+        },
+        {
+          "caller": "Text",
+          "callee": "Get",
+          "lineNumber": 243
+        },
+        {
+          "caller": "Text",
+          "callee": "value.GetString",
+          "lineNumber": 243
+        },
+        {
+          "caller": "TryGetInt32Safe",
+          "callee": "value.TryGetInt32",
+          "lineNumber": 246
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 16,
+        "functionCount": 16,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "src/TokenUsageTracker/TaskHistory.cs",
+      "language": "csharp",
+      "fileCategory": "code",
+      "totalLines": 219,
+      "nonEmptyLines": 208,
+      "functions": [
+        {
+          "name": "Short",
+          "startLine": 39,
+          "endLine": 39,
+          "params": [
+            "text",
+            "length"
+          ]
+        },
+        {
+          "name": "WindowStart",
+          "startLine": 58,
+          "endLine": 62,
+          "params": [
+            "window",
+            "fallbackMinutes",
+            "now"
+          ]
+        },
+        {
+          "name": "Read",
+          "startLine": 64,
+          "endLine": 95,
+          "params": [
+            "home",
+            "window",
+            "fallbackMinutes",
+            "now"
+          ]
+        },
+        {
+          "name": "Rank",
+          "startLine": 97,
+          "endLine": 130,
+          "params": [
+            "source",
+            "start",
+            "end",
+            "used",
+            "note"
+          ]
+        },
+        {
+          "name": "Parse",
+          "startLine": 132,
+          "endLine": 216,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "Number",
+          "startLine": 218,
+          "endLine": 218,
+          "params": [
+            "value",
+            "key"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "TaskTokens",
+          "startLine": 9,
+          "endLine": 12,
+          "methods": [],
+          "properties": [
+            "Total"
+          ]
+        },
+        {
+          "name": "UsageTask",
+          "startLine": 14,
+          "endLine": 40,
+          "methods": [
+            "Short"
+          ],
+          "properties": [
+            "Session",
+            "Turn",
+            "RootTurn",
+            "Parent",
+            "Agent",
+            "Prompt",
+            "Model",
+            "Workspace",
+            "Status",
+            "Result",
+            "Started",
+            "Steps",
+            "Tokens",
+            "Title"
+          ]
+        },
+        {
+          "name": "RankedTask",
+          "startLine": 42,
+          "endLine": 48,
+          "methods": [],
+          "properties": [
+            "Total",
+            "Cost",
+            "Hover",
+            "Details"
+          ]
+        },
+        {
+          "name": "TaskRanking",
+          "startLine": 50,
+          "endLine": 50,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "TaskHistory",
+          "startLine": 52,
+          "endLine": 219,
+          "methods": [
+            "WindowStart",
+            "Read",
+            "Rank",
+            "Parse",
+            "Number"
+          ],
+          "properties": [
+            "EstimateNote",
+            "cache"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Total",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "TaskTokens",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "Session",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "Turn",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "RootTurn",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "Parent",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "Agent",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "Prompt",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "Model",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "Workspace",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "Status",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "Result",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "Started",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "Steps",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "Tokens",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "Title",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "Short",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "UsageTask",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "Total",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "Cost",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "Hover",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "Details",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "RankedTask",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "TaskRanking",
+          "line": 50,
+          "isDefault": false
+        },
+        {
+          "name": "EstimateNote",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "WindowStart",
+          "line": 58,
+          "isDefault": false
+        },
+        {
+          "name": "Read",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "Rank",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "Parse",
+          "line": 132,
+          "isDefault": false
+        },
+        {
+          "name": "TaskHistory",
+          "line": 52,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Short",
+          "callee": "string.Join",
+          "lineNumber": 39
+        },
+        {
+          "caller": "Short",
+          "callee": "text.Split",
+          "lineNumber": 39
+        },
+        {
+          "caller": "WindowStart",
+          "callee": "reset.AddMinutes",
+          "lineNumber": 60
+        },
+        {
+          "caller": "WindowStart",
+          "callee": "window!.ResetsAt!.Value.AddMinutes",
+          "lineNumber": 61
+        },
+        {
+          "caller": "WindowStart",
+          "callee": "now.AddMinutes",
+          "lineNumber": 61
+        },
+        {
+          "caller": "Read",
+          "callee": "WindowStart",
+          "lineNumber": 66
+        },
+        {
+          "caller": "Read",
+          "callee": "new List<UsageTask>",
+          "lineNumber": 67
+        },
+        {
+          "caller": "Read",
+          "callee": "Path.Combine",
+          "lineNumber": 71
+        },
+        {
+          "caller": "Read",
+          "callee": "Directory.Exists",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Read",
+          "callee": "Array.Empty<RankedTask>",
+          "lineNumber": 72
+        },
+        {
+          "caller": "Read",
+          "callee": "Directory.GetFiles",
+          "lineNumber": 73
+        },
+        {
+          "caller": "Read",
+          "callee": "paths.ToHashSet",
+          "lineNumber": 74
+        },
+        {
+          "caller": "Read",
+          "callee": "cache.Keys.Where(p => !present.Contains(p)).ToArray",
+          "lineNumber": 75
+        },
+        {
+          "caller": "Read",
+          "callee": "cache.Keys.Where",
+          "lineNumber": 75
+        },
+        {
+          "caller": "Read",
+          "callee": "present.Contains",
+          "lineNumber": 75
+        },
+        {
+          "caller": "Read",
+          "callee": "cache.Remove",
+          "lineNumber": 75
+        },
+        {
+          "caller": "Read",
+          "callee": "new FileInfo",
+          "lineNumber": 80
+        },
+        {
+          "caller": "Read",
+          "callee": "cache.TryGetValue",
+          "lineNumber": 82
+        },
+        {
+          "caller": "Read",
+          "callee": "Parse",
+          "lineNumber": 84
+        },
+        {
+          "caller": "Read",
+          "callee": "tasks.AddRange",
+          "lineNumber": 87
+        },
+        {
+          "caller": "Read",
+          "callee": "Array.Empty<RankedTask>",
+          "lineNumber": 92
+        },
+        {
+          "caller": "Read",
+          "callee": "Rank",
+          "lineNumber": 93
+        },
+        {
+          "caller": "Read",
+          "callee": "start.ToLocalTime",
+          "lineNumber": 94
+        },
+        {
+          "caller": "Read",
+          "callee": "now.ToLocalTime",
+          "lineNumber": 94
+        },
+        {
+          "caller": "Rank",
+          "callee": "source.GroupBy(t => (t.Session, t.Turn)).Select(g => g.First()).ToArray",
+          "lineNumber": 99
+        },
+        {
+          "caller": "Rank",
+          "callee": "source.GroupBy(t => (t.Session, t.Turn)).Select",
+          "lineNumber": 99
+        },
+        {
+          "caller": "Rank",
+          "callee": "source.GroupBy",
+          "lineNumber": 99
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.First",
+          "lineNumber": 99
+        },
+        {
+          "caller": "Rank",
+          "callee": "new Dictionary<UsageTask, List<(UsageTask Task, TaskTokens Tokens)>>",
+          "lineNumber": 100
+        },
+        {
+          "caller": "Rank",
+          "callee": "new HashSet<string>",
+          "lineNumber": 101
+        },
+        {
+          "caller": "Rank",
+          "callee": "new HashSet<UsageTask>",
+          "lineNumber": 105
+        },
+        {
+          "caller": "Rank",
+          "callee": "tasks.FirstOrDefault",
+          "lineNumber": 108
+        },
+        {
+          "caller": "Rank",
+          "callee": "visited.Add",
+          "lineNumber": 109
+        },
+        {
+          "caller": "Rank",
+          "callee": "task.Tokens.Any",
+          "lineNumber": 112
+        },
+        {
+          "caller": "Rank",
+          "callee": "groups.ContainsKey",
+          "lineNumber": 113
+        },
+        {
+          "caller": "Rank",
+          "callee": "task.Tokens.Where",
+          "lineNumber": 114
+        },
+        {
+          "caller": "Rank",
+          "callee": "seen.Add",
+          "lineNumber": 116
+        },
+        {
+          "caller": "Rank",
+          "callee": "groups.TryGetValue",
+          "lineNumber": 117
+        },
+        {
+          "caller": "Rank",
+          "callee": "samples.Add",
+          "lineNumber": 118
+        },
+        {
+          "caller": "Rank",
+          "callee": "groups.Values.Sum",
+          "lineNumber": 121
+        },
+        {
+          "caller": "Rank",
+          "callee": "samples.Sum",
+          "lineNumber": 121
+        },
+        {
+          "caller": "Rank",
+          "callee": "groups.Select(g =>\r\n        {\r\n            long input = g.Value.Sum(s => s.Tokens.Input), cached = g.Value.Sum(s => s.Tokens.Cached), output = g.Value.Sum(s => s.Tokens.Output);\r\n            string agents = string.Join(\"\\n\\n\", g.Value.Select(s => s.Task).Where(t => t != g.Key).Distinct().Select(t => $\"{t.Title}\\n{t.Model} · {t.Status}\\nPrompt: {t.Prompt}\\nResult: {t.Result}\"));\r\n            return new RankedTask(g.Key, input, cached, output, used is >= 0 and <= 100 && total > 0 && input + output > 0 ? (input + output) / total * used : null,\r\n                g.Value.Count > 0 ? g.Value.Min(s => s.Tokens.At) : g.Key.Started, g.Value.Count > 0 ? g.Value.Max(s => s.Tokens.At) : g.Key.Started, agents.Length > 0 ? agents : \"No linked agent subtasks recorded.\");\r\n        }).OrderByDescending(t => t.Total).ThenByDescending(t => t.Last).ToArray",
+          "lineNumber": 122
+        },
+        {
+          "caller": "Rank",
+          "callee": "groups.Select(g =>\r\n        {\r\n            long input = g.Value.Sum(s => s.Tokens.Input), cached = g.Value.Sum(s => s.Tokens.Cached), output = g.Value.Sum(s => s.Tokens.Output);\r\n            string agents = string.Join(\"\\n\\n\", g.Value.Select(s => s.Task).Where(t => t != g.Key).Distinct().Select(t => $\"{t.Title}\\n{t.Model} · {t.Status}\\nPrompt: {t.Prompt}\\nResult: {t.Result}\"));\r\n            return new RankedTask(g.Key, input, cached, output, used is >= 0 and <= 100 && total > 0 && input + output > 0 ? (input + output) / total * used : null,\r\n                g.Value.Count > 0 ? g.Value.Min(s => s.Tokens.At) : g.Key.Started, g.Value.Count > 0 ? g.Value.Max(s => s.Tokens.At) : g.Key.Started, agents.Length > 0 ? agents : \"No linked agent subtasks recorded.\");\r\n        }).OrderByDescending(t => t.Total).ThenByDescending",
+          "lineNumber": 122
+        },
+        {
+          "caller": "Rank",
+          "callee": "groups.Select(g =>\r\n        {\r\n            long input = g.Value.Sum(s => s.Tokens.Input), cached = g.Value.Sum(s => s.Tokens.Cached), output = g.Value.Sum(s => s.Tokens.Output);\r\n            string agents = string.Join(\"\\n\\n\", g.Value.Select(s => s.Task).Where(t => t != g.Key).Distinct().Select(t => $\"{t.Title}\\n{t.Model} · {t.Status}\\nPrompt: {t.Prompt}\\nResult: {t.Result}\"));\r\n            return new RankedTask(g.Key, input, cached, output, used is >= 0 and <= 100 && total > 0 && input + output > 0 ? (input + output) / total * used : null,\r\n                g.Value.Count > 0 ? g.Value.Min(s => s.Tokens.At) : g.Key.Started, g.Value.Count > 0 ? g.Value.Max(s => s.Tokens.At) : g.Key.Started, agents.Length > 0 ? agents : \"No linked agent subtasks recorded.\");\r\n        }).OrderByDescending",
+          "lineNumber": 122
+        },
+        {
+          "caller": "Rank",
+          "callee": "groups.Select",
+          "lineNumber": 122
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Sum",
+          "lineNumber": 124
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Sum",
+          "lineNumber": 124
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Sum",
+          "lineNumber": 124
+        },
+        {
+          "caller": "Rank",
+          "callee": "string.Join",
+          "lineNumber": 125
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Select(s => s.Task).Where(t => t != g.Key).Distinct().Select",
+          "lineNumber": 125
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Select(s => s.Task).Where(t => t != g.Key).Distinct",
+          "lineNumber": 125
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Select(s => s.Task).Where",
+          "lineNumber": 125
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Select",
+          "lineNumber": 125
+        },
+        {
+          "caller": "Rank",
+          "callee": "new RankedTask",
+          "lineNumber": 126
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Min",
+          "lineNumber": 127
+        },
+        {
+          "caller": "Rank",
+          "callee": "g.Value.Max",
+          "lineNumber": 127
+        },
+        {
+          "caller": "Parse",
+          "callee": "new FileStream",
+          "lineNumber": 134
+        },
+        {
+          "caller": "Parse",
+          "callee": "new StreamReader",
+          "lineNumber": 135
+        },
+        {
+          "caller": "Parse",
+          "callee": "new Dictionary<string, UsageTask>",
+          "lineNumber": 136
+        },
+        {
+          "caller": "Parse",
+          "callee": "tasks.TryGetValue",
+          "lineNumber": 144
+        },
+        {
+          "caller": "Parse",
+          "callee": "reader.ReadLine",
+          "lineNumber": 148
+        },
+        {
+          "caller": "Parse",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 152
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 153
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 154
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 154
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 157
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 157
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 158
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 158
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 162
+        },
+        {
+          "caller": "Parse",
+          "callee": "Get",
+          "lineNumber": 163
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 163
+        },
+        {
+          "caller": "Parse",
+          "callee": "DateTimeOffset.TryParse",
+          "lineNumber": 163
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 163
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 164
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 165
+        },
+        {
+          "caller": "Parse",
+          "callee": "DateTimeOffset.TryParse",
+          "lineNumber": 167
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 167
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 169
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 170
+        },
+        {
+          "caller": "Parse",
+          "callee": "Get",
+          "lineNumber": 172
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 172
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 173
+        },
+        {
+          "caller": "Parse",
+          "callee": "task.Tokens.Add",
+          "lineNumber": 174
+        },
+        {
+          "caller": "Parse",
+          "callee": "Number",
+          "lineNumber": 174
+        },
+        {
+          "caller": "Parse",
+          "callee": "Number",
+          "lineNumber": 174
+        },
+        {
+          "caller": "Parse",
+          "callee": "Number",
+          "lineNumber": 174
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 174
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 178
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 178
+        },
+        {
+          "caller": "Parse",
+          "callee": "Number",
+          "lineNumber": 180
+        },
+        {
+          "caller": "Parse",
+          "callee": "Number",
+          "lineNumber": 180
+        },
+        {
+          "caller": "Parse",
+          "callee": "Number",
+          "lineNumber": 180
+        },
+        {
+          "caller": "Parse",
+          "callee": "DateTimeOffset.TryParse",
+          "lineNumber": 181
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 181
+        },
+        {
+          "caller": "Parse",
+          "callee": "current.Tokens.Add",
+          "lineNumber": 182
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 186
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 187
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Get",
+          "lineNumber": 189
+        },
+        {
+          "caller": "Parse",
+          "callee": "string.Join",
+          "lineNumber": 192
+        },
+        {
+          "caller": "Parse",
+          "callee": "content.EnumerateArray().Select(c => Json.Text(c, \"text\")).Where",
+          "lineNumber": 192
+        },
+        {
+          "caller": "Parse",
+          "callee": "content.EnumerateArray().Select",
+          "lineNumber": 192
+        },
+        {
+          "caller": "Parse",
+          "callee": "content.EnumerateArray",
+          "lineNumber": 192
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 192
+        },
+        {
+          "caller": "Parse",
+          "callee": "text.StartsWith",
+          "lineNumber": 193
+        },
+        {
+          "caller": "Parse",
+          "callee": "text.StartsWith",
+          "lineNumber": 193
+        },
+        {
+          "caller": "Parse",
+          "callee": "text.StartsWith",
+          "lineNumber": 193
+        },
+        {
+          "caller": "Parse",
+          "callee": "text.StartsWith",
+          "lineNumber": 193
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 198
+        },
+        {
+          "caller": "Parse",
+          "callee": "Get",
+          "lineNumber": 198
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 200
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 204
+        },
+        {
+          "caller": "Parse",
+          "callee": "current.Steps.Add",
+          "lineNumber": 205
+        },
+        {
+          "caller": "Parse",
+          "callee": "name.EndsWith",
+          "lineNumber": 206
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 206
+        },
+        {
+          "caller": "Parse",
+          "callee": "JsonDocument.Parse",
+          "lineNumber": 208
+        },
+        {
+          "caller": "Parse",
+          "callee": "Json.Text",
+          "lineNumber": 208
+        },
+        {
+          "caller": "Parse",
+          "callee": "current.Steps.Add",
+          "lineNumber": 208
+        },
+        {
+          "caller": "Parse",
+          "callee": "tasks.Values.ToList",
+          "lineNumber": 215
+        },
+        {
+          "caller": "Number",
+          "callee": "Json.Get",
+          "lineNumber": 218
+        },
+        {
+          "caller": "Number",
+          "callee": "n.TryGetInt64",
+          "lineNumber": 218
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 30,
+        "functionCount": 6,
+        "classCount": 5
+      }
+    }
+  ]
+}

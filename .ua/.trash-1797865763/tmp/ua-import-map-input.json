@@ -1,0 +1,230 @@
+{
+  "projectRoot": "C:/Users/F/IdeaProjects/TokenUsageTracker/TokenUsageTracker",
+  "files": [
+    {
+      "path": ".github/workflows/windows.yml",
+      "language": "yaml",
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".omni/project.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".projectmem/PROJECT_MAP.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".projectmem/config.toml",
+      "language": "toml",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".projectmem/plan.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".projectmem/summary.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "AGENTS.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "Build.cmd",
+      "language": "batch",
+      "fileCategory": "script"
+    },
+    {
+      "path": "CLAUDE.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "Launch.cmd",
+      "language": "batch",
+      "fileCategory": "script"
+    },
+    {
+      "path": "NuGet.Config",
+      "language": "config",
+      "fileCategory": "code"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "TODO.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/cloud-environment.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-02-responsive-widget-layout.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "scripts/Build.ps1",
+      "language": "powershell",
+      "fileCategory": "script"
+    },
+    {
+      "path": "scripts/cloud-setup.sh",
+      "language": "shell",
+      "fileCategory": "script"
+    },
+    {
+      "path": "src/TokenUsageTracker/App.xaml",
+      "language": "xaml",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/App.xaml.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/AppData.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/ClaudeUsage.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/CodexClient.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/MainWindow.xaml",
+      "language": "xaml",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/MainWindow.xaml.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/ResumeController.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/TaskHistory.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/TaskbarReading.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "language": "csproj",
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/TokenUsageTracker/TrayBadge.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/UsageColors.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/UsageReader.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/UsageRing.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/WidgetSettings.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/WindowsShell.cs",
+      "language": "csharp",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/TokenUsageTracker/app.manifest",
+      "language": "manifest",
+      "fileCategory": "code"
+    }
+  ]
+}

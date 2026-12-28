@@ -1,0 +1,29 @@
+{
+  "projectRoot": "C:/Users/F/IdeaProjects/TokenUsageTracker/TokenUsageTracker",
+  "batchFiles": [
+    {"path": "src/TokenUsageTracker/App.xaml", "language": "xaml", "sizeLines": 6, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/App.xaml.cs", "language": "csharp", "sizeLines": 46, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/AppData.cs", "language": "csharp", "sizeLines": 34, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/MainWindow.Tasks.cs", "language": "csharp", "sizeLines": 83, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/MainWindow.xaml", "language": "xaml", "sizeLines": 174, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/MainWindow.xaml.cs", "language": "csharp", "sizeLines": 780, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/ResumeController.cs", "language": "csharp", "sizeLines": 356, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/TaskbarReading.cs", "language": "csharp", "sizeLines": 63, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/TokenUsageTracker.csproj", "language": "csproj", "sizeLines": 14, "fileCategory": "config"},
+    {"path": "src/TokenUsageTracker/TrayBadge.cs", "language": "csharp", "sizeLines": 84, "fileCategory": "code"},
+    {"path": "src/TokenUsageTracker/UsageColors.cs", "language": "csharp", "sizeLines": 59, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "src/TokenUsageTracker/App.xaml": [],
+    "src/TokenUsageTracker/App.xaml.cs": [],
+    "src/TokenUsageTracker/AppData.cs": [],
+    "src/TokenUsageTracker/MainWindow.Tasks.cs": [],
+    "src/TokenUsageTracker/MainWindow.xaml": [],
+    "src/TokenUsageTracker/MainWindow.xaml.cs": [],
+    "src/TokenUsageTracker/ResumeController.cs": [],
+    "src/TokenUsageTracker/TaskbarReading.cs": [],
+    "src/TokenUsageTracker/TokenUsageTracker.csproj": [],
+    "src/TokenUsageTracker/TrayBadge.cs": [],
+    "src/TokenUsageTracker/UsageColors.cs": []
+  }
+}

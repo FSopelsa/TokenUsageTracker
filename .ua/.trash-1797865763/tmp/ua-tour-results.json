@@ -1,0 +1,775 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "score": 5,
+      "name": "README.md",
+      "type": "document",
+      "summary": "User-facing guide to the Token Usage Tracker widget: features, download and build-from-source steps, layout and resizing, Codex-plus-Claude mode, taskbar/tray/Start integration, Codex auto-resume (Desktop and CLI targets), task history estimates, Claude Code status-line setup and resume notices, privacy and data locations, and development checks."
+    },
+    {
+      "id": "document:AGENTS.md",
+      "score": 2,
+      "name": "AGENTS.md",
+      "type": "document",
+      "summary": "Agent onboarding guide for the WPF widget: build and test commands (Build.cmd, usage checks, window checks, cross-platform compile check), a file-by-file map of the Codex, Claude Code, UI, and taskbar code, safety rules about credentials and credit spend, the Claude status-line contract, and repo workflow conventions (commit trailers, TODO.md, omni order branches)."
+    },
+    {
+      "id": "file:Build.cmd",
+      "score": 2,
+      "name": "Build.cmd",
+      "type": "file",
+      "summary": "Double-click Windows wrapper that runs scripts/Build.ps1 through PowerShell with ExecutionPolicy Bypass, pauses on failure, and tells the user to open the widget with Launch.cmd."
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "score": 2,
+      "name": "CLAUDE.md",
+      "type": "document",
+      "summary": "Claude Code instruction file that includes AGENTS.md and adds one rule: test the status-line bridge through the usage checks instead of editing the real ~/.claude/settings.json."
+    },
+    {
+      "id": "file:Launch.cmd",
+      "score": 2,
+      "name": "Launch.cmd",
+      "type": "file",
+      "summary": "Windows launcher that builds the widget via scripts/Build.ps1 when dist/TokenUsageTracker.exe is missing, then starts the portable executable."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "fanIn": 15,
+      "name": "MainWindow.xaml.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/UsageReader.cs",
+      "fanIn": 14,
+      "name": "UsageReader.cs"
+    },
+    {
+      "id": "document:README.md",
+      "fanIn": 9,
+      "name": "README.md"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/MainWindow.xaml",
+      "fanIn": 9,
+      "name": "MainWindow.xaml"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "fanIn": 9,
+      "name": "ClaudeTranscripts.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/CodexClient.cs",
+      "fanIn": 9,
+      "name": "CodexClient.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "fanIn": 8,
+      "name": "ClaudeUsage.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "fanIn": 8,
+      "name": "TaskHistory.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/TaskbarReading.cs",
+      "fanIn": 7,
+      "name": "TaskbarReading.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/UsageRing.cs",
+      "fanIn": 7,
+      "name": "UsageRing.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "fanIn": 7,
+      "name": "WidgetSettings.cs"
+    },
+    {
+      "id": "file:scripts/Build.ps1",
+      "fanIn": 7,
+      "name": "Build.ps1"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/ResumeController.cs",
+      "fanIn": 6,
+      "name": "ResumeController.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/TrayBadge.cs",
+      "fanIn": 6,
+      "name": "TrayBadge.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "fanIn": 5,
+      "name": "MainWindow.Tasks.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/UsageColors.cs",
+      "fanIn": 5,
+      "name": "UsageColors.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "fanIn": 5,
+      "name": "WindowsShell.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "fanIn": 5,
+      "name": "ClaudeResumeNotices.cs"
+    },
+    {
+      "id": "pipeline:.github/workflows/windows.yml",
+      "fanIn": 4,
+      "name": "windows.yml"
+    },
+    {
+      "id": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "fanIn": 4,
+      "name": "TokenUsageTracker.csproj"
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "document:AGENTS.md",
+      "fanOut": 21,
+      "name": "AGENTS.md"
+    },
+    {
+      "id": "document:README.md",
+      "fanOut": 16,
+      "name": "README.md"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "fanOut": 15,
+      "name": "MainWindow.xaml.cs"
+    },
+    {
+      "id": "document:.omni/project.md",
+      "fanOut": 15,
+      "name": "project.md"
+    },
+    {
+      "id": "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+      "fanOut": 14,
+      "name": "2026-11-13-codex-and-claude-together-plan.md"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "fanOut": 11,
+      "name": "2026-11-13-codex-and-claude-together-design.md"
+    },
+    {
+      "id": "document:.projectmem/summary.md",
+      "fanOut": 7,
+      "name": "summary.md"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "fanOut": 7,
+      "name": "2026-10-22-live-usage-auto-resume-design.md"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "fanOut": 7,
+      "name": "MainWindow.Tasks.cs"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "fanOut": 6,
+      "name": "2026-12-02-responsive-widget-layout-design.md"
+    },
+    {
+      "id": "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md",
+      "fanOut": 5,
+      "name": "2026-12-02-responsive-widget-layout.md"
+    },
+    {
+      "id": "document:TODO.md",
+      "fanOut": 4,
+      "name": "TODO.md"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "fanOut": 4,
+      "name": "2026-11-03-claude-cache-and-pace-design.md"
+    },
+    {
+      "id": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "fanOut": 4,
+      "name": "TokenUsageTracker.csproj"
+    },
+    {
+      "id": "document:docs/cloud-environment.md",
+      "fanOut": 4,
+      "name": "cloud-environment.md"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "fanOut": 4,
+      "name": "ClaudeResumeNotices.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/App.xaml.cs",
+      "fanOut": 3,
+      "name": "App.xaml.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/MainWindow.xaml",
+      "fanOut": 3,
+      "name": "MainWindow.xaml"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/ResumeController.cs",
+      "fanOut": 3,
+      "name": "ResumeController.cs"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/TrayBadge.cs",
+      "fanOut": 3,
+      "name": "TrayBadge.cs"
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:src/TokenUsageTracker/App.xaml.cs",
+    "order": [
+      "file:src/TokenUsageTracker/App.xaml.cs",
+      "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "file:src/TokenUsageTracker/WindowsShell.cs",
+      "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "file:src/TokenUsageTracker/CodexClient.cs",
+      "file:src/TokenUsageTracker/UsageReader.cs",
+      "file:src/TokenUsageTracker/MainWindow.xaml",
+      "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "file:src/TokenUsageTracker/TaskHistory.cs",
+      "file:src/TokenUsageTracker/UsageRing.cs",
+      "file:src/TokenUsageTracker/ResumeController.cs",
+      "file:src/TokenUsageTracker/TaskbarReading.cs",
+      "file:src/TokenUsageTracker/TrayBadge.cs",
+      "file:src/TokenUsageTracker/UsageColors.cs",
+      "file:src/TokenUsageTracker/AppData.cs"
+    ],
+    "depthMap": {
+      "file:src/TokenUsageTracker/App.xaml.cs": 0,
+      "file:src/TokenUsageTracker/ClaudeUsage.cs": 1,
+      "file:src/TokenUsageTracker/WindowsShell.cs": 1,
+      "file:src/TokenUsageTracker/MainWindow.xaml.cs": 1,
+      "file:src/TokenUsageTracker/CodexClient.cs": 2,
+      "file:src/TokenUsageTracker/UsageReader.cs": 2,
+      "file:src/TokenUsageTracker/MainWindow.xaml": 2,
+      "file:src/TokenUsageTracker/MainWindow.Tasks.cs": 2,
+      "file:src/TokenUsageTracker/WidgetSettings.cs": 2,
+      "file:src/TokenUsageTracker/ClaudeResumeNotices.cs": 2,
+      "file:src/TokenUsageTracker/ClaudeTranscripts.cs": 2,
+      "file:src/TokenUsageTracker/TaskHistory.cs": 2,
+      "file:src/TokenUsageTracker/UsageRing.cs": 2,
+      "file:src/TokenUsageTracker/ResumeController.cs": 2,
+      "file:src/TokenUsageTracker/TaskbarReading.cs": 2,
+      "file:src/TokenUsageTracker/TrayBadge.cs": 2,
+      "file:src/TokenUsageTracker/UsageColors.cs": 2,
+      "file:src/TokenUsageTracker/AppData.cs": 3
+    },
+    "byDepth": {
+      "0": [
+        "file:src/TokenUsageTracker/App.xaml.cs"
+      ],
+      "1": [
+        "file:src/TokenUsageTracker/ClaudeUsage.cs",
+        "file:src/TokenUsageTracker/WindowsShell.cs",
+        "file:src/TokenUsageTracker/MainWindow.xaml.cs"
+      ],
+      "2": [
+        "file:src/TokenUsageTracker/CodexClient.cs",
+        "file:src/TokenUsageTracker/UsageReader.cs",
+        "file:src/TokenUsageTracker/MainWindow.xaml",
+        "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+        "file:src/TokenUsageTracker/WidgetSettings.cs",
+        "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+        "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+        "file:src/TokenUsageTracker/TaskHistory.cs",
+        "file:src/TokenUsageTracker/UsageRing.cs",
+        "file:src/TokenUsageTracker/ResumeController.cs",
+        "file:src/TokenUsageTracker/TaskbarReading.cs",
+        "file:src/TokenUsageTracker/TrayBadge.cs",
+        "file:src/TokenUsageTracker/UsageColors.cs"
+      ],
+      "3": [
+        "file:src/TokenUsageTracker/AppData.cs"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:.projectmem/PROJECT_MAP.md",
+        "name": "PROJECT_MAP.md",
+        "type": "document",
+        "summary": "Auto-generated projectmem project map (from `pjm init`) giving a one-line purpose, the detected GitHub Actions stack, and the top-level docs/scripts/src/tests layout; it still describes the app as a Codex-only widget and is flagged as stale."
+      },
+      {
+        "id": "document:.projectmem/plan.md",
+        "name": "plan.md",
+        "type": "document",
+        "summary": "Empty projectmem intent template with Ideas, Active plans, Next, Someday/maybe, and Shipped sections, explaining that it records planned work while events.jsonl and summary.md record what happened."
+      },
+      {
+        "id": "document:.projectmem/summary.md",
+        "name": "summary.md",
+        "type": "document",
+        "summary": "Generated projectmem summary (last updated 2026-12-02) listing two fixed UI issues in MainWindow.xaml.cs, the responsive Both-mode resizing decision, recent notes, and key files such as MainWindow.xaml, UsageRing.cs, and the responsive-layout plan."
+      },
+      {
+        "id": "document:AGENTS.md",
+        "name": "AGENTS.md",
+        "type": "document",
+        "summary": "Agent onboarding guide for the WPF widget: build and test commands (Build.cmd, usage checks, window checks, cross-platform compile check), a file-by-file map of the Codex, Claude Code, UI, and taskbar code, safety rules about credentials and credit spend, the Claude status-line contract, and repo workflow conventions (commit trailers, TODO.md, omni order branches)."
+      },
+      {
+        "id": "document:CLAUDE.md",
+        "name": "CLAUDE.md",
+        "type": "document",
+        "summary": "Claude Code instruction file that includes AGENTS.md and adds one rule: test the status-line bridge through the usage checks instead of editing the real ~/.claude/settings.json."
+      },
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "User-facing guide to the Token Usage Tracker widget: features, download and build-from-source steps, layout and resizing, Codex-plus-Claude mode, taskbar/tray/Start integration, Codex auto-resume (Desktop and CLI targets), task history estimates, Claude Code status-line setup and resume notices, privacy and data locations, and development checks."
+      },
+      {
+        "id": "document:TODO.md",
+        "name": "TODO.md",
+        "type": "document",
+        "summary": "Shared to-do list for agents: confirm Claude Code's usage-limit error wording, decide whether the pace forecast should use recent pace, run live Codex checks on the owner's PC, and refresh the stale projectmem map; several lines are duplicated with stray `+- [ ]` markers and the heading sits at the end."
+      },
+      {
+        "id": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+        "name": "2026-10-22-live-usage-auto-resume-design.md",
+        "type": "document",
+        "summary": "Design spec for live Codex usage via the app-server `account/rateLimits/read` call and opt-in auto-resume of chats interrupted by `usage_limit_exceeded`, covering header controls, eligibility rules, the six-step recovery flow, Desktop vs CLI targets, crash-safe persistence, and the planned per-file changes and checks."
+      },
+      {
+        "id": "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+        "name": "2026-11-03-claude-cache-and-pace-design.md",
+        "type": "document",
+        "summary": "Design spec evaluating three ideas and adopting a Claude prompt-cache countdown, a monotonic merge of Claude status-line snapshots that stops new sessions from blanking the widget, and a stateless pace forecast (`RunsOutAt`), with a per-file change table and usage-check cases."
+      },
+      {
+        "id": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+        "name": "2026-11-13-codex-and-claude-together-design.md",
+        "type": "document",
+        "summary": "Design spec for the Both provider mode showing Codex and Claude Code in one widget: per-tool palettes, independent parallel reads, dual tray icons and lowest-tool taskbar reading, Claude task lists from transcripts, and Claude resume notifications, with goals, anti-goals, rejected layouts, and a test plan."
+      },
+      {
+        "id": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+        "name": "2026-12-02-responsive-widget-layout-design.md",
+        "type": "document",
+        "summary": "Short design spec (implemented in commit 1305f48) for resizing the widget from either Full or Compact view: side-by-side providers when wide, stacked when narrow, and percentage rings with accessible tooltips at the smallest sizes, plus layout verification checks."
+      },
+      {
+        "id": "document:.omni/project.md",
+        "name": "project.md",
+        "type": "document",
+        "summary": "Project profile card with front-matter title and status, a product summary, unique selling points, links to the README, AGENTS.md and design specs, and a key-files map pointing readers to MainWindow.xaml.cs as the starting point."
+      },
+      {
+        "id": "document:.projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+        "name": "0001-responsive-both-view-can-clip-stacked-bars-near.md",
+        "type": "document",
+        "summary": "Project-memory issue record (#0001) logging that the responsive Both view could clip stacked bars near 190 x 150, the attempt that reserved height for two-line metric headings, and the fix that picks rings below 170 px and shows the footer at 210 px or above."
+      },
+      {
+        "id": "document:.projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md",
+        "name": "0002-ring-details-reuse-one-decimal-bar-text-causing.md",
+        "type": "document",
+        "summary": "Project-memory issue record (#0002) logging that ring tooltips and accessibility text reused one-decimal bar text so 99.96 percent showed as 100 percent, and the fix that formats the underlying remaining percentage independently."
+      },
+      {
+        "id": "document:docs/cloud-environment.md",
+        "name": "cloud-environment.md",
+        "type": "document",
+        "summary": "Guide to configuring a Claude Code cloud environment for the repo: paste scripts/cloud-setup.sh as the setup script, use Trusted network access, add no secrets, set .NET telemetry variables, and run the usage checks and a Windows-targeted WindowChecks build on Linux."
+      },
+      {
+        "id": "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+        "name": "2026-11-13-codex-and-claude-together-plan.md",
+        "type": "document",
+        "summary": "19-task implementation plan for showing Codex and Claude Code together in a Both view, with full draft code for settings, colour palettes, taskbar and tray badges, Claude transcript reading, resume notices, task lists, window layout, usage and window checks, README and AGENTS.md updates, CI and merge."
+      },
+      {
+        "id": "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md",
+        "name": "2026-12-02-responsive-widget-layout.md",
+        "type": "document",
+        "summary": "Two-task implementation plan for the responsive widget layout: reflow Codex and Claude provider groups into a shared grid that stacks when narrow, then add UsageRing percentage rings and lower minimum sizes to 128 x 92 (Both) and 128 x 60 (single provider), with WindowChecks assertions."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "pipeline:.github/workflows/windows.yml",
+        "name": "windows.yml",
+        "type": "pipeline",
+        "summary": "GitHub Actions workflow that runs on every push, pull request, or manual dispatch: it installs the .NET 10 SDK on windows-latest, runs scripts/Build.ps1 (checks plus portable publish), and uploads dist/TokenUsageTracker.exe as the TokenUsageTracker-win-x64 artifact."
+      }
+    ],
+    "data": [],
+    "config": [
+      {
+        "id": "config:.projectmem/config.toml",
+        "name": "config.toml",
+        "type": "config",
+        "summary": "Two-key projectmem configuration setting a 30-day recent-events window for the generated summary and an empty project description."
+      },
+      {
+        "id": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+        "name": "TokenUsageTracker.csproj",
+        "type": "config",
+        "summary": "SDK-style project file that builds the TokenUsageTracker WinExe for net10.0-windows with WPF and Windows Forms enabled, nullable reference types on, implicit usings off, plus an app manifest and icon."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "nodes": [
+        "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+        "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md",
+        "file:src/TokenUsageTracker/MainWindow.xaml",
+        "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+        "file:src/TokenUsageTracker/UsageRing.cs"
+      ],
+      "edgeCount": 12
+    },
+    {
+      "nodes": [
+        "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+        "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+        "document:AGENTS.md",
+        "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+        "file:src/TokenUsageTracker/MainWindow.xaml"
+      ],
+      "edgeCount": 12
+    },
+    {
+      "nodes": [
+        "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+        "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+        "document:README.md",
+        "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+        "file:src/TokenUsageTracker/MainWindow.xaml"
+      ],
+      "edgeCount": 10
+    },
+    {
+      "nodes": [
+        "file:src/TokenUsageTracker/MainWindow.xaml",
+        "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+        "document:.projectmem/summary.md",
+        "document:AGENTS.md",
+        "document:README.md"
+      ],
+      "edgeCount": 9
+    },
+    {
+      "nodes": [
+        "file:src/TokenUsageTracker/ResumeController.cs",
+        "file:src/TokenUsageTracker/CodexClient.cs",
+        "document:AGENTS.md",
+        "document:README.md",
+        "document:TODO.md"
+      ],
+      "edgeCount": 9
+    },
+    {
+      "nodes": [
+        "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+        "file:src/TokenUsageTracker/MainWindow.xaml",
+        "document:AGENTS.md",
+        "document:README.md",
+        "document:TODO.md"
+      ],
+      "edgeCount": 8
+    }
+  ],
+  "layers": {
+    "count": 7,
+    "list": [
+      {
+        "id": "layer:ui",
+        "name": "Widget UI",
+        "description": "WPF application shell and widget presentation: App startup, the MainWindow XAML and partials that poll usage and render cells and task menus, the UsageRing gauge, GDI+ tray and taskbar badges, the usage colour palette, and the TaskbarReading level mapping."
+      },
+      {
+        "id": "layer:provider-data",
+        "name": "Provider Data Readers",
+        "description": "Reads plan usage and task history from Codex session JSONL logs, the Codex app-server JSON-RPC rate-limit call, and the Claude Code status-line bridge and transcripts, and defines the shared usage snapshot records."
+      },
+      {
+        "id": "layer:auto-resume",
+        "name": "Auto-Resume",
+        "description": "Opt-in resumption of work interrupted by usage limits: a persisted Codex resume queue that continues failed turns once live usage allows, and Claude Code interruption notices."
+      },
+      {
+        "id": "layer:platform",
+        "name": "Platform and Settings",
+        "description": "Windows-side foundations for the portable widget: the LocalAppData storage folder with legacy migration, persisted widget settings, Start menu and sign-in shell integration, and the DPI-aware asInvoker app manifest."
+      },
+      {
+        "id": "layer:build-ci",
+        "name": "Build and CI",
+        "description": "Builds and ships the self-contained executable: the net10.0-windows project file, nuget.org-only package config, Build.cmd and Launch.cmd wrappers, the Build.ps1 check-and-publish script, the cloud SDK setup script, and the GitHub Actions Windows workflow."
+      },
+      {
+        "id": "layer:documentation",
+        "name": "Documentation",
+        "description": "User guide, agent instructions, project profile, cloud environment guide, backlog, and the dated superpowers design specs and implementation plans for live usage, auto-resume, Both mode and the responsive layout."
+      },
+      {
+        "id": "layer:project-memory",
+        "name": "Project Memory",
+        "description": "Agent-maintained projectmem state: its config, the generated project map and summary, the plan template, and logged issue records for fixed layout and accessibility bugs."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "pipeline:.github/workflows/windows.yml": {
+      "name": "windows.yml",
+      "type": "pipeline",
+      "summary": "GitHub Actions workflow that runs on every push, pull request, or manual dispatch: it installs the .NET 10 SDK on windows-latest, runs scripts/Build.ps1 (checks plus portable publish), and uploads dist/TokenUsageTracker.exe as the TokenUsageTracker-win-x64 artifact."
+    },
+    "document:.projectmem/PROJECT_MAP.md": {
+      "name": "PROJECT_MAP.md",
+      "type": "document",
+      "summary": "Auto-generated projectmem project map (from `pjm init`) giving a one-line purpose, the detected GitHub Actions stack, and the top-level docs/scripts/src/tests layout; it still describes the app as a Codex-only widget and is flagged as stale."
+    },
+    "config:.projectmem/config.toml": {
+      "name": "config.toml",
+      "type": "config",
+      "summary": "Two-key projectmem configuration setting a 30-day recent-events window for the generated summary and an empty project description."
+    },
+    "document:.projectmem/plan.md": {
+      "name": "plan.md",
+      "type": "document",
+      "summary": "Empty projectmem intent template with Ideas, Active plans, Next, Someday/maybe, and Shipped sections, explaining that it records planned work while events.jsonl and summary.md record what happened."
+    },
+    "document:.projectmem/summary.md": {
+      "name": "summary.md",
+      "type": "document",
+      "summary": "Generated projectmem summary (last updated 2026-12-02) listing two fixed UI issues in MainWindow.xaml.cs, the responsive Both-mode resizing decision, recent notes, and key files such as MainWindow.xaml, UsageRing.cs, and the responsive-layout plan."
+    },
+    "document:AGENTS.md": {
+      "name": "AGENTS.md",
+      "type": "document",
+      "summary": "Agent onboarding guide for the WPF widget: build and test commands (Build.cmd, usage checks, window checks, cross-platform compile check), a file-by-file map of the Codex, Claude Code, UI, and taskbar code, safety rules about credentials and credit spend, the Claude status-line contract, and repo workflow conventions (commit trailers, TODO.md, omni order branches)."
+    },
+    "file:Build.cmd": {
+      "name": "Build.cmd",
+      "type": "file",
+      "summary": "Double-click Windows wrapper that runs scripts/Build.ps1 through PowerShell with ExecutionPolicy Bypass, pauses on failure, and tells the user to open the widget with Launch.cmd."
+    },
+    "document:CLAUDE.md": {
+      "name": "CLAUDE.md",
+      "type": "document",
+      "summary": "Claude Code instruction file that includes AGENTS.md and adds one rule: test the status-line bridge through the usage checks instead of editing the real ~/.claude/settings.json."
+    },
+    "file:Launch.cmd": {
+      "name": "Launch.cmd",
+      "type": "file",
+      "summary": "Windows launcher that builds the widget via scripts/Build.ps1 when dist/TokenUsageTracker.exe is missing, then starts the portable executable."
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "User-facing guide to the Token Usage Tracker widget: features, download and build-from-source steps, layout and resizing, Codex-plus-Claude mode, taskbar/tray/Start integration, Codex auto-resume (Desktop and CLI targets), task history estimates, Claude Code status-line setup and resume notices, privacy and data locations, and development checks."
+    },
+    "document:TODO.md": {
+      "name": "TODO.md",
+      "type": "document",
+      "summary": "Shared to-do list for agents: confirm Claude Code's usage-limit error wording, decide whether the pace forecast should use recent pace, run live Codex checks on the owner's PC, and refresh the stale projectmem map; several lines are duplicated with stray `+- [ ]` markers and the heading sits at the end."
+    },
+    "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md": {
+      "name": "2026-10-22-live-usage-auto-resume-design.md",
+      "type": "document",
+      "summary": "Design spec for live Codex usage via the app-server `account/rateLimits/read` call and opt-in auto-resume of chats interrupted by `usage_limit_exceeded`, covering header controls, eligibility rules, the six-step recovery flow, Desktop vs CLI targets, crash-safe persistence, and the planned per-file changes and checks."
+    },
+    "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md": {
+      "name": "2026-11-03-claude-cache-and-pace-design.md",
+      "type": "document",
+      "summary": "Design spec evaluating three ideas and adopting a Claude prompt-cache countdown, a monotonic merge of Claude status-line snapshots that stops new sessions from blanking the widget, and a stateless pace forecast (`RunsOutAt`), with a per-file change table and usage-check cases."
+    },
+    "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md": {
+      "name": "2026-11-13-codex-and-claude-together-design.md",
+      "type": "document",
+      "summary": "Design spec for the Both provider mode showing Codex and Claude Code in one widget: per-tool palettes, independent parallel reads, dual tray icons and lowest-tool taskbar reading, Claude task lists from transcripts, and Claude resume notifications, with goals, anti-goals, rejected layouts, and a test plan."
+    },
+    "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md": {
+      "name": "2026-12-02-responsive-widget-layout-design.md",
+      "type": "document",
+      "summary": "Short design spec (implemented in commit 1305f48) for resizing the widget from either Full or Compact view: side-by-side providers when wide, stacked when narrow, and percentage rings with accessible tooltips at the smallest sizes, plus layout verification checks."
+    },
+    "file:src/TokenUsageTracker/App.xaml": {
+      "name": "App.xaml",
+      "type": "file",
+      "summary": "WPF application definition that binds to the App code-behind class and shuts the process down when the main window closes; its generated partial supplies the program entry point."
+    },
+    "file:src/TokenUsageTracker/App.xaml.cs": {
+      "name": "App.xaml.cs",
+      "type": "file",
+      "summary": "Application startup logic: runs the headless Claude Code status-line bridge when launched with --claude-statusline, otherwise enforces a single instance and shows the MainWindow widget."
+    },
+    "file:src/TokenUsageTracker/AppData.cs": {
+      "name": "AppData.cs",
+      "type": "file",
+      "summary": "Resolves the per-user LocalAppData storage folder for settings and auto-resume state, with a one-time migration from the legacy CodexUsageWidget folder name."
+    },
+    "file:src/TokenUsageTracker/MainWindow.Tasks.cs": {
+      "name": "MainWindow.Tasks.cs",
+      "type": "file",
+      "summary": "MainWindow partial that builds the 5-hour and weekly task-history menus, ranking Codex and Claude Code tasks by token cost and opening a per-task detail window."
+    },
+    "file:src/TokenUsageTracker/MainWindow.xaml": {
+      "name": "MainWindow.xaml",
+      "type": "file",
+      "summary": "Layout of the borderless, transparent usage widget: header with mode, pin, options and auto-resume controls, Codex and Claude usage cells with bars and UsageRing gauges, task-list buttons, footer and resize grip."
+    },
+    "file:src/TokenUsageTracker/MainWindow.xaml.cs": {
+      "name": "MainWindow.xaml.cs",
+      "type": "file",
+      "summary": "Main widget code-behind: polls Codex live usage and Claude Code snapshots every 15 seconds, renders usage cells, taskbar progress and tray badges, drives auto-resume and Claude resume notices, and hosts the options menu and responsive layout."
+    },
+    "file:src/TokenUsageTracker/ResumeController.cs": {
+      "name": "ResumeController.cs",
+      "type": "file",
+      "summary": "Codex auto-resume engine: scans Codex session JSONL files for turns failed by usage limits, persists a resume queue, and once live usage allows, continues each chat via the Desktop app socket or a Codex CLI process."
+    },
+    "file:src/TokenUsageTracker/TaskbarReading.cs": {
+      "name": "TaskbarReading.cs",
+      "type": "file",
+      "summary": "Defines the UsageLevel enum and the TaskbarReading record that turns a usage snapshot into the level, fraction and badge text shown on the taskbar button and tray icon."
+    },
+    "config:src/TokenUsageTracker/TokenUsageTracker.csproj": {
+      "name": "TokenUsageTracker.csproj",
+      "type": "config",
+      "summary": "SDK-style project file that builds the TokenUsageTracker WinExe for net10.0-windows with WPF and Windows Forms enabled, nullable reference types on, implicit usings off, plus an app manifest and icon."
+    },
+    "file:src/TokenUsageTracker/TrayBadge.cs": {
+      "name": "TrayBadge.cs",
+      "type": "file",
+      "summary": "Renders the remaining-percentage number as a small GDI+ icon used for the notification-area icon and the taskbar overlay."
+    },
+    "file:src/TokenUsageTracker/UsageColors.cs": {
+      "name": "UsageColors.cs",
+      "type": "file",
+      "summary": "Central colour palette for usage percentages, bars and tray badges, with Claude-specific shades in Both mode and a WCAG contrast-ratio helper."
+    },
+    "file:src/TokenUsageTracker/UsageReader.cs": {
+      "name": "UsageReader.cs",
+      "type": "file",
+      "summary": "Reads Codex plan usage from the newest rate_limits event in the session JSONL logs and defines the usage data records (windows, prompt cache, snapshot, result) shared across the widget. Caches per-file readings by length and timestamp so each poll only re-parses changed logs."
+    },
+    "file:src/TokenUsageTracker/UsageRing.cs": {
+      "name": "UsageRing.cs",
+      "type": "file",
+      "summary": "Custom WPF FrameworkElement that draws a circular usage gauge: a track ring, a clockwise arc for remaining percent, and the number in the center, with keyboard focus outline and screen-reader text."
+    },
+    "file:src/TokenUsageTracker/WidgetSettings.cs": {
+      "name": "WidgetSettings.cs",
+      "type": "file",
+      "summary": "Persistent widget settings (position, topmost, compact mode, provider Codex/Claude/Both, per-layout window sizes, auto-resume options, Codex data folder) stored as JSON in the app data folder."
+    },
+    "file:src/TokenUsageTracker/WindowsShell.cs": {
+      "name": "WindowsShell.cs",
+      "type": "file",
+      "summary": "Windows shell integration for the portable widget: creates or removes a Start menu shortcut, toggles start-at-sign-in through the HKCU Run registry key, and exposes user32 P/Invokes (AllowSetForegroundWindow, DestroyIcon)."
+    },
+    "file:src/TokenUsageTracker/app.manifest": {
+      "name": "app.manifest",
+      "type": "file",
+      "summary": "Win32 application manifest for the TokenUsageTracker executable: runs asInvoker without elevation and declares PerMonitorV2 DPI awareness."
+    },
+    "document:.omni/project.md": {
+      "name": "project.md",
+      "type": "document",
+      "summary": "Project profile card with front-matter title and status, a product summary, unique selling points, links to the README, AGENTS.md and design specs, and a key-files map pointing readers to MainWindow.xaml.cs as the starting point."
+    },
+    "document:.projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md": {
+      "name": "0001-responsive-both-view-can-clip-stacked-bars-near.md",
+      "type": "document",
+      "summary": "Project-memory issue record (#0001) logging that the responsive Both view could clip stacked bars near 190 x 150, the attempt that reserved height for two-line metric headings, and the fix that picks rings below 170 px and shows the footer at 210 px or above."
+    },
+    "document:.projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md": {
+      "name": "0002-ring-details-reuse-one-decimal-bar-text-causing.md",
+      "type": "document",
+      "summary": "Project-memory issue record (#0002) logging that ring tooltips and accessibility text reused one-decimal bar text so 99.96 percent showed as 100 percent, and the fix that formats the underlying remaining percentage independently."
+    },
+    "file:NuGet.Config": {
+      "name": "NuGet.Config",
+      "type": "file",
+      "summary": "NuGet configuration that clears all inherited package sources and restores only from nuget.org, keeping builds reproducible and cloud network access limited to api.nuget.org."
+    },
+    "document:docs/cloud-environment.md": {
+      "name": "cloud-environment.md",
+      "type": "document",
+      "summary": "Guide to configuring a Claude Code cloud environment for the repo: paste scripts/cloud-setup.sh as the setup script, use Trusted network access, add no secrets, set .NET telemetry variables, and run the usage checks and a Windows-targeted WindowChecks build on Linux."
+    },
+    "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md": {
+      "name": "2026-11-13-codex-and-claude-together-plan.md",
+      "type": "document",
+      "summary": "19-task implementation plan for showing Codex and Claude Code together in a Both view, with full draft code for settings, colour palettes, taskbar and tray badges, Claude transcript reading, resume notices, task lists, window layout, usage and window checks, README and AGENTS.md updates, CI and merge."
+    },
+    "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md": {
+      "name": "2026-12-02-responsive-widget-layout.md",
+      "type": "document",
+      "summary": "Two-task implementation plan for the responsive widget layout: reflow Codex and Claude provider groups into a shared grid that stacks when narrow, then add UsageRing percentage rings and lower minimum sizes to 128 x 92 (Both) and 128 x 60 (single provider), with WindowChecks assertions."
+    },
+    "file:scripts/Build.ps1": {
+      "name": "Build.ps1",
+      "type": "file",
+      "summary": "Build script that checks for the .NET SDK and a running widget, runs the UsageChecks and WindowChecks suites, then publishes TokenUsageTracker as a self-contained single-file executable for win-x64 or win-arm64 into dist/."
+    },
+    "file:scripts/cloud-setup.sh": {
+      "name": "cloud-setup.sh",
+      "type": "file",
+      "summary": "Bash setup script for the Claude cloud environment that installs dotnet-sdk-10.0 from Ubuntu's signed archive only when no 10.x SDK is present, with .NET telemetry and logo opt-outs set."
+    },
+    "file:src/TokenUsageTracker/ClaudeResumeNotices.cs": {
+      "name": "ClaudeResumeNotices.cs",
+      "type": "file",
+      "summary": "Decides when a Claude Code session interrupted by a usage limit can safely continue, tracks which interruptions were announced or dismissed in a persisted JSON state file, and builds the 'claude --resume' PowerShell command and notice text. It only notifies and never runs Claude Code itself."
+    },
+    "file:src/TokenUsageTracker/ClaudeTranscripts.cs": {
+      "name": "ClaudeTranscripts.cs",
+      "type": "file",
+      "summary": "Reads local Claude Code JSONL transcripts under <config>/projects to build the ranked Claude task list and to detect sessions whose last reply was a usage-limit error. Caches parsed transcripts by file size and timestamp and links subagent tasks to their parent prompts."
+    },
+    "file:src/TokenUsageTracker/ClaudeUsage.cs": {
+      "name": "ClaudeUsage.cs",
+      "type": "file",
+      "summary": "Claude Code status-line bridge: parses status-line JSON for 5-hour and weekly rate-limit windows, merges it with the last saved reading under a file lock, and persists only allowances to usage-widget/usage.json. Also installs and inspects the widget's statusLine entry in the user's Claude settings.json."
+    },
+    "file:src/TokenUsageTracker/CodexClient.cs": {
+      "name": "CodexClient.cs",
+      "type": "file",
+      "summary": "JSON-RPC client that launches or proxies to the local Codex app-server over stdio, reads account and rate-limit data into a LiveUsage snapshot, and safely queues a resume message into an idle Codex Desktop chat after a usage-limit failure. Also hosts the internal Json helper class shared by every parser in the project."
+    },
+    "file:src/TokenUsageTracker/TaskHistory.cs": {
+      "name": "TaskHistory.cs",
+      "type": "file",
+      "summary": "Parses local Codex session JSONL logs into per-turn UsageTask records and ranks tasks by token consumption within the current quota window, estimating each task's share of reported percentage points. Defines the task, token and ranking data model that the Claude transcript reader reuses."
+    }
+  },
+  "totalNodes": 45,
+  "totalEdges": 188
+}

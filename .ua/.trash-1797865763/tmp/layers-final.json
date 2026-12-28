@@ -1,0 +1,96 @@
+[
+  {
+    "id": "layer:ui",
+    "name": "Widget UI",
+    "description": "WPF application shell and widget presentation: App startup, the MainWindow XAML and partials that poll usage and render cells and task menus, the UsageRing gauge, GDI+ tray and taskbar badges, the usage colour palette, and the TaskbarReading level mapping.",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/App.xaml",
+      "file:src/TokenUsageTracker/App.xaml.cs",
+      "file:src/TokenUsageTracker/MainWindow.xaml",
+      "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "file:src/TokenUsageTracker/UsageRing.cs",
+      "file:src/TokenUsageTracker/TrayBadge.cs",
+      "file:src/TokenUsageTracker/UsageColors.cs",
+      "file:src/TokenUsageTracker/TaskbarReading.cs"
+    ]
+  },
+  {
+    "id": "layer:provider-data",
+    "name": "Provider Data Readers",
+    "description": "Reads plan usage and task history from Codex session JSONL logs, the Codex app-server JSON-RPC rate-limit call, and the Claude Code status-line bridge and transcripts, and defines the shared usage snapshot records.",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/UsageReader.cs",
+      "file:src/TokenUsageTracker/CodexClient.cs",
+      "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "file:src/TokenUsageTracker/TaskHistory.cs"
+    ]
+  },
+  {
+    "id": "layer:auto-resume",
+    "name": "Auto-Resume",
+    "description": "Opt-in resumption of work interrupted by usage limits: a persisted Codex resume queue that continues failed turns once live usage allows, and Claude Code interruption notices.",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/ResumeController.cs",
+      "file:src/TokenUsageTracker/ClaudeResumeNotices.cs"
+    ]
+  },
+  {
+    "id": "layer:platform",
+    "name": "Platform and Settings",
+    "description": "Windows-side foundations for the portable widget: the LocalAppData storage folder with legacy migration, persisted widget settings, Start menu and sign-in shell integration, and the DPI-aware asInvoker app manifest.",
+    "nodeIds": [
+      "file:src/TokenUsageTracker/AppData.cs",
+      "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "file:src/TokenUsageTracker/WindowsShell.cs",
+      "file:src/TokenUsageTracker/app.manifest"
+    ]
+  },
+  {
+    "id": "layer:build-ci",
+    "name": "Build and CI",
+    "description": "Builds and ships the self-contained executable: the net10.0-windows project file, nuget.org-only package config, Build.cmd and Launch.cmd wrappers, the Build.ps1 check-and-publish script, the cloud SDK setup script, and the GitHub Actions Windows workflow.",
+    "nodeIds": [
+      "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "file:NuGet.Config",
+      "file:Build.cmd",
+      "file:Launch.cmd",
+      "file:scripts/Build.ps1",
+      "file:scripts/cloud-setup.sh",
+      "pipeline:.github/workflows/windows.yml"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation",
+    "description": "User guide, agent instructions, project profile, cloud environment guide, backlog, and the dated superpowers design specs and implementation plans for live usage, auto-resume, Both mode and the responsive layout.",
+    "nodeIds": [
+      "document:README.md",
+      "document:AGENTS.md",
+      "document:CLAUDE.md",
+      "document:TODO.md",
+      "document:.omni/project.md",
+      "document:docs/cloud-environment.md",
+      "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+      "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md"
+    ]
+  },
+  {
+    "id": "layer:project-memory",
+    "name": "Project Memory",
+    "description": "Agent-maintained projectmem state: its config, the generated project map and summary, the plan template, and logged issue records for fixed layout and accessibility bugs.",
+    "nodeIds": [
+      "document:.projectmem/PROJECT_MAP.md",
+      "config:.projectmem/config.toml",
+      "document:.projectmem/plan.md",
+      "document:.projectmem/summary.md",
+      "document:.projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+      "document:.projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md"
+    ]
+  }
+]

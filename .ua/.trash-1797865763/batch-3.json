@@ -1,0 +1,406 @@
+{
+  "nodes": [
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "Agent onboarding guide for the WPF widget: build and test commands (Build.cmd, usage checks, window checks, cross-platform compile check), a file-by-file map of the Codex, Claude Code, UI, and taskbar code, safety rules about credentials and credit spend, the Claude status-line contract, and repo workflow conventions (commit trailers, TODO.md, omni order branches).",
+      "tags": [
+        "documentation",
+        "agent-instructions",
+        "architecture-map",
+        "development",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Build.cmd",
+      "type": "file",
+      "name": "Build.cmd",
+      "filePath": "Build.cmd",
+      "summary": "Double-click Windows wrapper that runs scripts/Build.ps1 through PowerShell with ExecutionPolicy Bypass, pauses on failure, and tells the user to open the widget with Launch.cmd.",
+      "tags": [
+        "build-system",
+        "script",
+        "windows",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "Claude Code instruction file that includes AGENTS.md and adds one rule: test the status-line bridge through the usage checks instead of editing the real ~/.claude/settings.json.",
+      "tags": [
+        "documentation",
+        "agent-instructions",
+        "claude-code"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Launch.cmd",
+      "type": "file",
+      "name": "Launch.cmd",
+      "filePath": "Launch.cmd",
+      "summary": "Windows launcher that builds the widget via scripts/Build.ps1 when dist/TokenUsageTracker.exe is missing, then starts the portable executable.",
+      "tags": [
+        "entry-point",
+        "script",
+        "windows",
+        "launcher"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "User-facing guide to the Token Usage Tracker widget: features, download and build-from-source steps, layout and resizing, Codex-plus-Claude mode, taskbar/tray/Start integration, Codex auto-resume (Desktop and CLI targets), task history estimates, Claude Code status-line setup and resume notices, privacy and data locations, and development checks.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "user-guide",
+        "privacy",
+        "setup"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:TODO.md",
+      "type": "document",
+      "name": "TODO.md",
+      "filePath": "TODO.md",
+      "summary": "Shared to-do list for agents: confirm Claude Code's usage-limit error wording, decide whether the pace forecast should use recent pace, run live Codex checks on the owner's PC, and refresh the stale projectmem map; several lines are duplicated with stray `+- [ ]` markers and the heading sits at the end.",
+      "tags": [
+        "documentation",
+        "todo",
+        "planning",
+        "backlog"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:Build.cmd",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:scripts/Build.ps1",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/CodexClient.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/ResumeController.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/UsageColors.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/TaskbarReading.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/TrayBadge.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:TODO.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:.projectmem/PROJECT_MAP.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:Build.cmd",
+      "target": "file:scripts/Build.ps1",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:AGENTS.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:Launch.cmd",
+      "target": "file:scripts/Build.ps1",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:Launch.cmd",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:Build.cmd",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:scripts/Build.ps1",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "pipeline:.github/workflows/windows.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/CodexClient.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/ResumeController.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/TaskbarReading.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/TrayBadge.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/TokenUsageTracker/UsageRing.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/cloud-environment.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:TODO.md",
+      "target": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:TODO.md",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:TODO.md",
+      "target": "document:.projectmem/PROJECT_MAP.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:TODO.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

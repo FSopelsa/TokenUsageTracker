@@ -1,0 +1,166 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": ".projectmem/PROJECT_MAP.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 19,
+      "nonEmptyLines": 14,
+      "sections": [
+        {
+          "heading": "Project Map - TokenUsageTracker",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Project purpose",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Stack",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Structure",
+          "level": 2,
+          "line": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 4
+      }
+    },
+    {
+      "path": ".projectmem/config.toml",
+      "language": "toml",
+      "fileCategory": "config",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    },
+    {
+      "path": ".projectmem/plan.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 22,
+      "nonEmptyLines": 16,
+      "sections": [
+        {
+          "heading": "TokenUsageTracker — plan",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Ideas",
+          "level": 2,
+          "line": 10
+        },
+        {
+          "heading": "Active plans",
+          "level": 2,
+          "line": 13
+        },
+        {
+          "heading": "Next",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "Someday / maybe",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Shipped",
+          "level": 2,
+          "line": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 6
+      }
+    },
+    {
+      "path": ".projectmem/summary.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 29,
+      "nonEmptyLines": 22,
+      "sections": [
+        {
+          "heading": "projectmem - TokenUsageTracker",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "Project purpose",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "Recent issues",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Decisions",
+          "level": 2,
+          "line": 12
+        },
+        {
+          "heading": "Notes",
+          "level": 2,
+          "line": 15
+        },
+        {
+          "heading": "Key files",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "Open questions",
+          "level": 2,
+          "line": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    }
+  ]
+}

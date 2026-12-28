@@ -1,0 +1,895 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/TokenUsageTracker/CodexClient.cs",
+      "type": "file",
+      "name": "CodexClient.cs",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "summary": "JSON-RPC client that launches or proxies to the local Codex app-server over stdio, reads account and rate-limit data into a LiveUsage snapshot, and safely queues a resume message into an idle Codex Desktop chat after a usage-limit failure. Also hosts the internal Json helper class shared by every parser in the project.",
+      "tags": [
+        "api-client",
+        "codex",
+        "json-rpc",
+        "process-management",
+        "auto-resume"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Async request loop over redirected stdio that answers any server-initiated request with JSON-RPC error -32601, and a try/finally compensation step that deletes the queued Desktop message when the turn start is not confirmed."
+    },
+    {
+      "id": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "type": "file",
+      "name": "TaskHistory.cs",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "summary": "Parses local Codex session JSONL logs into per-turn UsageTask records and ranks tasks by token consumption within the current quota window, estimating each task's share of reported percentage points. Defines the task, token and ranking data model that the Claude transcript reader reuses.",
+      "tags": [
+        "data-model",
+        "codex",
+        "task-history",
+        "parser",
+        "ranking"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/CodexClient.cs:LiveUsage",
+      "type": "class",
+      "name": "LiveUsage",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        14,
+        20
+      ],
+      "summary": "Record of a live Codex usage snapshot with a hashed account fingerprint; CanResume allows auto-resume only for a fresh snapshot with room and future resets in every window.",
+      "tags": [
+        "data-model",
+        "record",
+        "auto-resume",
+        "rate-limit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/CodexClient.cs:CodexClient",
+      "type": "class",
+      "name": "CodexClient",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        23,
+        237
+      ],
+      "summary": "Disposable wrapper around a Codex app-server child process that speaks line-delimited JSON-RPC and never approves server requests on the user's behalf.",
+      "tags": [
+        "api-client",
+        "json-rpc",
+        "process-management",
+        "codex"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/CodexClient.cs:Json",
+      "type": "class",
+      "name": "Json",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        239,
+        248
+      ],
+      "summary": "Internal static helper providing null-safe JsonElement property access (Get, Text) and a safe Int32 read, shared by all project parsers.",
+      "tags": [
+        "utility",
+        "json",
+        "helper"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:CanResume",
+      "type": "function",
+      "name": "CanResume",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        16,
+        19
+      ],
+      "summary": "Gates auto-resume: true only when ordinary usage is allowed, the account is known, the snapshot is under 30 seconds old, and every reported window has room and a future reset.",
+      "tags": [
+        "auto-resume",
+        "validation",
+        "rate-limit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:DesktopSocket",
+      "type": "function",
+      "name": "DesktopSocket",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        76,
+        76
+      ],
+      "summary": "Returns the path of the Codex Desktop shared app-server control socket under CODEX_HOME.",
+      "tags": [
+        "utility",
+        "path",
+        "codex"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:Dispose",
+      "type": "function",
+      "name": "Dispose",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        230,
+        236
+      ],
+      "summary": "Kills the Codex child process tree if it is still running, ignoring already-exited and access errors, then disposes the process handle.",
+      "tags": [
+        "cleanup",
+        "process-management",
+        "disposable"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:FindExecutable",
+      "type": "function",
+      "name": "FindExecutable",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        29,
+        52
+      ],
+      "summary": "Locates codex.exe on PATH, in the Codex Desktop LocalAppData folder (newest first), or inside npm's @openai vendor folder, and throws when none is found.",
+      "tags": [
+        "discovery",
+        "file-system",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:StartInfo",
+      "type": "function",
+      "name": "StartInfo",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        54,
+        74
+      ],
+      "summary": "Builds a hidden, fully redirected ProcessStartInfo for Codex with CODEX_HOME set and the machine Git placed first on PATH.",
+      "tags": [
+        "process-management",
+        "configuration",
+        "factory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:ConnectAsync",
+      "type": "function",
+      "name": "ConnectAsync",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        78,
+        85
+      ],
+      "summary": "Starts Codex as a proxy to the Desktop control socket or as a standalone app-server with plugins disabled, then connects to it.",
+      "tags": [
+        "connection",
+        "factory",
+        "async"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:ConnectProcessAsync",
+      "type": "function",
+      "name": "ConnectProcessAsync",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        87,
+        104
+      ],
+      "summary": "Starts the Codex process, drains stderr, and performs the initialize/initialized JSON-RPC handshake, disposing the client on failure.",
+      "tags": [
+        "connection",
+        "handshake",
+        "process-management",
+        "async"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:RequestAsync",
+      "type": "function",
+      "name": "RequestAsync",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        106,
+        132
+      ],
+      "summary": "Sends a JSON-RPC request and reads lines until the matching reply, refusing server-initiated requests with error -32601 and mapping errors to IOException.",
+      "tags": [
+        "json-rpc",
+        "async",
+        "error-handling",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:ReadUsageAsync",
+      "type": "function",
+      "name": "ReadUsageAsync",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        134,
+        144
+      ],
+      "summary": "Requires a ChatGPT-signed-in account, reads rate limits, and returns LiveUsage with a SHA-256 account fingerprint instead of the raw identity.",
+      "tags": [
+        "api-call",
+        "privacy",
+        "rate-limit",
+        "async"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:ParseUsage",
+      "type": "function",
+      "name": "ParseUsage",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        146,
+        176
+      ],
+      "summary": "Parses the codex rate-limit bucket into primary and secondary UsageWindows and computes whether ordinary usage is allowed across all buckets.",
+      "tags": [
+        "parser",
+        "validation",
+        "rate-limit"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/CodexClient.cs:ResumeDesktopAsync",
+      "type": "function",
+      "name": "ResumeDesktopAsync",
+      "filePath": "src/TokenUsageTracker/CodexClient.cs",
+      "lineRange": [
+        186,
+        228
+      ],
+      "summary": "Verifies a Codex Desktop chat is idle with a last turn failed by usageLimitExceeded and an empty queue, queues and starts the resume prompt, and deletes the queued message if the start is not confirmed.",
+      "tags": [
+        "auto-resume",
+        "json-rpc",
+        "compensation",
+        "async"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/TaskHistory.cs:TaskTokens",
+      "type": "class",
+      "name": "TaskTokens",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        9,
+        12
+      ],
+      "summary": "Record of one token usage sample (input, cached, output, response ID, modern flag) whose Total avoids double-counting cached input.",
+      "tags": [
+        "data-model",
+        "record",
+        "token-accounting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/TaskHistory.cs:UsageTask",
+      "type": "class",
+      "name": "UsageTask",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        14,
+        40
+      ],
+      "summary": "Mutable model of one prompt turn or agent subtask with metadata, tool steps and token samples; derives a short display Title and provides the static Short whitespace-collapsing truncation helper.",
+      "tags": [
+        "data-model",
+        "task-history",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/TaskHistory.cs:Short",
+      "type": "function",
+      "name": "Short",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        39,
+        39
+      ],
+      "summary": "Collapses all whitespace runs to single spaces and truncates text to a maximum length with an ellipsis for display titles.",
+      "tags": [
+        "utility",
+        "formatting",
+        "string"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/TaskHistory.cs:RankedTask",
+      "type": "class",
+      "name": "RankedTask",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        42,
+        48
+      ],
+      "summary": "Record of a ranked task's aggregated tokens, estimated quota points, activity span and linked subtasks, with Cost, Hover and Details display strings.",
+      "tags": [
+        "data-model",
+        "record",
+        "presentation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/TaskHistory.cs:TaskRanking",
+      "type": "class",
+      "name": "TaskRanking",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        50,
+        50
+      ],
+      "summary": "Record pairing the ordered RankedTask list with an explanatory note for the UI.",
+      "tags": [
+        "data-model",
+        "record",
+        "ranking"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/TaskHistory.cs:TaskHistory",
+      "type": "class",
+      "name": "TaskHistory",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        52,
+        219
+      ],
+      "summary": "Codex session log reader with a per-file parse cache, plus static window-start, ranking and number helpers shared with the Claude transcript reader.",
+      "tags": [
+        "service",
+        "parser",
+        "caching",
+        "codex"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/TaskHistory.cs:WindowStart",
+      "type": "function",
+      "name": "WindowStart",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        58,
+        62
+      ],
+      "summary": "Returns the current quota window start when the reported reset lies in the future and covers now, otherwise a rolling fallback lookback.",
+      "tags": [
+        "time-window",
+        "utility",
+        "rate-limit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/TaskHistory.cs:Read",
+      "type": "function",
+      "name": "Read",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        64,
+        95
+      ],
+      "summary": "Reads Codex sessions/**/*.jsonl modified since the window start through the parse cache, then ranks the tasks with a window note.",
+      "tags": [
+        "file-io",
+        "caching",
+        "task-history"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/TaskHistory.cs:Rank",
+      "type": "function",
+      "name": "Rank",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        97,
+        130
+      ],
+      "summary": "De-duplicates tasks, resolves each agent subtask to its root owner, groups in-window de-duplicated token samples, and orders tasks by total tokens with estimated percentage points.",
+      "tags": [
+        "ranking",
+        "aggregation",
+        "token-accounting",
+        "estimation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/TaskHistory.cs:Parse",
+      "type": "function",
+      "name": "Parse",
+      "filePath": "src/TokenUsageTracker/TaskHistory.cs",
+      "lineRange": [
+        132,
+        216
+      ],
+      "summary": "Streams a Codex session JSONL file, handling session_meta, turn_context, token_usage_record, cumulative token_count deltas, prompts, completion status and tool calls including spawn_agent delegations.",
+      "tags": [
+        "parser",
+        "json",
+        "streaming",
+        "token-accounting"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "class:src/TokenUsageTracker/CodexClient.cs:LiveUsage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "class:src/TokenUsageTracker/CodexClient.cs:LiveUsage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "class:src/TokenUsageTracker/CodexClient.cs:CodexClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "class:src/TokenUsageTracker/CodexClient.cs:CodexClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "class:src/TokenUsageTracker/CodexClient.cs:Json",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:CanResume",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:CanResume",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:DesktopSocket",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:DesktopSocket",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:Dispose",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:Dispose",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:FindExecutable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:FindExecutable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:StartInfo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:StartInfo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ConnectAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ConnectAsync",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ConnectProcessAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ConnectProcessAsync",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:RequestAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:RequestAsync",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ReadUsageAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ReadUsageAsync",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ParseUsage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ParseUsage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ResumeDesktopAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ResumeDesktopAsync",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:TaskTokens",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:TaskTokens",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:UsageTask",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:UsageTask",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Short",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Short",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:RankedTask",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:RankedTask",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:TaskRanking",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:TaskRanking",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:TaskHistory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "class:src/TokenUsageTracker/TaskHistory.cs:TaskHistory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:WindowStart",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:WindowStart",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Read",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Read",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Rank",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Rank",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Parse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Parse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/TokenUsageTracker/CodexClient.cs",
+      "target": "file:src/TokenUsageTracker/ResumeController.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "file:src/TokenUsageTracker/CodexClient.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ConnectAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:FindExecutable",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ConnectAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:DesktopSocket",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ConnectProcessAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:Dispose",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ConnectAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:StartInfo",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ConnectAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ConnectProcessAsync",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ConnectProcessAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:RequestAsync",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ReadUsageAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:RequestAsync",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ReadUsageAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:ParseUsage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/CodexClient.cs:ResumeDesktopAsync",
+      "target": "function:src/TokenUsageTracker/CodexClient.cs:RequestAsync",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/TaskHistory.cs:Read",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:WindowStart",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/TaskHistory.cs:Read",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Parse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/TaskHistory.cs:Read",
+      "target": "function:src/TokenUsageTracker/TaskHistory.cs:Rank",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

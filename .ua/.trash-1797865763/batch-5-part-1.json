@@ -1,0 +1,1258 @@
+{
+ "nodes": [
+  {
+   "id": "file:src/TokenUsageTracker/App.xaml",
+   "type": "file",
+   "name": "App.xaml",
+   "filePath": "src/TokenUsageTracker/App.xaml",
+   "summary": "WPF application definition that binds to the App code-behind class and shuts the process down when the main window closes; its generated partial supplies the program entry point.",
+   "tags": [
+    "entry-point",
+    "wpf",
+    "xaml",
+    "application-definition"
+   ],
+   "complexity": "simple",
+   "languageNotes": "As the ApplicationDefinition item, App.xaml compiles into a generated partial App class whose Main() starts the WPF runtime."
+  },
+  {
+   "id": "file:src/TokenUsageTracker/App.xaml.cs",
+   "type": "file",
+   "name": "App.xaml.cs",
+   "filePath": "src/TokenUsageTracker/App.xaml.cs",
+   "summary": "Application startup logic: runs the headless Claude Code status-line bridge when launched with --claude-statusline, otherwise enforces a single instance and shows the MainWindow widget.",
+   "tags": [
+    "entry-point",
+    "wpf",
+    "single-instance",
+    "startup"
+   ],
+   "complexity": "simple",
+   "languageNotes": "Uses a named Mutex plus a named EventWaitHandle so a second launch signals the running instance to restore itself instead of starting a new one."
+  },
+  {
+   "id": "class:src/TokenUsageTracker/App.xaml.cs:App",
+   "type": "class",
+   "name": "App",
+   "filePath": "src/TokenUsageTracker/App.xaml.cs",
+   "lineRange": [
+    7,
+    46
+   ],
+   "summary": "WPF Application subclass that owns the single-instance mutex and the cross-process show-request wait handle.",
+   "tags": [
+    "wpf",
+    "application",
+    "single-instance"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/App.xaml.cs:OnStartup",
+   "type": "function",
+   "name": "OnStartup",
+   "filePath": "src/TokenUsageTracker/App.xaml.cs",
+   "lineRange": [
+    13,
+    37
+   ],
+   "summary": "Dispatches to ClaudeUsage.RunStatusLine for the --claude-statusline mode; otherwise acquires the instance mutex, forwards a show request when another instance runs, or creates and shows MainWindow.",
+   "tags": [
+    "startup",
+    "cli-mode",
+    "single-instance",
+    "event-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:src/TokenUsageTracker/AppData.cs",
+   "type": "file",
+   "name": "AppData.cs",
+   "filePath": "src/TokenUsageTracker/AppData.cs",
+   "summary": "Resolves the per-user LocalAppData storage folder for settings and auto-resume state, with a one-time migration from the legacy CodexUsageWidget folder name.",
+   "tags": [
+    "utility",
+    "storage",
+    "migration",
+    "configuration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:src/TokenUsageTracker/AppData.cs:AppData",
+   "type": "class",
+   "name": "AppData",
+   "filePath": "src/TokenUsageTracker/AppData.cs",
+   "lineRange": [
+    7,
+    34
+   ],
+   "summary": "Static helper holding the current and legacy folder names and the default LocalApplicationData base path.",
+   "tags": [
+    "utility",
+    "storage",
+    "static-class"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/AppData.cs:Folder",
+   "type": "function",
+   "name": "Folder",
+   "filePath": "src/TokenUsageTracker/AppData.cs",
+   "lineRange": [
+    14,
+    14
+   ],
+   "summary": "Returns the TokenUsageTracker data folder under the given base folder or LocalAppData.",
+   "tags": [
+    "utility",
+    "path",
+    "storage"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/AppData.cs:MigrateLegacyFolder",
+   "type": "function",
+   "name": "MigrateLegacyFolder",
+   "filePath": "src/TokenUsageTracker/AppData.cs",
+   "lineRange": [
+    21,
+    33
+   ],
+   "summary": "Moves the legacy CodexUsageWidget folder to the new name only when the new folder does not exist; swallows IO and access errors and reports whether a move happened.",
+   "tags": [
+    "migration",
+    "filesystem",
+    "storage"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "type": "file",
+   "name": "MainWindow.Tasks.cs",
+   "filePath": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "summary": "MainWindow partial that builds the 5-hour and weekly task-history menus, ranking Codex and Claude Code tasks by token cost and opening a per-task detail window.",
+   "tags": [
+    "component",
+    "wpf",
+    "partial-class",
+    "task-history",
+    "ui"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Second file of the partial MainWindow class; it reuses fields such as settings, latest and lifetime declared in MainWindow.xaml.cs."
+  },
+  {
+   "id": "class:src/TokenUsageTracker/MainWindow.Tasks.cs:MainWindow",
+   "type": "class",
+   "name": "MainWindow",
+   "filePath": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "lineRange": [
+    11,
+    83
+   ],
+   "summary": "Partial MainWindow slice holding the TaskHistory and ClaudeTranscripts readers and the task-menu handlers.",
+   "tags": [
+    "partial-class",
+    "wpf",
+    "component"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.Tasks.cs:OpenTasks",
+   "type": "function",
+   "name": "OpenTasks",
+   "filePath": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "lineRange": [
+    17,
+    66
+   ],
+   "summary": "Click handler for the task buttons: reads ranked Codex and Claude tasks for the current usage window on a background thread, then builds a context menu grouped by tool.",
+   "tags": [
+    "event-handler",
+    "async",
+    "ui",
+    "task-history"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.Tasks.cs:ShowTaskDetails",
+   "type": "function",
+   "name": "ShowTaskDetails",
+   "filePath": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "lineRange": [
+    68,
+    82
+   ],
+   "summary": "Opens a dark read-only window that shows the full details of one ranked task.",
+   "tags": [
+    "ui",
+    "dialog",
+    "task-history"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:src/TokenUsageTracker/MainWindow.xaml",
+   "type": "file",
+   "name": "MainWindow.xaml",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml",
+   "summary": "Layout of the borderless, transparent usage widget: header with mode, pin, options and auto-resume controls, Codex and Claude usage cells with bars and UsageRing gauges, task-list buttons, footer and resize grip.",
+   "tags": [
+    "component",
+    "wpf",
+    "xaml",
+    "layout",
+    "ui"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Declares control templates for Button and ProgressBar inline and wires event handlers that live in both MainWindow partial code files."
+  },
+  {
+   "id": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "type": "file",
+   "name": "MainWindow.xaml.cs",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "summary": "Main widget code-behind: polls Codex live usage and Claude Code snapshots every 15 seconds, renders usage cells, taskbar progress and tray badges, drives auto-resume and Claude resume notices, and hosts the options menu and responsive layout.",
+   "tags": [
+    "component",
+    "wpf",
+    "ui",
+    "orchestration",
+    "event-handler"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Largest partial of MainWindow; uses async void/Task handlers with a CancellationTokenSource for lifetime and mixes WPF with Windows Forms NotifyIcon for the tray."
+  },
+  {
+   "id": "class:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "type": "class",
+   "name": "MainWindow",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    22,
+    780
+   ],
+   "summary": "WPF Window that owns settings, readers, the ResumeController, ClaudeResumeNotices, tray icons and the refresh timer, and renders every usage reading.",
+   "tags": [
+    "wpf",
+    "component",
+    "partial-class",
+    "controller"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "type": "function",
+   "name": "MainWindow",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    63,
+    111
+   ],
+   "summary": "Constructor: wires usage cells, tray menu and taskbar info, restores settings, and hooks Loaded, timer, Closing and Closed events to refresh, resume configuration and cleanup.",
+   "tags": [
+    "constructor",
+    "initialization",
+    "wpf"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RefreshAsync",
+   "type": "function",
+   "name": "RefreshAsync",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    134,
+    152
+   ],
+   "summary": "Starts the Codex and Claude reads in parallel for the active providers and reruns itself if the provider mode changed mid-refresh.",
+   "tags": [
+    "async",
+    "polling",
+    "refresh"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ReadCodexAsync",
+   "type": "function",
+   "name": "ReadCodexAsync",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    162,
+    210
+   ],
+   "summary": "Reads live Codex usage with a 10s timeout, falls back to the last live reading or the local snapshot, ticks the ResumeController and composes the Codex provider reading and status text.",
+   "tags": [
+    "async",
+    "data-fetch",
+    "codex",
+    "auto-resume"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ReadClaudeAsync",
+   "type": "function",
+   "name": "ReadClaudeAsync",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    212,
+    245
+   ],
+   "summary": "Reads the Claude Code snapshot, checks the status-line setup, scans transcripts for usage-limit interruptions when notices are on, and builds the Claude provider reading with prompt-cache notes.",
+   "tags": [
+    "async",
+    "data-fetch",
+    "claude",
+    "notifications"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowReading",
+   "type": "function",
+   "name": "ShowReading",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    247,
+    261
+   ],
+   "summary": "Stores a provider reading and renders its two usage windows, plan text, footer and taskbar state.",
+   "tags": [
+    "ui",
+    "rendering",
+    "orchestration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowFooter",
+   "type": "function",
+   "name": "ShowFooter",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    263,
+    291
+   ],
+   "summary": "Composes the footer status and source lines for single-tool or Both mode, including warning styling and tooltips.",
+   "tags": [
+    "ui",
+    "rendering",
+    "status"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:BrushOf",
+   "type": "function",
+   "name": "BrushOf",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    293,
+    302
+   ],
+   "summary": "Caches and returns a frozen WPF brush for a UsageColors RGB value.",
+   "tags": [
+    "utility",
+    "caching",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowWindow",
+   "type": "function",
+   "name": "ShowWindow",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    304,
+    337
+   ],
+   "summary": "Renders one usage window cell: remaining percentage, bar, ring, reset countdown and pace forecast, coloured by usage level.",
+   "tags": [
+    "ui",
+    "rendering",
+    "forecast"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowOnTaskbar",
+   "type": "function",
+   "name": "ShowOnTaskbar",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    340,
+    363
+   ],
+   "summary": "Updates tray icons and the taskbar button: description text, progress state and overlay badge for the tool with the least room left.",
+   "tags": [
+    "ui",
+    "taskbar",
+    "tray"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateTray",
+   "type": "function",
+   "name": "UpdateTray",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    365,
+    380
+   ],
+   "summary": "Re-renders a tray NotifyIcon badge and tooltip only when its taskbar reading changed, disposing the previous badge.",
+   "tags": [
+    "tray",
+    "ui",
+    "resource-management"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ResetTrays",
+   "type": "function",
+   "name": "ResetTrays",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    383,
+    394
+   ],
+   "summary": "Clears taskbar overlay and badges and shows or hides the second Claude tray icon depending on Both mode.",
+   "tags": [
+    "tray",
+    "ui",
+    "resource-management"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RestorePosition",
+   "type": "function",
+   "name": "RestorePosition",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    428,
+    448
+   ],
+   "summary": "Restores the saved window position; if the window would not be reachable on any monitor (DPI-aware check), clamps its size and docks it to the bottom-right of the work area.",
+   "tags": [
+    "ui",
+    "window-state",
+    "settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:SetCompact",
+   "type": "function",
+   "name": "SetCompact",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    462,
+    479
+   ],
+   "summary": "Switches compact mode on or off, adjusts window size and layout, and optionally saves settings.",
+   "tags": [
+    "ui",
+    "layout",
+    "settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateResponsiveLayout",
+   "type": "function",
+   "name": "UpdateResponsiveLayout",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    481,
+    579
+   ],
+   "summary": "Size-driven layout engine that chooses provider columns, ring gauges or bars, and which detail rows to show for the current width, height and mode.",
+   "tags": [
+    "ui",
+    "layout",
+    "responsive"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ConfigureResume",
+   "type": "function",
+   "name": "ConfigureResume",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    606,
+    617
+   ],
+   "summary": "Applies auto-resume and Claude notice settings to ResumeController and ClaudeResumeNotices, saves settings and triggers a refresh.",
+   "tags": [
+    "auto-resume",
+    "configuration",
+    "settings"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateProvider",
+   "type": "function",
+   "name": "UpdateProvider",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    621,
+    645
+   ],
+   "summary": "Applies the selected provider mode (Codex, Claude or Both) to titles, tooltips, visible blocks, trays and layout.",
+   "tags": [
+    "ui",
+    "provider-mode",
+    "settings"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:SetupClaude",
+   "type": "function",
+   "name": "SetupClaude",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    657,
+    669
+   ],
+   "summary": "Configures the Claude Code status line to call this executable and reports success or failure in a message box.",
+   "tags": [
+    "setup",
+    "claude",
+    "configuration"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowMenu",
+   "type": "function",
+   "name": "ShowMenu",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    673,
+    744
+   ],
+   "summary": "Builds the options context menu: provider mode, resume target, Claude setup and resumable sessions, pin, dashboards, Codex folder and Windows integration.",
+   "tags": [
+    "ui",
+    "menu",
+    "settings"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:src/TokenUsageTracker/MainWindow.xaml.cs:WindowsMenu",
+   "type": "function",
+   "name": "WindowsMenu",
+   "filePath": "src/TokenUsageTracker/MainWindow.xaml.cs",
+   "lineRange": [
+    746,
+    773
+   ],
+   "summary": "Builds the Taskbar and Start submenu with toggles for taskbar visibility, start with Windows and the Start menu shortcut.",
+   "tags": [
+    "ui",
+    "menu",
+    "windows-integration"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:src/TokenUsageTracker/App.xaml.cs",
+   "target": "class:src/TokenUsageTracker/App.xaml.cs:App",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/App.xaml.cs",
+   "target": "class:src/TokenUsageTracker/App.xaml.cs:App",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/App.xaml.cs",
+   "target": "function:src/TokenUsageTracker/App.xaml.cs:OnStartup",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/AppData.cs",
+   "target": "class:src/TokenUsageTracker/AppData.cs:AppData",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/AppData.cs",
+   "target": "class:src/TokenUsageTracker/AppData.cs:AppData",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/AppData.cs",
+   "target": "function:src/TokenUsageTracker/AppData.cs:Folder",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/AppData.cs",
+   "target": "function:src/TokenUsageTracker/AppData.cs:Folder",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/AppData.cs",
+   "target": "function:src/TokenUsageTracker/AppData.cs:MigrateLegacyFolder",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/AppData.cs",
+   "target": "function:src/TokenUsageTracker/AppData.cs:MigrateLegacyFolder",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "class:src/TokenUsageTracker/MainWindow.Tasks.cs:MainWindow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "class:src/TokenUsageTracker/MainWindow.Tasks.cs:MainWindow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.Tasks.cs:OpenTasks",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.Tasks.cs:ShowTaskDetails",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "class:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "class:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RefreshAsync",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ReadCodexAsync",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ReadClaudeAsync",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowReading",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowFooter",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:BrushOf",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowWindow",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowOnTaskbar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateTray",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ResetTrays",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RestorePosition",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:SetCompact",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateResponsiveLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ConfigureResume",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateProvider",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:SetupClaude",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowMenu",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:WindowsMenu",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1.0
+  },
+  {
+   "source": "file:src/TokenUsageTracker/App.xaml",
+   "target": "file:src/TokenUsageTracker/App.xaml.cs",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml",
+   "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml",
+   "target": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/MainWindow.xaml",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "file:src/TokenUsageTracker/MainWindow.xaml",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "class:src/TokenUsageTracker/MainWindow.Tasks.cs:MainWindow",
+   "target": "class:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml",
+   "target": "file:src/TokenUsageTracker/UsageRing.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/TokenUsageTracker/App.xaml.cs",
+   "target": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/App.xaml.cs",
+   "target": "file:src/TokenUsageTracker/WindowsShell.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/App.xaml.cs",
+   "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/App.xaml.cs:OnStartup",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "file:src/TokenUsageTracker/TaskHistory.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "file:src/TokenUsageTracker/UsageReader.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+   "target": "file:src/TokenUsageTracker/WidgetSettings.cs",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.Tasks.cs:OpenTasks",
+   "target": "function:src/TokenUsageTracker/MainWindow.Tasks.cs:ShowTaskDetails",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/WidgetSettings.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/UsageReader.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/CodexClient.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/WindowsShell.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/TaskHistory.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/UsageRing.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/ResumeController.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/TaskbarReading.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/TrayBadge.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+   "target": "file:src/TokenUsageTracker/UsageColors.cs",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RefreshAsync",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ConfigureResume",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RestorePosition",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:SetCompact",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateProvider",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RefreshAsync",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ReadCodexAsync",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RefreshAsync",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ReadClaudeAsync",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowReading",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowWindow",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowReading",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowFooter",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowReading",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowOnTaskbar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowWindow",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:BrushOf",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowOnTaskbar",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateTray",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:SetCompact",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateResponsiveLayout",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:SetCompact",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowFooter",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateProvider",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ResetTrays",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateProvider",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateResponsiveLayout",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ConfigureResume",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:RefreshAsync",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowMenu",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:WindowsMenu",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowMenu",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:SetupClaude",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowMenu",
+   "target": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ConfigureResume",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ReadCodexAsync",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:TickAsync",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ConfigureResume",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:Configure",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:MainWindow",
+   "target": "function:src/TokenUsageTracker/ResumeController.cs:Dispose",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowWindow",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:LevelOf",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowWindow",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Text",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowWindow",
+   "target": "function:src/TokenUsageTracker/UsageColors.cs:Bar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowOnTaskbar",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:Lowest",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:ShowOnTaskbar",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:TrayText",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateTray",
+   "target": "function:src/TokenUsageTracker/TaskbarReading.cs:From",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:src/TokenUsageTracker/MainWindow.xaml.cs:UpdateTray",
+   "target": "function:src/TokenUsageTracker/TrayBadge.cs:Render",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

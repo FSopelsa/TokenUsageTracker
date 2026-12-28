@@ -1,0 +1,902 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "file",
+      "name": "UsageReader.cs",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "summary": "Reads Codex plan usage from the newest rate_limits event in the session JSONL logs and defines the usage data records (windows, prompt cache, snapshot, result) shared across the widget. Caches per-file readings by length and timestamp so each poll only re-parses changed logs.",
+      "tags": [
+        "data-model",
+        "parser",
+        "codex",
+        "service",
+        "caching"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses C# positional records, switch expressions with relational patterns (>= 1440 =>), property patterns like `ResetsAt is { } reset`, and exception filters (`catch ... when`) to keep error handling narrow."
+    },
+    {
+      "id": "class:src/TokenUsageTracker/UsageReader.cs:UsageWindow",
+      "type": "class",
+      "name": "UsageWindow",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        9,
+        30
+      ],
+      "summary": "Record for one rate-limit window (used percent, length in minutes, reset time) with derived remaining percent, a human label such as '5-hour window', and an expiry check.",
+      "tags": [
+        "data-model",
+        "record",
+        "rate-limit"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/UsageReader.cs:RunsOutAt",
+      "type": "function",
+      "name": "RunsOutAt",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        22,
+        29
+      ],
+      "summary": "Forecasts when the window will be exhausted by extrapolating the average burn rate since the window opened; returns null when too early, already reset, or on pace to last until reset.",
+      "tags": [
+        "forecast",
+        "pace",
+        "calculation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/UsageReader.cs:PromptCache",
+      "type": "class",
+      "name": "PromptCache",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        32,
+        41
+      ],
+      "summary": "Record describing prompt-cache expiry and the estimated tokens needed to re-cache, with a Describe method that formats a short status string.",
+      "tags": [
+        "data-model",
+        "record",
+        "prompt-cache"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/UsageReader.cs:Describe",
+      "type": "function",
+      "name": "Describe",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        34,
+        40
+      ],
+      "summary": "Formats prompt-cache state as 'Cache cold in Nm' or 'Cache cold' plus an optional re-cache token estimate.",
+      "tags": [
+        "formatting",
+        "prompt-cache",
+        "ui-text"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/UsageReader.cs:UsageSnapshot",
+      "type": "class",
+      "name": "UsageSnapshot",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        43,
+        44
+      ],
+      "summary": "Immutable record of one usage reading: timestamp, plan type, primary and secondary windows, and optional prompt-cache info.",
+      "tags": [
+        "data-model",
+        "record",
+        "snapshot"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/UsageReader.cs:UsageResult",
+      "type": "class",
+      "name": "UsageResult",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        46,
+        46
+      ],
+      "summary": "Result wrapper pairing an optional UsageSnapshot with a user-facing error message.",
+      "tags": [
+        "data-model",
+        "record",
+        "result-type"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/TokenUsageTracker/UsageReader.cs:UsageReader",
+      "type": "class",
+      "name": "UsageReader",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        48,
+        150
+      ],
+      "summary": "Stateful reader that scans the Codex sessions folder for JSONL logs, caches the latest snapshot per file, and returns the newest reading with friendly error messages.",
+      "tags": [
+        "service",
+        "file-io",
+        "caching",
+        "codex"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/UsageReader.cs:Read",
+      "type": "function",
+      "name": "Read",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        52,
+        87
+      ],
+      "summary": "Enumerates session JSONL files under the Codex home, drops cache entries for deleted files, re-reads only changed files, and returns the newest snapshot; tolerates locked files by keeping the last reading and flagging staleness.",
+      "tags": [
+        "file-io",
+        "caching",
+        "error-handling",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/UsageReader.cs:ReadLatest",
+      "type": "function",
+      "name": "ReadLatest",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        89,
+        110
+      ],
+      "summary": "Tails a log file from the end in a growing window (64 KB doubling) with shared read access, skipping a partial first line, until it finds the latest usage snapshot or reaches the file start.",
+      "tags": [
+        "file-io",
+        "tail-read",
+        "performance"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/UsageReader.cs:ParseLine",
+      "type": "function",
+      "name": "ParseLine",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        112,
+        131
+      ],
+      "summary": "Parses one JSONL line, accepting only event_msg/token_count events whose rate_limits belong to Codex, and builds a UsageSnapshot from the primary and secondary windows.",
+      "tags": [
+        "parser",
+        "json",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/UsageReader.cs:ParseWindow",
+      "type": "function",
+      "name": "ParseWindow",
+      "filePath": "src/TokenUsageTracker/UsageReader.cs",
+      "lineRange": [
+        133,
+        146
+      ],
+      "summary": "Validates and extracts used_percent, window_minutes and resets_at for a named rate-limit window, rejecting out-of-range or non-finite values.",
+      "tags": [
+        "parser",
+        "json",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/UsageRing.cs",
+      "type": "file",
+      "name": "UsageRing.cs",
+      "filePath": "src/TokenUsageTracker/UsageRing.cs",
+      "summary": "Custom WPF FrameworkElement that draws a circular usage gauge: a track ring, a clockwise arc for remaining percent, and the number in the center, with keyboard focus outline and screen-reader text.",
+      "tags": [
+        "component",
+        "ui",
+        "wpf",
+        "rendering",
+        "accessibility"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Overrides OnRender to draw with DrawingContext and a frozen Pen; builds the arc with StreamGeometry.ArcTo and uses VisualTreeHelper.GetDpi for crisp text. Supplies a FrameworkElementAutomationPeer so UI Automation sees the control."
+    },
+    {
+      "id": "class:src/TokenUsageTracker/UsageRing.cs:UsageRing",
+      "type": "class",
+      "name": "UsageRing",
+      "filePath": "src/TokenUsageTracker/UsageRing.cs",
+      "lineRange": [
+        11,
+        89
+      ],
+      "summary": "Focusable ring gauge control that stores the remaining percent and brushes, exposes the reading as tooltip and automation name/help text, and repaints on focus changes.",
+      "tags": [
+        "component",
+        "wpf",
+        "gauge",
+        "accessibility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/UsageRing.cs:SetReading",
+      "type": "function",
+      "name": "SetReading",
+      "filePath": "src/TokenUsageTracker/UsageRing.cs",
+      "lineRange": [
+        32,
+        41
+      ],
+      "summary": "Updates the remaining percent, number and arc brushes, tooltip, and UI Automation name/help text, then invalidates the visual.",
+      "tags": [
+        "state-update",
+        "accessibility",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/UsageRing.cs:OnRender",
+      "type": "function",
+      "name": "OnRender",
+      "filePath": "src/TokenUsageTracker/UsageRing.cs",
+      "lineRange": [
+        45,
+        82
+      ],
+      "summary": "Draws the background track, the remaining-usage arc (full circle at 100%), the centered percent text or a dash when unknown, and a rounded focus outline when keyboard-focused.",
+      "tags": [
+        "rendering",
+        "drawing",
+        "wpf"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "type": "file",
+      "name": "WidgetSettings.cs",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "summary": "Persistent widget settings (position, topmost, compact mode, provider Codex/Claude/Both, per-layout window sizes, auto-resume options, Codex data folder) stored as JSON in the app data folder.",
+      "tags": [
+        "config",
+        "data-model",
+        "persistence",
+        "serialization",
+        "settings"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses System.Text.Json with [JsonIgnore] on computed properties, a static local function for size validation, and an atomic save that writes a .tmp file then File.Move with overwrite."
+    },
+    {
+      "id": "class:src/TokenUsageTracker/WidgetSettings.cs:WidgetSettings",
+      "type": "class",
+      "name": "WidgetSettings",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        8,
+        92
+      ],
+      "summary": "Settings model with defaults, derived provider flags (Both, ShowsCodex, ShowsClaude), Codex data-folder resolution (explicit folder, CODEX_HOME, or ~/.codex), and JSON load/save.",
+      "tags": [
+        "data-model",
+        "settings",
+        "serialization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WidgetSettings.cs:Normalize",
+      "type": "function",
+      "name": "Normalize",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        36,
+        40
+      ],
+      "summary": "Repairs invalid Provider or ResumeTarget values from hand-edited or older settings files back to their defaults.",
+      "tags": [
+        "validation",
+        "settings",
+        "migration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WidgetSettings.cs:WindowSize",
+      "type": "function",
+      "name": "WindowSize",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        44,
+        52
+      ],
+      "summary": "Returns the saved width and height for the compact or full layout in single or Both-provider mode, falling back to built-in defaults when values are missing or invalid; a one-line overload uses the current Both flag.",
+      "tags": [
+        "layout",
+        "settings",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WidgetSettings.cs:RememberSize",
+      "type": "function",
+      "name": "RememberSize",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        54,
+        63
+      ],
+      "summary": "Stores the current window width and height into the size slot matching the layout (compact or full) and provider mode.",
+      "tags": [
+        "layout",
+        "settings",
+        "state-update"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WidgetSettings.cs:Load",
+      "type": "function",
+      "name": "Load",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        70,
+        78
+      ],
+      "summary": "Migrates the legacy app data folder, deserializes settings.json, falls back to defaults on IO, permission or JSON errors, and normalizes the result.",
+      "tags": [
+        "persistence",
+        "deserialization",
+        "error-handling",
+        "factory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WidgetSettings.cs:Save",
+      "type": "function",
+      "name": "Save",
+      "filePath": "src/TokenUsageTracker/WidgetSettings.cs",
+      "lineRange": [
+        80,
+        91
+      ],
+      "summary": "Serializes settings as indented JSON to a temp file and atomically moves it over settings.json; returns false on IO or permission errors.",
+      "tags": [
+        "persistence",
+        "serialization",
+        "atomic-write"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "type": "file",
+      "name": "WindowsShell.cs",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "summary": "Windows shell integration for the portable widget: creates or removes a Start menu shortcut, toggles start-at-sign-in through the HKCU Run registry key, and exposes user32 P/Invokes (AllowSetForegroundWindow, DestroyIcon).",
+      "tags": [
+        "utility",
+        "windows-integration",
+        "interop",
+        "registry",
+        "startup"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses COM interop without a type library: a [ComImport] ShellLink coclass and an IShellLinkW interface whose methods must stay in vtable order, plus IPersistFile to load and save .lnk files, released with Marshal.ReleaseComObject."
+    },
+    {
+      "id": "class:src/TokenUsageTracker/WindowsShell.cs:WindowsShell",
+      "type": "class",
+      "name": "WindowsShell",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        14,
+        107
+      ],
+      "summary": "Internal static helper wrapping Start menu shortcut management, HKCU Run sign-in registration, and user32 P/Invoke declarations.",
+      "tags": [
+        "utility",
+        "interop",
+        "static-class"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WindowsShell.cs:HasStartMenuShortcut",
+      "type": "function",
+      "name": "HasStartMenuShortcut",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        22,
+        23
+      ],
+      "summary": "Checks that the Start menu shortcut exists and points to the given executable path.",
+      "tags": [
+        "shortcut",
+        "query",
+        "windows-integration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WindowsShell.cs:SetStartMenuShortcut",
+      "type": "function",
+      "name": "SetStartMenuShortcut",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        25,
+        39
+      ],
+      "summary": "Deletes the Start menu shortcut when disabled, otherwise creates a .lnk via IShellLinkW with target, working directory, description and icon, saved through IPersistFile.",
+      "tags": [
+        "shortcut",
+        "com-interop",
+        "windows-integration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WindowsShell.cs:StartsWithWindows",
+      "type": "function",
+      "name": "StartsWithWindows",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        42,
+        46
+      ],
+      "summary": "Reports whether the HKCU Run entry exists and launches this exact executable path.",
+      "tags": [
+        "registry",
+        "startup",
+        "query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WindowsShell.cs:SetStartsWithWindows",
+      "type": "function",
+      "name": "SetStartsWithWindows",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        48,
+        53
+      ],
+      "summary": "Adds or removes the HKCU Run value that starts the widget at sign-in.",
+      "tags": [
+        "registry",
+        "startup",
+        "windows-integration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/TokenUsageTracker/WindowsShell.cs:ShortcutTarget",
+      "type": "function",
+      "name": "ShortcutTarget",
+      "filePath": "src/TokenUsageTracker/WindowsShell.cs",
+      "lineRange": [
+        60,
+        71
+      ],
+      "summary": "Loads a .lnk file through COM and returns its raw target path.",
+      "tags": [
+        "shortcut",
+        "com-interop",
+        "file-io"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/TokenUsageTracker/app.manifest",
+      "type": "file",
+      "name": "app.manifest",
+      "filePath": "src/TokenUsageTracker/app.manifest",
+      "summary": "Win32 application manifest for the TokenUsageTracker executable: runs asInvoker without elevation and declares PerMonitorV2 DPI awareness.",
+      "tags": [
+        "configuration",
+        "manifest",
+        "dpi-awareness",
+        "security"
+      ],
+      "complexity": "simple",
+      "languageNotes": "PerMonitorV2 lets WPF re-render at each monitor's DPI instead of being bitmap-scaled by Windows."
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:UsageWindow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:UsageWindow",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:RunsOutAt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:RunsOutAt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:PromptCache",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:PromptCache",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:Describe",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:Describe",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:UsageSnapshot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:UsageSnapshot",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:UsageResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:UsageResult",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:UsageReader",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "class:src/TokenUsageTracker/UsageReader.cs:UsageReader",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:Read",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:Read",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:ReadLatest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:ParseLine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:ParseLine",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageReader.cs",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:ParseWindow",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/TokenUsageTracker/UsageReader.cs:Read",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:ReadLatest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/UsageReader.cs:ReadLatest",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:ParseLine",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/UsageReader.cs:ParseLine",
+      "target": "function:src/TokenUsageTracker/UsageReader.cs:ParseWindow",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageRing.cs",
+      "target": "class:src/TokenUsageTracker/UsageRing.cs:UsageRing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageRing.cs",
+      "target": "class:src/TokenUsageTracker/UsageRing.cs:UsageRing",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageRing.cs",
+      "target": "function:src/TokenUsageTracker/UsageRing.cs:SetReading",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/UsageRing.cs",
+      "target": "function:src/TokenUsageTracker/UsageRing.cs:OnRender",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "class:src/TokenUsageTracker/WidgetSettings.cs:WidgetSettings",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "class:src/TokenUsageTracker/WidgetSettings.cs:WidgetSettings",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:Normalize",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:Normalize",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:WindowSize",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:WindowSize",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:RememberSize",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:RememberSize",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:Load",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:Load",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:Save",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:Save",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/TokenUsageTracker/WidgetSettings.cs:Load",
+      "target": "function:src/TokenUsageTracker/WidgetSettings.cs:Normalize",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "target": "file:src/TokenUsageTracker/AppData.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "class:src/TokenUsageTracker/WindowsShell.cs:WindowsShell",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:HasStartMenuShortcut",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:HasStartMenuShortcut",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:SetStartMenuShortcut",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:SetStartMenuShortcut",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:StartsWithWindows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:StartsWithWindows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:SetStartsWithWindows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:SetStartsWithWindows",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/WindowsShell.cs",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:ShortcutTarget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/TokenUsageTracker/WindowsShell.cs:HasStartMenuShortcut",
+      "target": "function:src/TokenUsageTracker/WindowsShell.cs:ShortcutTarget",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/TokenUsageTracker/app.manifest",
+      "target": "config:src/TokenUsageTracker/TokenUsageTracker.csproj",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

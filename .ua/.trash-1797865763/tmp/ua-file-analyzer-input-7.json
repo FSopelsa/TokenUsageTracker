@@ -1,0 +1,25 @@
+{
+  "projectRoot": "C:/Users/F/IdeaProjects/TokenUsageTracker/TokenUsageTracker",
+  "batchFiles": [
+    {"path": ".omni/project.md", "language": "markdown", "sizeLines": 36, "fileCategory": "docs"},
+    {"path": ".projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md", "language": "markdown", "sizeLines": 5, "fileCategory": "docs"},
+    {"path": ".projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md", "language": "markdown", "sizeLines": 5, "fileCategory": "docs"},
+    {"path": "NuGet.Config", "language": "config", "sizeLines": 7, "fileCategory": "code"},
+    {"path": "docs/cloud-environment.md", "language": "markdown", "sizeLines": 64, "fileCategory": "docs"},
+    {"path": "docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md", "language": "markdown", "sizeLines": 2832, "fileCategory": "docs"},
+    {"path": "docs/superpowers/plans/2026-12-02-responsive-widget-layout.md", "language": "markdown", "sizeLines": 73, "fileCategory": "docs"},
+    {"path": "scripts/Build.ps1", "language": "powershell", "sizeLines": 18, "fileCategory": "script"},
+    {"path": "scripts/cloud-setup.sh", "language": "shell", "sizeLines": 19, "fileCategory": "script"}
+  ],
+  "batchImportData": {
+    ".omni/project.md": [],
+    ".projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md": [],
+    ".projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md": [],
+    "NuGet.Config": [],
+    "docs/cloud-environment.md": [],
+    "docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md": [],
+    "docs/superpowers/plans/2026-12-02-responsive-widget-layout.md": [],
+    "scripts/Build.ps1": [],
+    "scripts/cloud-setup.sh": []
+  }
+}

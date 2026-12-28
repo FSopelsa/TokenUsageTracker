@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 45,
+  "totalBatches": 8,
+  "exportsByPath": {
+    "NuGet.Config": [],
+    "src/TokenUsageTracker/App.xaml": [],
+    "src/TokenUsageTracker/App.xaml.cs": [
+      "App"
+    ],
+    "src/TokenUsageTracker/AppData.cs": [
+      "FolderName",
+      "LegacyFolderName",
+      "DefaultBase",
+      "Folder",
+      "MigrateLegacyFolder",
+      "AppData"
+    ],
+    "src/TokenUsageTracker/ClaudeResumeNotices.cs": [
+      "EnabledAt",
+      "Notified",
+      "Dismissed",
+      "ClaudeResumeState",
+      "FullPercent",
+      "Ready",
+      "Enabled",
+      "ScanSince",
+      "ClaudeResumeNotices",
+      "Configure",
+      "CanContinue",
+      "Tick",
+      "Dismiss",
+      "Command",
+      "Message",
+      "ClaudeResumeNotices"
+    ],
+    "src/TokenUsageTracker/ClaudeTranscripts.cs": [
+      "ClaudeInterruption",
+      "ClaudeTranscript",
+      "EstimateNote",
+      "ReadTasks",
+      "Interruptions",
+      "Parse",
+      "IsUsageLimit",
+      "ClaudeTranscripts"
+    ],
+    "src/TokenUsageTracker/ClaudeUsage.cs": [
+      "ConfigFolder",
+      "Parse",
+      "Merge",
+      "Capture",
+      "Read",
+      "RunStatusLine",
+      "BridgeCommand",
+      "ConfigureStatusLine",
+      "GetStatusLineState",
+      "ClaudeUsage"
+    ],
+    "src/TokenUsageTracker/CodexClient.cs": [
+      "CanResume",
+      "LiveUsage",
+      "FindExecutable",
+      "StartInfo",
+      "DesktopSocket",
+      "ConnectAsync",
+      "ConnectProcessAsync",
+      "RequestAsync",
+      "ReadUsageAsync",
+      "ParseUsage",
+      "ResumeDesktopAsync",
+      "Dispose",
+      "CodexClient",
+      "Get",
+      "Text",
+      "TryGetInt32Safe"
+    ],
+    "src/TokenUsageTracker/MainWindow.Tasks.cs": [
+      "MainWindow"
+    ],
+    "src/TokenUsageTracker/MainWindow.xaml": [],
+    "src/TokenUsageTracker/MainWindow.xaml.cs": [
+      "MainWindow",
+      "MainWindow"
+    ],
+    "src/TokenUsageTracker/ResumeController.cs": [
+      "InterruptedTask",
+      "Task",
+      "Stage",
+      "QueueId",
+      "StartedTurn",
+      "ResumeEntry",
+      "Home",
+      "Target",
+      "EnabledAt",
+      "Account",
+      "Entries",
+      "ResumeState",
+      "Prompt",
+      "Status",
+      "PendingCount",
+      "ResumeController",
+      "Configure",
+      "TickAsync",
+      "IsFailedTurn",
+      "CliStartInfo",
+      "ReadInterrupted",
+      "Dispose",
+      "ResumeController"
+    ],
+    "src/TokenUsageTracker/TaskHistory.cs": [
+      "Total",
+      "TaskTokens",
+      "Session",
+      "Turn",
+      "RootTurn",
+      "Parent",
+      "Agent",
+      "Prompt",
+      "Model",
+      "Workspace",
+      "Status",
+      "Result",
+      "Started",
+      "Steps",
+      "Tokens",
+      "Title",
+      "Short",
+      "UsageTask",
+      "Total",
+      "Cost",
+      "Hover",
+      "Details",
+      "RankedTask",
+      "TaskRanking",
+      "EstimateNote",
+      "WindowStart",
+      "Read",
+      "Rank",
+      "Parse",
+      "TaskHistory"
+    ],
+    "src/TokenUsageTracker/TaskbarReading.cs": [
+      "TrayTextLimit",
+      "Empty",
+      "LevelOf",
+      "From",
+      "Lowest",
+      "TrayText",
+      "TaskbarReading"
+    ],
+    "src/TokenUsageTracker/TrayBadge.cs": [
+      "Icon",
+      "Image",
+      "Render",
+      "Dispose"
+    ],
+    "src/TokenUsageTracker/UsageColors.cs": [
+      "Card",
+      "Green",
+      "Amber",
+      "Red",
+      "Muted",
+      "ClaudeGreen",
+      "ClaudeAmber",
+      "ClaudeRose",
+      "Text",
+      "Bar",
+      "Contrast",
+      "UsageColors"
+    ],
+    "src/TokenUsageTracker/UsageReader.cs": [
+      "Remaining",
+      "IsExpired",
+      "Label",
+      "RunsOutAt",
+      "UsageWindow",
+      "Describe",
+      "PromptCache",
+      "UsageSnapshot",
+      "UsageResult",
+      "Read",
+      "ParseLine",
+      "UsageReader"
+    ],
+    "src/TokenUsageTracker/UsageRing.cs": [
+      "UsageRing",
+      "UsageRing"
+    ],
+    "src/TokenUsageTracker/WidgetSettings.cs": [
+      "Left",
+      "Top",
+      "AlwaysOnTop",
+      "ShowInTaskbar",
+      "CompactMode",
+      "Provider",
+      "FullWidth",
+      "FullHeight",
+      "CompactWidth",
+      "CompactHeight",
+      "BothFullWidth",
+      "BothFullHeight",
+      "BothCompactWidth",
+      "BothCompactHeight",
+      "AutoResume",
+      "ResumeTarget",
+      "CodexFolder",
+      "ClaudeResumeNotice",
+      "Both",
+      "ShowsCodex",
+      "ShowsClaude",
+      "Normalize",
+      "WindowSize",
+      "WindowSize",
+      "RememberSize",
+      "DataFolder",
+      "Load",
+      "Save",
+      "WidgetSettings"
+    ],
+    "src/TokenUsageTracker/WindowsShell.cs": [
+      "StartMenuShortcut",
+      "HasStartMenuShortcut",
+      "SetStartMenuShortcut",
+      "StartsWithWindows",
+      "SetStartsWithWindows",
+      "ASFW_ANY",
+      "AllowSetForegroundWindow",
+      "DestroyIcon"
+    ],
+    "src/TokenUsageTracker/app.manifest": []
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": ".github/workflows/windows.yml",
+          "language": "yaml",
+          "sizeLines": 19,
+          "fileCategory": "infra"
+        }
+      ],
+      "batchImportData": {
+        ".github/workflows/windows.yml": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": ".projectmem/PROJECT_MAP.md",
+          "language": "markdown",
+          "sizeLines": 19,
+          "fileCategory": "docs"
+        },
+        {
+          "path": ".projectmem/config.toml",
+          "language": "toml",
+          "sizeLines": 2,
+          "fileCategory": "config"
+        },
+        {
+          "path": ".projectmem/plan.md",
+          "language": "markdown",
+          "sizeLines": 22,
+          "fileCategory": "docs"
+        },
+        {
+          "path": ".projectmem/summary.md",
+          "language": "markdown",
+          "sizeLines": 29,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        ".projectmem/PROJECT_MAP.md": [],
+        ".projectmem/config.toml": [],
+        ".projectmem/plan.md": [],
+        ".projectmem/summary.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "language": "markdown",
+          "sizeLines": 53,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "Build.cmd",
+          "language": "batch",
+          "sizeLines": 7,
+          "fileCategory": "script"
+        },
+        {
+          "path": "CLAUDE.md",
+          "language": "markdown",
+          "sizeLines": 5,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "Launch.cmd",
+          "language": "batch",
+          "sizeLines": 8,
+          "fileCategory": "script"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 169,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "TODO.md",
+          "language": "markdown",
+          "sizeLines": 6,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "AGENTS.md": [],
+        "Build.cmd": [],
+        "CLAUDE.md": [],
+        "Launch.cmd": [],
+        "README.md": [],
+        "TODO.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+          "language": "markdown",
+          "sizeLines": 107,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+          "language": "markdown",
+          "sizeLines": 58,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+          "language": "markdown",
+          "sizeLines": 199,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+          "language": "markdown",
+          "sizeLines": 26,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md": [],
+        "docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md": [],
+        "docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md": [],
+        "docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": "src/TokenUsageTracker/App.xaml",
+          "language": "xaml",
+          "sizeLines": 6,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/App.xaml.cs",
+          "language": "csharp",
+          "sizeLines": 46,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/AppData.cs",
+          "language": "csharp",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/MainWindow.Tasks.cs",
+          "language": "csharp",
+          "sizeLines": 83,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/MainWindow.xaml",
+          "language": "xaml",
+          "sizeLines": 174,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/MainWindow.xaml.cs",
+          "language": "csharp",
+          "sizeLines": 780,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/ResumeController.cs",
+          "language": "csharp",
+          "sizeLines": 356,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/TaskbarReading.cs",
+          "language": "csharp",
+          "sizeLines": 63,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/TokenUsageTracker.csproj",
+          "language": "csproj",
+          "sizeLines": 14,
+          "fileCategory": "config"
+        },
+        {
+          "path": "src/TokenUsageTracker/TrayBadge.cs",
+          "language": "csharp",
+          "sizeLines": 84,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/UsageColors.cs",
+          "language": "csharp",
+          "sizeLines": 59,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/TokenUsageTracker/App.xaml": [],
+        "src/TokenUsageTracker/App.xaml.cs": [],
+        "src/TokenUsageTracker/AppData.cs": [],
+        "src/TokenUsageTracker/MainWindow.Tasks.cs": [],
+        "src/TokenUsageTracker/MainWindow.xaml": [],
+        "src/TokenUsageTracker/MainWindow.xaml.cs": [],
+        "src/TokenUsageTracker/ResumeController.cs": [],
+        "src/TokenUsageTracker/TaskbarReading.cs": [],
+        "src/TokenUsageTracker/TokenUsageTracker.csproj": [],
+        "src/TokenUsageTracker/TrayBadge.cs": [],
+        "src/TokenUsageTracker/UsageColors.cs": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": "src/TokenUsageTracker/UsageReader.cs",
+          "language": "csharp",
+          "sizeLines": 150,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/UsageRing.cs",
+          "language": "csharp",
+          "sizeLines": 89,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/WidgetSettings.cs",
+          "language": "csharp",
+          "sizeLines": 92,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/WindowsShell.cs",
+          "language": "csharp",
+          "sizeLines": 107,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/app.manifest",
+          "language": "manifest",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/TokenUsageTracker/UsageReader.cs": [],
+        "src/TokenUsageTracker/UsageRing.cs": [],
+        "src/TokenUsageTracker/WidgetSettings.cs": [],
+        "src/TokenUsageTracker/WindowsShell.cs": [],
+        "src/TokenUsageTracker/app.manifest": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": ".omni/project.md",
+          "language": "markdown",
+          "sizeLines": 36,
+          "fileCategory": "docs"
+        },
+        {
+          "path": ".projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+          "language": "markdown",
+          "sizeLines": 5,
+          "fileCategory": "docs"
+        },
+        {
+          "path": ".projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md",
+          "language": "markdown",
+          "sizeLines": 5,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "NuGet.Config",
+          "language": "config",
+          "sizeLines": 7,
+          "fileCategory": "code"
+        },
+        {
+          "path": "docs/cloud-environment.md",
+          "language": "markdown",
+          "sizeLines": 64,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+          "language": "markdown",
+          "sizeLines": 2832,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/superpowers/plans/2026-12-02-responsive-widget-layout.md",
+          "language": "markdown",
+          "sizeLines": 73,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "scripts/Build.ps1",
+          "language": "powershell",
+          "sizeLines": 18,
+          "fileCategory": "script"
+        },
+        {
+          "path": "scripts/cloud-setup.sh",
+          "language": "shell",
+          "sizeLines": 19,
+          "fileCategory": "script"
+        }
+      ],
+      "batchImportData": {
+        ".omni/project.md": [],
+        ".projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md": [],
+        ".projectmem/issues/0002-ring-details-reuse-one-decimal-bar-text-causing.md": [],
+        "NuGet.Config": [],
+        "docs/cloud-environment.md": [],
+        "docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md": [],
+        "docs/superpowers/plans/2026-12-02-responsive-widget-layout.md": [],
+        "scripts/Build.ps1": [],
+        "scripts/cloud-setup.sh": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 8,
+      "files": [
+        {
+          "path": "src/TokenUsageTracker/ClaudeResumeNotices.cs",
+          "language": "csharp",
+          "sizeLines": 111,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/ClaudeTranscripts.cs",
+          "language": "csharp",
+          "sizeLines": 193,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/ClaudeUsage.cs",
+          "language": "csharp",
+          "sizeLines": 199,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/CodexClient.cs",
+          "language": "csharp",
+          "sizeLines": 248,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/TokenUsageTracker/TaskHistory.cs",
+          "language": "csharp",
+          "sizeLines": 219,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/TokenUsageTracker/ClaudeResumeNotices.cs": [],
+        "src/TokenUsageTracker/ClaudeTranscripts.cs": [],
+        "src/TokenUsageTracker/ClaudeUsage.cs": [],
+        "src/TokenUsageTracker/CodexClient.cs": [],
+        "src/TokenUsageTracker/TaskHistory.cs": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "type": "document",
+      "name": "2026-10-22-live-usage-auto-resume-design.md",
+      "filePath": "docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "summary": "Design spec for live Codex usage via the app-server `account/rateLimits/read` call and opt-in auto-resume of chats interrupted by `usage_limit_exceeded`, covering header controls, eligibility rules, the six-step recovery flow, Desktop vs CLI targets, crash-safe persistence, and the planned per-file changes and checks.",
+      "tags": [
+        "documentation",
+        "design-spec",
+        "auto-resume",
+        "codex",
+        "architecture"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "type": "document",
+      "name": "2026-11-03-claude-cache-and-pace-design.md",
+      "filePath": "docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "summary": "Design spec evaluating three ideas and adopting a Claude prompt-cache countdown, a monotonic merge of Claude status-line snapshots that stops new sessions from blanking the widget, and a stateless pace forecast (`RunsOutAt`), with a per-file change table and usage-check cases.",
+      "tags": [
+        "documentation",
+        "design-spec",
+        "claude-code",
+        "forecasting",
+        "caching"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "type": "document",
+      "name": "2026-11-13-codex-and-claude-together-design.md",
+      "filePath": "docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "summary": "Design spec for the Both provider mode showing Codex and Claude Code in one widget: per-tool palettes, independent parallel reads, dual tray icons and lowest-tool taskbar reading, Claude task lists from transcripts, and Claude resume notifications, with goals, anti-goals, rejected layouts, and a test plan.",
+      "tags": [
+        "documentation",
+        "design-spec",
+        "multi-provider",
+        "claude-code",
+        "architecture"
+      ],
+      "complexity": "complex",
+      "languageNotes": "The spec names `ClaudeTaskHistory` and `ClaudeInterruptions`; in the code this logic lives in ClaudeTranscripts.cs (`ClaudeTranscripts`, `ClaudeInterruption`) and ClaudeResumeNotices.cs."
+    },
+    {
+      "id": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "type": "document",
+      "name": "2026-12-02-responsive-widget-layout-design.md",
+      "filePath": "docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "summary": "Short design spec (implemented in commit 1305f48) for resizing the widget from either Full or Compact view: side-by-side providers when wide, stacked when narrow, and percentage rings with accessible tooltips at the smallest sizes, plus layout verification checks.",
+      "tags": [
+        "documentation",
+        "design-spec",
+        "responsive-layout",
+        "ui",
+        "accessibility"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "target": "file:src/TokenUsageTracker/CodexClient.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "target": "file:src/TokenUsageTracker/ResumeController.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "target": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-10-22-live-usage-auto-resume-design.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "target": "file:src/TokenUsageTracker/UsageReader.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "target": "file:src/TokenUsageTracker/ClaudeUsage.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-03-claude-cache-and-pace-design.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/UsageColors.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/TaskbarReading.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/TrayBadge.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/ClaudeTranscripts.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/ClaudeResumeNotices.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/TaskHistory.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.Tasks.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "document:docs/superpowers/plans/2026-11-13-codex-and-claude-together-plan.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-11-13-codex-and-claude-together-design.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "target": "file:src/TokenUsageTracker/MainWindow.xaml.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "target": "file:src/TokenUsageTracker/UsageRing.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "target": "file:src/TokenUsageTracker/WidgetSettings.cs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "target": "document:docs/superpowers/plans/2026-12-02-responsive-widget-layout.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/specs/2026-12-02-responsive-widget-layout-design.md",
+      "target": "document:.projectmem/issues/0001-responsive-both-view-can-clip-stacked-bars-near.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

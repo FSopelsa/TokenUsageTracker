@@ -19,6 +19,13 @@ The percentages shown in this preview are illustrative. Codex usage comes from t
 - Notification-area icon, remembered position, and refresh every 15 seconds.
 - Uses existing Codex and Claude Code sign-ins; no API key required.
 
+## Requirements
+
+- Windows 10 or 11 on x64. An ARM64 build is possible; see below.
+- For Codex usage: an installed Codex executable and a ChatGPT sign-in.
+- For Claude Code usage: a Claude Code subscription sign-in. Claude Code reports plan limits only after its first reply.
+- To build from source only: the .NET 10 SDK.
+
 ## Installation
 
 ### Download a build
@@ -29,7 +36,7 @@ Actions artifacts are build outputs; they are not GitHub Releases.
 
 ### Build from source
 
-Clone the repository and run `Launch.cmd`. On first launch, the script runs the usage checks and builds the widget. Building requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and an internet connection to download Microsoft's runtime packs. The resulting portable executable is written to `dist/TokenUsageTracker.exe`.
+Clone the repository and run `Launch.cmd`. If `dist/TokenUsageTracker.exe` does not exist yet, the script runs the usage checks and window checks, publishes the widget, then starts it. Building requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and an internet connection to download Microsoft's runtime packs. The resulting portable executable is written to `dist/TokenUsageTracker.exe`.
 
 After pulling source changes, quit the running widget, run `Build.cmd`, then run `Launch.cmd`.
 
@@ -38,6 +45,12 @@ The build script also supports Windows ARM64:
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Build.ps1 -Runtime win-arm64
 ```
+
+## Quick start
+
+1. Run `TokenUsageTracker.exe`. The widget starts with **Codex** selected and reads usage from your installed Codex.
+2. To show Claude Code, select **⋯ → Usage provider → Claude Code** (or **Codex and Claude Code**). Then select **Set up Claude usage…** and send a prompt in Claude Code. See [Claude Code setup on Windows](#claude-code-setup-on-windows).
+3. Press **F5** to refresh. The widget also refreshes every 15 seconds.
 
 ## Using the widget
 
@@ -160,7 +173,7 @@ dotnet run --project tests/WindowChecks/WindowChecks.csproj --configuration Rele
 
 Layout screenshots are written to `.build/`.
 
-Build and publish the portable executable:
+Build and publish the portable executable. The script runs both check suites first and stops if the widget is running. Use `-Runtime win-arm64` for ARM64.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Build.ps1

@@ -6,7 +6,7 @@ cloud session builds and runs the cross-platform checks; Windows-only behaviour
 the `Windows widget` GitHub Actions workflow and on your own PCs.
 
 Verified in a cloud session (Ubuntu 24.04, .NET SDK 10.0.114): the setup script
-installs from a clean state in about 15 seconds, all 90 usage checks pass, and both
+installs from a clean state in about 15 seconds, all usage checks pass, and both
 the widget and `WindowChecks` compile with Windows targeting (0 warnings).
 
 ## Setup script
